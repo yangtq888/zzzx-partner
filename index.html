@@ -121,6 +121,7 @@
   <header>
     <div class="header-left"><h1>合作伙伴查询系统</h1></div>
     <div class="header-right">
+      <!-- 用户管理和添加按钮都在这里，仅 admin 可见 -->
       <button class="action-btn admin-only" id="userManageBtn">👥 用户管理</button>
       <button class="action-btn admin-only" id="addBtn">➕ 添加合作伙伴</button>
       <button class="action-btn" id="changePwdBtn">修改密码</button>
@@ -182,7 +183,7 @@
     </div>
   </div>
 
-  <!-- 添加/编辑表单弹窗 -->
+  <!-- 添加/编辑合作伙伴表单弹窗 -->
   <div class="modal-bg" id="formModalBg">
     <div class="modal">
       <div class="modal-head"><h2 id="formTitle">添加合作伙伴</h2><button class="close" id="formClose">×</button></div>
