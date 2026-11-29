@@ -206,9 +206,24 @@
 <script>
 /* ================= 初始化 Supabase ================= */
 // ⚠️ 这里填入的是你项目的真实 URL 和可以公开的 publishable Key
+/* const SUPABASE_URL = 'https://iyqjrwhllvccchndwxjf.supabase.co';  */
+/* const SUPABASE_ANON_KEY = 'sb_publishable_fbkcTqJJkfvgZtKAbnd5ug_WyNu7ZX1'; */
+/* const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); */
+
+  // 确保 URL 和 Key 没有前后空格
 const SUPABASE_URL = 'https://iyqjrwhllvccchndwxjf.supabase.co'; 
 const SUPABASE_ANON_KEY = 'sb_publishable_fbkcTqJJkfvgZtKAbnd5ug_WyNu7ZX1';
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// 打印出来确认一下有没有拿到
+console.log("当前使用的 URL:", SUPABASE_URL);
+console.log("当前使用的 Key:", SUPABASE_ANON_KEY);
+
+// 使用全局的 supabase 实例初始化
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: {
+    persistSession: false // 禁用自带登录状态保持，防止干扰
+  }
+});
 
 /* ================= 全局状态 ================= */
 let currentUser = "";
