@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>自然资源部国土整治中心合作伙伴查询系统</title>
-<!-- 引入 Supabase 官方 SDK -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   /* ================= 样式 ================= */
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -130,15 +128,8 @@
     <div class="cards" id="cards"></div>
   </div>
 
-  <!-- 详情弹窗 -->
-  <div class="modal-bg" id="modalBg">
-    <div class="modal">
-      <div class="modal-head"><h2 id="mTitle"></h2><button class="close" id="mClose">×</button></div>
-      <div class="modal-body" id="mBody"></div>
-    </div>
-  </div>
-
-  <!-- 修改密码弹窗 -->
+  <!-- 弹窗 -->
+  <div class="modal-bg" id="modalBg"><div class="modal"><div class="modal-head"><h2 id="mTitle"></h2><button class="close" id="mClose">×</button></div><div class="modal-body" id="mBody"></div></div></div>
   <div class="modal-bg" id="pwdModalBg">
     <div class="modal" style="max-width:400px;">
       <div class="modal-head"><h2>修改密码</h2><button class="close" id="pwdClose">×</button></div>
@@ -152,8 +143,6 @@
       </div>
     </div>
   </div>
-
-  <!-- 表单弹窗 -->
   <div class="modal-bg" id="formModalBg">
     <div class="modal">
       <div class="modal-head"><h2 id="formTitle">添加合作伙伴</h2><button class="close" id="formClose">×</button></div>
@@ -187,8 +176,6 @@
       </div>
     </div>
   </div>
-
-  <!-- 删除确认弹窗 -->
   <div class="modal-bg" id="confirmModalBg">
     <div class="modal" style="max-width:420px;">
       <div class="modal-head"><h2>删除确认</h2><button class="close" id="confirmClose">×</button></div>
@@ -204,26 +191,32 @@
 </div>
 
 <script>
-/* ================= 初始化 Supabase ================= */
-// ⚠️ 这里填入的是你项目的真实 URL 和可以公开的 publishable Key
-/* const SUPABASE_URL = 'https://iyqjrwhllvccchndwxjf.supabase.co';  */
-/* const SUPABASE_ANON_KEY = 'sb_publishable_fbkcTqJJkfvgZtKAbnd5ug_WyNu7ZX1'; */
-/* const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); */
-
-  // 确保 URL 和 Key 没有前后空格
+/* ================= 核心配置区 ================= */
+// ⚠️ 这里填你的项目 URL (注意是 iyqjrwhllvccchndwxjf，两个小写 l)
 const SUPABASE_URL = 'https://iyqjrwhllvccchndwxjf.supabase.co'; 
-const SUPABASE_ANON_KEY = 'sb_publishable_fbkcTqJJkfvgZtKAbnd5ug_WyNu7ZX1';
+// ⚠️ 这里强烈建议换成你后台 Legacy API keys 里 eyJ 开头的那串（兼容性最好）
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5cWpyd2hsbHZjY2NobmR3eGpmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NTQxNTQsImV4cCI6MjExMTIzMDE1NH0.kgEk7uGu3h2Um3GJy7padVfesb1dM5uin-8rdQ1ovKY';
 
-// 打印出来确认一下有没有拿到
-console.log("当前使用的 URL:", SUPABASE_URL);
-console.log("当前使用的 Key:", SUPABASE_ANON_KEY);
-
-// 使用全局的 supabase 实例初始化
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-  auth: {
-    persistSession: false // 禁用自带登录状态保持，防止干扰
+// 封装一个原生 fetch 请求，强制带上 apikey 和 Authorization
+async function requestDB(path, options = {}) {
+  const url = `${SUPABASE_URL}/rest/v1/${path}`;
+  const headers = {
+    'apikey': SUPABASE_ANON_KEY,
+    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+    'Content-Type': 'application/json',
+    'Prefer': 'return=representation', // 让新增/修改操作返回数据
+    ...(options.headers || {})
+  };
+  
+  const res = await fetch(url, { ...options, headers });
+  const data = await res.json();
+  
+  if (!res.ok) {
+    console.error('API 请求失败:', data);
+    throw new Error(data.message || data.hint || '请求失败');
   }
-});
+  return data;
+}
 
 /* ================= 全局状态 ================= */
 let currentUser = "";
@@ -247,21 +240,26 @@ document.getElementById('loginBtn').addEventListener('click', async () => {
   const btn = document.getElementById('loginBtn');
   btn.textContent = '登录中...'; btn.disabled = true;
 
-  const { data, error } = await supabaseClient.from('users').select('*').eq('username', u).eq('password', p).single();
-  
-  btn.textContent = '登 录'; btn.disabled = false;
-  
-  if (data) {
-    sessionStorage.setItem('isLoggedIn', 'true');
-    sessionStorage.setItem('currentUser', u);
-    currentUser = u;
-    document.getElementById('loginPage').style.display = 'none';
-    document.getElementById('mainPage').style.display = 'block';
-    document.getElementById('loginError').style.display = 'none';
-    if (currentUser === 'admin') $('.admin-only').style.display = 'block';
-    initData();
-  } else {
-    document.getElementById('loginError').style.display = 'block';
+  try {
+    // 原生查询 users 表
+    const res = await requestDB(`users?username=eq.${u}&password=eq.${p}&select=*`);
+    
+    if (res && res.length > 0) {
+      sessionStorage.setItem('isLoggedIn', 'true');
+      sessionStorage.setItem('currentUser', u);
+      currentUser = u;
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('mainPage').style.display = 'block';
+      document.getElementById('loginError').style.display = 'none';
+      if (currentUser === 'admin') $('.admin-only').style.display = 'block';
+      initData();
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+    }
+  } catch (err) {
+    alert('连接数据库失败：' + err.message);
+  } finally {
+    btn.textContent = '登 录'; btn.disabled = false;
   }
 });
 
@@ -291,23 +289,34 @@ document.getElementById('savePwdBtn').addEventListener('click', async () => {
   const suc = document.getElementById('pwdSuccess');
   err.style.display = 'none'; suc.style.display = 'none';
 
-  const { data: user } = await supabaseClient.from('users').select('password').eq('username', currentUser).single();
-  if (user.password !== oldP) { err.textContent = '原密码错误'; err.style.display = 'block'; return; }
-  if (newP.length < 4) { err.textContent = '新密码不能少于4位'; err.style.display = 'block'; return; }
-  if (newP !== confP) { err.textContent = '两次输入不一致'; err.style.display = 'block'; return; }
+  try {
+    const res = await requestDB(`users?username=eq.${currentUser}&select=password`);
+    if (!res.length || res[0].password !== oldP) { err.textContent = '原密码错误'; err.style.display = 'block'; return; }
+    if (newP.length < 4) { err.textContent = '新密码不能少于4位'; err.style.display = 'block'; return; }
+    if (newP !== confP) { err.textContent = '两次输入不一致'; err.style.display = 'block'; return; }
 
-  const { error } = await supabaseClient.from('users').update({ password: newP }).eq('username', currentUser);
-  if (error) { err.textContent = '修改失败'; err.style.display = 'block'; return; }
-  suc.style.display = 'block';
-  setTimeout(() => document.getElementById('pwdModalBg').classList.remove('show'), 1500);
+    await requestDB(`users?username=eq.${currentUser}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ password: newP })
+    });
+    
+    suc.style.display = 'block';
+    setTimeout(() => document.getElementById('pwdModalBg').classList.remove('show'), 1500);
+  } catch (error) {
+    err.textContent = '修改失败：' + error.message; err.style.display = 'block';
+  }
 });
 
 /* ================= 加载与渲染数据 ================= */
 async function initData() {
-  const { data } = await supabaseClient.from('partners').select('*').order('id', { ascending: true });
-  DATA = data || [];
-  renderStats();
-  renderCards(filterData());
+  try {
+    const res = await requestDB('partners?select=*&order=id.asc');
+    DATA = res || [];
+    renderStats();
+    renderCards(filterData());
+  } catch (error) {
+    console.error('加载数据失败:', error);
+  }
 }
 
 function renderStats(){
@@ -434,48 +443,39 @@ $("#saveFormBtn").addEventListener('click', async () => {
 
   $("#saveFormBtn").textContent = '保存中...'; $("#saveFormBtn").disabled = true;
 
-  let error;
-  if (editingName === null) {
-    // 新增
-    const res = await supabaseClient.from('partners').insert(partnerData);
-    error = res.error;
-  } else {
-    // 修改
-    const res = await supabaseClient.from('partners').update(partnerData).eq('name', editingName);
-    error = res.error;
-  }
-
-  $("#saveFormBtn").textContent = '保存合作伙伴'; $("#saveFormBtn").disabled = false;
-
-  if (error) {
+  try {
+    if (editingName === null) {
+      await requestDB('partners', { method: 'POST', body: JSON.stringify(partnerData) });
+    } else {
+      await requestDB(`partners?name=eq.${encodeURIComponent(editingName)}`, { method: 'PATCH', body: JSON.stringify(partnerData) });
+    }
+    $("#formModalBg").classList.remove('show');
+    initData();
+  } catch (error) {
     alert('操作失败：' + error.message);
-    return;
+  } finally {
+    $("#saveFormBtn").textContent = '保存合作伙伴'; $("#saveFormBtn").disabled = false;
   }
-
-  $("#formModalBg").classList.remove('show');
-  initData();
 });
 
 /* ================= 删除 ================= */
 function openConfirmDelete(name) {
-  deletingName = name;
-  $("#confirmName").textContent = name;
-  $("#confirmModalBg").classList.add('show');
+  deletingName = name; $("#confirmName").textContent = name; $("#confirmModalBg").classList.add('show');
 }
 $("#confirmClose").onclick = ()=> $("#confirmModalBg").classList.remove("show");
 $("#confirmCancel").onclick = ()=> $("#confirmModalBg").classList.remove("show");
 $("#confirmOk").addEventListener('click', async () => {
   if (!deletingName) return;
   $("#confirmOk").textContent = '删除中...'; $("#confirmOk").disabled = true;
-  
-  const { error } = await supabaseClient.from('partners').delete().eq('name', deletingName);
-  
-  $("#confirmOk").textContent = '确认删除'; $("#confirmOk").disabled = false;
-  
-  if (error) { alert('删除失败：' + error.message); return; }
-  
-  $("#confirmModalBg").classList.remove('show');
-  initData();
+  try {
+    await requestDB(`partners?name=eq.${encodeURIComponent(deletingName)}`, { method: 'DELETE' });
+    $("#confirmModalBg").classList.remove('show');
+    initData();
+  } catch (error) {
+    alert('删除失败：' + error.message);
+  } finally {
+    $("#confirmOk").textContent = '确认删除'; $("#confirmOk").disabled = false;
+  }
 });
 
 /* ================= 搜索与导出 ================= */
@@ -487,17 +487,11 @@ function bindSearch() {
   };
   $("#kw").addEventListener("input", sync);
   ["#fType","#fIndustry","#fCoop","#fMode"].forEach(s=>$(s).addEventListener("change", sync));
-  $("#reset").onclick = ()=>{
-    $("#kw").value=""; ["#fType","#fIndustry","#fCoop","#fMode"].forEach(s=>$(s).value=""); sync();
-  };
-  
+  $("#reset").onclick = ()=>{ $("#kw").value=""; ["#fType","#fIndustry","#fCoop","#fMode"].forEach(s=>$(s).value=""); sync(); };
   $("#export").onclick = () => {
     const list = filterData();
     const header = ["序号","单位全称","单位类型","所属行业/领域","联系人","联系电话","单位简介/主营业务","资质与认证","主要科研/业务方向","合作方向","可提供资源/能力","拟合作方式","已有合作案例","中心对接部门","中心联系人/联系方式","备注","登记日期"];
-    const rows = list.map((d, index)=>[
-      index + 1, d.name, d.type, (d.industry||[]).join("、"), d.contact, d.phone, d.intro, d.qualification, d.research,
-      (d.coop||[]).join("、"), d.resources, (d.mode||[]).join("、"), d.cases, d.dept, d.center, d.remark, d.date
-    ]);
+    const rows = list.map((d, index)=>[ index + 1, d.name, d.type, (d.industry||[]).join("、"), d.contact, d.phone, d.intro, d.qualification, d.research, (d.coop||[]).join("、"), d.resources, (d.mode||[]).join("、"), d.cases, d.dept, d.center, d.remark, d.date ]);
     const csv = [header, ...rows].map(r=>r.map(v=>`"${String(v==null?"":v).replace(/"/g,'""')}"`).join(",")).join("\n");
     const blob = new Blob(["\uFEFF"+csv], {type:"text/csv;charset=utf-8"});
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
