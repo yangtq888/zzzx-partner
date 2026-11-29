@@ -121,7 +121,7 @@
   <header>
     <div class="header-left"><h1>合作伙伴查询系统</h1></div>
     <div class="header-right">
-      <!-- 用户管理和添加按钮都在这里，仅 admin 可见 -->
+      <!-- 两个管理员按钮都在这里 -->
       <button class="action-btn admin-only" id="userManageBtn">👥 用户管理</button>
       <button class="action-btn admin-only" id="addBtn">➕ 添加合作伙伴</button>
       <button class="action-btn" id="changePwdBtn">修改密码</button>
@@ -265,7 +265,9 @@ if (sessionStorage.getItem('isLoggedIn') === 'true') {
   currentUser = sessionStorage.getItem('currentUser');
   document.getElementById('loginPage').style.display = 'none';
   document.getElementById('mainPage').style.display = 'block';
-  if (currentUser === 'admin') $('.admin-only').style.display = 'block';
+  if (currentUser === 'admin') {
+    document.querySelectorAll('.admin-only').forEach(btn => btn.style.display = 'block');
+  }
   initData();
 }
 
@@ -284,7 +286,9 @@ document.getElementById('loginBtn').addEventListener('click', async () => {
       document.getElementById('loginPage').style.display = 'none';
       document.getElementById('mainPage').style.display = 'block';
       document.getElementById('loginError').style.display = 'none';
-      if (currentUser === 'admin') $('.admin-only').style.display = 'block';
+      if (currentUser === 'admin') {
+        document.querySelectorAll('.admin-only').forEach(btn => btn.style.display = 'block');
+      }
       initData();
     } else {
       document.getElementById('loginError').style.display = 'block';
@@ -407,6 +411,11 @@ document.getElementById('registerUserBtn').addEventListener('click', async () =>
 
 /* ================= 合作伙伴数据加载与渲染 ================= */
 async function initData() {
+  // 🔥 强制点亮所有 admin 专属按钮
+  if (currentUser === 'admin') {
+    document.querySelectorAll('.admin-only').forEach(btn => btn.style.display = 'block');
+  }
+
   try {
     const res = await requestDB('partners?select=*&order=id.asc');
     DATA = res || [];
