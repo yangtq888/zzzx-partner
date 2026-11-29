@@ -309,7 +309,6 @@ async function requestDB(path, options = {}) {
   };
   const res = await fetch(url, { ...options, headers });
   
-  // 修复问题1：解决 DELETE 请求返回空内容导致 JSON 解析报错的问题
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
     throw new Error(data.message || data.hint || '请求失败');
@@ -335,6 +334,10 @@ if (sessionStorage.getItem('isLoggedIn') === 'true') {
   document.getElementById('loginPage').style.display = 'none';
   if (currentUserRole === 'input') {
     document.getElementById('inputPage').style.display = 'block';
+    
+    // 👇 新增这一行：录入员页面加载时，默认填入今天的日期
+    document.getElementById("iDate").value = new Date().toISOString().split('T')[0];
+    
     renderInputHistory();
   } else {
     document.getElementById('mainPage').style.display = 'block';
@@ -365,6 +368,10 @@ document.getElementById('loginBtn').addEventListener('click', async () => {
       
       if (role === 'input') {
         document.getElementById('inputPage').style.display = 'block';
+        
+        // 👇 新增这一行：登录成功后，默认填入今天的日期
+        document.getElementById("iDate").value = new Date().toISOString().split('T')[0];
+        
         renderInputHistory();
       } else {
         document.getElementById('mainPage').style.display = 'block';
@@ -595,7 +602,12 @@ $("#addBtn").addEventListener('click', () => {
   editingName = null; $("#formTitle").textContent = '添加合作伙伴';
   document.querySelectorAll('#formModalBg input, #formModalBg select, #formModalBg textarea').forEach(el => el.value = '');
   $("#fCoopInput").selectedIndex = -1; $("#fModeInput").selectedIndex = -1;
-  $("#formError").style.display = 'none'; $("#formModalBg").classList.add('show');
+  $("#formError").style.display = 'none'; 
+  
+  // 👇 新增这一行：打开表单时，默认填入今天的日期
+  $("#fDate").value = new Date().toISOString().split('T')[0];
+  
+  $("#formModalBg").classList.add('show');
 });
 $("#formClose").onclick = () => $("#formModalBg").classList.remove('show');
 
@@ -711,17 +723,19 @@ document.getElementById('inputSaveBtn').addEventListener('click', async () => {
   try {
     await requestDB('partners', { method: 'POST', body: JSON.stringify(partnerData) });
     
-    // 成功后保存到 sessionStorage
     let history = JSON.parse(sessionStorage.getItem('myInputs') || '[]');
     history.push(partnerData);
     sessionStorage.setItem('myInputs', JSON.stringify(history));
     
-    // 清空表单
-    ['iName', 'iContact', 'iPhone', 'iIntro', 'iQual', 'iResearch', 'iResources', 'iCases', 'iDept', 'iCenterContact', 'iRemark', 'iDate'].forEach(id => document.getElementById(id).value = '');
+    // 清空表单并重置日期
+    ['iName', 'iContact', 'iPhone', 'iIntro', 'iQual', 'iResearch', 'iResources', 'iCases', 'iDept', 'iCenterContact', 'iRemark'].forEach(id => document.getElementById(id).value = '');
     document.getElementById('iCoop').selectedIndex = -1;
     document.getElementById('iMode').selectedIndex = -1;
     document.getElementById('iType').value = '';
     document.getElementById('iIndustry').value = '';
+    
+    // 👇 重置后，再填入今天的日期
+    document.getElementById('iDate').value = new Date().toISOString().split('T')[0];
     
     renderInputHistory();
   } catch (error) {
