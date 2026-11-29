@@ -19,7 +19,7 @@
   .login-btn:hover { background: #1648c8; }
   .login-error { color: #ef4444; font-size: 13px; margin-top: 12px; display: none; }
 
-  /* 主界面 */
+  /* 主界面 (admin / user) */
   #mainPage { display: none; }
   header { background: linear-gradient(135deg,#1e5eff,#0a2fa8); color:#fff; padding: 18px 28px; display: flex; align-items: center; justify-content: space-between; }
   .header-left h1 { font-size: 22px; font-weight: 600; }
@@ -63,6 +63,17 @@
   .card-actions .edit-btn { background: #eef4ff; color: #1e5eff; }
   .card-actions .del-btn { background: #fef2f2; color: #ef4444; }
 
+  /* ================= 录入员专属界面 ================= */
+  #inputPage { display: none; min-height: 100vh; background: #f4f6f9; padding: 20px; }
+  .input-container { max-width: 800px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); padding: 30px; }
+  .input-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eef1f6; padding-bottom: 16px; margin-bottom: 24px; }
+  .input-header h2 { font-size: 20px; color: #1e5eff; }
+  .success-card { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 20px; border-radius: 8px; margin-top: 24px; display: none; }
+  .success-card h4 { color: #166534; margin-bottom: 16px; font-size: 15px; border-bottom: 1px solid #bbf7d0; padding-bottom: 8px;}
+  .history-item { background: #fff; padding: 16px; border-radius: 8px; margin-bottom: 16px; border-left: 4px solid #10b981; box-shadow: 0 1px 3px rgba(0,0,0,0.05);}
+  .history-item .h-field { margin-bottom: 8px; font-size: 13.5px; line-height: 1.6; color: #374151;}
+  .history-item .h-field b { color: #0a7a4b; display: inline-block; width: 100px;}
+
   /* 弹窗通用 */
   .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,.5); display:none; align-items:center; justify-content:center; padding:20px; z-index: 10000; }
   .modal-bg.show { display:flex; }
@@ -92,6 +103,7 @@
   .user-item .u-name { display: flex; align-items: center; gap: 8px; color: #374151; }
   .user-item .u-badge { font-size: 11px; padding: 1px 8px; border-radius: 20px; background: #eef4ff; color: #1e5eff; }
   .user-item .u-badge.admin { background: #e8f8f1; color: #059669; }
+  .user-item .u-badge.input { background: #fff7ed; color: #ea580c; }
   .user-item .u-del { border: none; background: #fef2f2; color: #ef4444; border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; transition: 0.2s; }
   .user-item .u-del:hover { background: #ef4444; color: #fff; }
   .user-item .u-del:disabled { background: #f1f3f7; color: #b0b8c4; cursor: not-allowed; }
@@ -116,12 +128,11 @@
   </div>
 </div>
 
-<!-- 主页面 -->
+<!-- 管理员 / 查看员 主界面 -->
 <div id="mainPage">
   <header>
-    <div class="header-left"><h1>合作伙伴查询系统</h1></div>
+    <div class="header-left"><h1>自然资源部国土整治中心合作伙伴查询系统</h1></div>
     <div class="header-right">
-      <!-- 两个管理员按钮都在这里 -->
       <button class="action-btn admin-only" id="userManageBtn">👥 用户管理</button>
       <button class="action-btn admin-only" id="addBtn">➕ 添加合作伙伴</button>
       <button class="action-btn" id="changePwdBtn">修改密码</button>
@@ -176,9 +187,13 @@
         <div class="user-form-row">
           <input type="text" id="newUsername" class="login-input" placeholder="用户名" style="margin-bottom:0;">
           <input type="password" id="newUserPwd" class="login-input" placeholder="密码（不少于4位）" style="margin-bottom:0;">
+          <select id="newUserRole" class="login-input" style="margin-bottom:0; grid-column: span 2;">
+            <option value="user">查看权限（可查看所有数据）</option>
+            <option value="input">添加权限（仅能录入新数据）</option>
+          </select>
         </div>
         <button class="login-btn" id="registerUserBtn" style="margin-top: 14px;">注册用户</button>
-        <div class="user-hint">说明：admin 为超级管理员，不可删除；新注册用户仅可查看、筛选、导出数据。</div>
+        <div class="user-hint">说明：admin 为超级管理员，不可删除；请谨慎分配添加权限。</div>
       </div>
     </div>
   </div>
@@ -233,6 +248,51 @@
   </div>
 </div>
 
+<!-- ================= 录入员专属界面 ================= -->
+<div id="inputPage">
+  <div class="input-container">
+    <div class="input-header">
+      <h2>合作伙伴信息录入</h2>
+      <button class="action-btn" style="background:#ef4444;color:#fff;border:none;" id="inputLogoutBtn">退出登录</button>
+    </div>
+    <div class="form-error" id="inputFormError">请填写完整必填项</div>
+    
+    <!-- 表单：与管理员添加的字段保持一致 -->
+    <div class="form-group"><label>单位名称 <span class="req">*</span></label><input type="text" id="iName"></div>
+    <div class="form-row-2">
+      <div class="form-group"><label>单位类型 <span class="req">*</span></label><select id="iType"><option value="">请选择</option><option value="事业单位">事业单位</option><option value="国有企业">国有企业</option><option value="民营企业">民营企业</option><option value="社会团体">社会团体</option><option value="科研院所">科研院所</option><option value="高校">高校</option><option value="其他">其他</option></select></div>
+      <div class="form-group"><label>所属行业 <span class="req">*</span></label><select id="iIndustry"><option value="">请选择</option><option value="国土整治">国土整治</option><option value="生态修复">生态修复</option><option value="测绘地理信息">测绘地理信息</option><option value="国土空间规划">国土空间规划</option><option value="土地资源管理">土地资源管理</option><option value="遥感监测">遥感监测</option><option value="地灾防治">地灾防治</option><option value="农业农村">农业农村</option><option value="环保水利">环保水利</option><option value="信息化大数据">信息化大数据</option><option value="检验检测">检验检测</option><option value="工程咨询">工程咨询</option><option value="金融投资">金融投资</option><option value="其他">其他</option></select></div>
+    </div>
+    <div class="form-row-2">
+      <div class="form-group"><label>联系人 <span class="req">*</span></label><input type="text" id="iContact"></div>
+      <div class="form-group"><label>联系电话 <span class="req">*</span></label><input type="text" id="iPhone"></div>
+    </div>
+    <div class="form-group"><label>合作方向 (Ctrl多选)</label><select id="iCoop" multiple style="height: 100px;"><option value="成果转化">成果转化</option><option value="技术研发">技术研发</option><option value="横向课题">横向课题</option><option value="纵向课题申报">纵向课题申报</option><option value="工程咨询">工程咨询</option><option value="数据共享">数据共享</option><option value="人才联合培养">人才联合培养</option><option value="共建平台">共建平台</option><option value="中试熟化">中试熟化</option><option value="产业化落地">产业化落地</option><option value="其他">其他</option></select></div>
+    <div class="form-group"><label>拟合作方式 (Ctrl多选)</label><select id="iMode" multiple style="height: 100px;"><option value="技术/专利许可">技术/专利许可</option><option value="委托研发">委托研发</option><option value="联合研发">联合研发</option><option value="成果转让">成果转让</option><option value="技术服务">技术服务</option><option value="投资合作">投资合作</option><option value="人才共享">人才共享</option><option value="设备平台共享">设备平台共享</option><option value="其他">其他</option></select></div>
+    <div class="form-group"><label>单位简介/主营业务</label><textarea id="iIntro" style="min-height:80px;"></textarea></div>
+    <div class="form-group"><label>资质与认证</label><textarea id="iQual" style="min-height:80px;"></textarea></div>
+    <div class="form-group"><label>主要科研/业务方向</label><textarea id="iResearch" style="min-height:80px;"></textarea></div>
+    <div class="form-group"><label>可提供资源/能力</label><textarea id="iResources" style="min-height:80px;"></textarea></div>
+    <div class="form-group"><label>已有合作案例</label><textarea id="iCases" style="min-height:80px;"></textarea></div>
+    <div class="form-row-2">
+      <div class="form-group"><label>中心对接部门</label><input type="text" id="iDept"></div>
+      <div class="form-group"><label>中心联系人/联系方式</label><input type="text" id="iCenterContact"></div>
+    </div>
+    <div class="form-row-2">
+      <div class="form-group"><label>备注</label><input type="text" id="iRemark"></div>
+      <div class="form-group"><label>登记日期</label><input type="date" id="iDate"></div>
+    </div>
+    
+    <button class="login-btn" id="inputSaveBtn" style="margin-top: 20px; background: #10b981;">提交录入信息</button>
+
+    <!-- 本次提交记录展示区 -->
+    <div class="success-card" id="successCard">
+      <h4>✅ 提交成功！以下是您本次登录提交的详细记录（刷新或关闭页面后将清空）：</h4>
+      <div id="successList"></div>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ================= 核心配置区 ================= */
 const SUPABASE_URL = 'https://iyqjrwhllvccchndwxjf.supabase.co'; 
@@ -248,13 +308,20 @@ async function requestDB(path, options = {}) {
     ...(options.headers || {})
   };
   const res = await fetch(url, { ...options, headers });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.message || data.hint || '请求失败');
-  return data;
+  
+  // 修复问题1：解决 DELETE 请求返回空内容导致 JSON 解析报错的问题
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.message || data.hint || '请求失败');
+  }
+  
+  const text = await res.text();
+  return text ? JSON.parse(text) : {};
 }
 
 /* ================= 全局状态 ================= */
 let currentUser = "";
+let currentUserRole = "";
 let DATA = [];
 let editingName = null;
 let deletingName = null;
@@ -263,12 +330,19 @@ const $ = s => document.querySelector(s);
 /* ================= 登录逻辑 ================= */
 if (sessionStorage.getItem('isLoggedIn') === 'true') {
   currentUser = sessionStorage.getItem('currentUser');
+  currentUserRole = sessionStorage.getItem('currentUserRole') || 'user';
+  
   document.getElementById('loginPage').style.display = 'none';
-  document.getElementById('mainPage').style.display = 'block';
-  if (currentUser === 'admin') {
-    document.querySelectorAll('.admin-only').forEach(btn => btn.style.display = 'block');
+  if (currentUserRole === 'input') {
+    document.getElementById('inputPage').style.display = 'block';
+    renderInputHistory();
+  } else {
+    document.getElementById('mainPage').style.display = 'block';
+    if (currentUserRole === 'admin') {
+      document.querySelectorAll('.admin-only').forEach(btn => btn.style.display = 'block');
+    }
+    initData();
   }
-  initData();
 }
 
 document.getElementById('loginBtn').addEventListener('click', async () => {
@@ -280,16 +354,25 @@ document.getElementById('loginBtn').addEventListener('click', async () => {
   try {
     const res = await requestDB(`users?username=eq.${u}&password=eq.${p}&select=*`);
     if (res && res.length > 0) {
+      const role = res[0].role || 'user';
       sessionStorage.setItem('isLoggedIn', 'true');
       sessionStorage.setItem('currentUser', u);
+      sessionStorage.setItem('currentUserRole', role);
       currentUser = u;
+      currentUserRole = role;
+      
       document.getElementById('loginPage').style.display = 'none';
-      document.getElementById('mainPage').style.display = 'block';
-      document.getElementById('loginError').style.display = 'none';
-      if (currentUser === 'admin') {
-        document.querySelectorAll('.admin-only').forEach(btn => btn.style.display = 'block');
+      
+      if (role === 'input') {
+        document.getElementById('inputPage').style.display = 'block';
+        renderInputHistory();
+      } else {
+        document.getElementById('mainPage').style.display = 'block';
+        if (role === 'admin') {
+          document.querySelectorAll('.admin-only').forEach(btn => btn.style.display = 'block');
+        }
+        initData();
       }
-      initData();
     } else {
       document.getElementById('loginError').style.display = 'block';
     }
@@ -304,12 +387,14 @@ document.getElementById('loginPass').addEventListener('keypress', (e) => {
   if (e.key === 'Enter') document.getElementById('loginBtn').click();
 });
 
-document.getElementById('logoutBtn').addEventListener('click', () => {
+const logout = () => {
   sessionStorage.clear();
   location.reload();
-});
+};
+document.getElementById('logoutBtn').addEventListener('click', logout);
+document.getElementById('inputLogoutBtn').addEventListener('click', logout);
 
-/* ================= 修改密码 ================= */
+/* ================= 修改密码 (仅 admin / user) ================= */
 document.getElementById('changePwdBtn').addEventListener('click', () => {
   ['oldPwd', 'newPwd', 'confirmPwd'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('pwdError').style.display = 'none';
@@ -363,8 +448,12 @@ async function renderUserList() {
     
     listEl.innerHTML = users.map(u => {
       const isAdmin = u.username === 'admin';
+      let badge = '<span class="u-badge">查看权限</span>';
+      if (isAdmin) badge = '<span class="u-badge admin">管理员</span>';
+      else if (u.role === 'input') badge = '<span class="u-badge input">录入权限</span>';
+
       return `<div class="user-item">
-        <div class="u-name">${u.username}${isAdmin ? '<span class="u-badge admin">管理员</span>' : '<span class="u-badge">普通用户</span>'}</div>
+        <div class="u-name">${u.username}${badge}</div>
         <button class="u-del" data-name="${u.username}" ${isAdmin ? 'disabled title="超级管理员不可删除"' : ''}>删除</button>
       </div>`;
     }).join('');
@@ -388,6 +477,7 @@ async function renderUserList() {
 document.getElementById('registerUserBtn').addEventListener('click', async () => {
   const name = document.getElementById('newUsername').value.trim();
   const pwd = document.getElementById('newUserPwd').value.trim();
+  const role = document.getElementById('newUserRole').value;
   const err = document.getElementById('userFormError');
   err.style.display = 'none';
 
@@ -399,20 +489,20 @@ document.getElementById('registerUserBtn').addEventListener('click', async () =>
     const check = await requestDB(`users?username=eq.${name}&select=username`);
     if (check.length > 0) { err.textContent = '该用户名已存在'; err.style.display = 'block'; return; }
 
-    await requestDB('users', { method: 'POST', body: JSON.stringify({ username: name, password: pwd, role: 'user' }) });
+    await requestDB('users', { method: 'POST', body: JSON.stringify({ username: name, password: pwd, role: role }) });
     
     document.getElementById('newUsername').value = '';
     document.getElementById('newUserPwd').value = '';
+    document.getElementById('newUserRole').value = 'user';
     renderUserList();
   } catch (error) {
     err.textContent = '注册失败：' + error.message; err.style.display = 'block';
   }
 });
 
-/* ================= 合作伙伴数据加载与渲染 ================= */
+/* ================= 管理员 / 查看员 数据加载与渲染 ================= */
 async function initData() {
-  // 🔥 强制点亮所有 admin 专属按钮
-  if (currentUser === 'admin') {
+  if (currentUserRole === 'admin') {
     document.querySelectorAll('.admin-only').forEach(btn => btn.style.display = 'block');
   }
 
@@ -460,7 +550,7 @@ function hl(text, kw){
 function renderCards(list){
   $("#info").textContent = `共找到 ${list.length} 家单位`;
   if(!list.length){ $("#cards").innerHTML = `<div class="empty">没有匹配的单位</div>`; return; }
-  const isAdmin = currentUser === 'admin';
+  const isAdmin = currentUserRole === 'admin';
 
   $("#cards").innerHTML = list.map(d=>{
     const tags = [`<span class="tag">${d.type || '未知'}</span>`, ...(d.industry||[]).map(i=>`<span class="tag gray">${i}</span>`), ...(d.coop||[]).slice(0,3).map(c=>`<span class="tag warn">${c}</span>`)].join("");
@@ -500,7 +590,7 @@ function openModal(id){
 $("#mClose").onclick = ()=> $("#modalBg").classList.remove("show");
 $("#modalBg").onclick = e => { if(e.target.id==="modalBg") $("#modalBg").classList.remove("show"); };
 
-/* ================= 合作伙伴新增与编辑 ================= */
+/* ================= 管理员新增与编辑 ================= */
 $("#addBtn").addEventListener('click', () => {
   editingName = null; $("#formTitle").textContent = '添加合作伙伴';
   document.querySelectorAll('#formModalBg input, #formModalBg select, #formModalBg textarea').forEach(el => el.value = '');
@@ -563,7 +653,7 @@ $("#saveFormBtn").addEventListener('click', async () => {
   }
 });
 
-/* ================= 合作伙伴删除 ================= */
+/* ================= 管理员删除 ================= */
 function openConfirmDelete(name) {
   deletingName = name; $("#confirmName").textContent = name; $("#confirmModalBg").classList.add('show');
 }
@@ -582,6 +672,96 @@ $("#confirmOk").addEventListener('click', async () => {
     $("#confirmOk").textContent = '确认删除'; $("#confirmOk").disabled = false;
   }
 });
+
+/* ================= 录入员专属逻辑 ================= */
+document.getElementById('inputSaveBtn').addEventListener('click', async () => {
+  const name = document.getElementById('iName').value.trim();
+  const type = document.getElementById('iType').value;
+  const industry = document.getElementById('iIndustry').value;
+  const contact = document.getElementById('iContact').value.trim();
+  const phone = document.getElementById('iPhone').value.trim();
+  const err = document.getElementById('inputFormError');
+
+  if (!name || !type || !industry || !contact || !phone) {
+    err.style.display = 'block'; return;
+  }
+  err.style.display = 'none';
+
+  const coop = Array.from(document.getElementById('iCoop').selectedOptions).map(opt => opt.value);
+  const mode = Array.from(document.getElementById('iMode').selectedOptions).map(opt => opt.value);
+
+  const partnerData = {
+    name: name, type: type, industry: [industry], contact: contact, phone: phone,
+    intro: document.getElementById('iIntro').value.trim(), 
+    qualification: document.getElementById('iQual').value.trim(), 
+    research: document.getElementById('iResearch').value.trim(),
+    coop: coop.length ? coop : ["其他"], 
+    mode: mode.length ? mode : ["其他"],
+    resources: document.getElementById('iResources').value.trim(), 
+    cases: document.getElementById('iCases').value.trim(),
+    dept: document.getElementById('iDept').value.trim(), 
+    center: document.getElementById('iCenterContact').value.trim(),
+    remark: document.getElementById('iRemark').value.trim(), 
+    date: document.getElementById('iDate').value || new Date().toISOString().slice(0,10)
+  };
+
+  const btn = document.getElementById('inputSaveBtn');
+  btn.textContent = '提交中...'; btn.disabled = true;
+
+  try {
+    await requestDB('partners', { method: 'POST', body: JSON.stringify(partnerData) });
+    
+    // 成功后保存到 sessionStorage
+    let history = JSON.parse(sessionStorage.getItem('myInputs') || '[]');
+    history.push(partnerData);
+    sessionStorage.setItem('myInputs', JSON.stringify(history));
+    
+    // 清空表单
+    ['iName', 'iContact', 'iPhone', 'iIntro', 'iQual', 'iResearch', 'iResources', 'iCases', 'iDept', 'iCenterContact', 'iRemark', 'iDate'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('iCoop').selectedIndex = -1;
+    document.getElementById('iMode').selectedIndex = -1;
+    document.getElementById('iType').value = '';
+    document.getElementById('iIndustry').value = '';
+    
+    renderInputHistory();
+  } catch (error) {
+    alert('提交失败：' + error.message);
+  } finally {
+    btn.textContent = '提交录入信息'; btn.disabled = false;
+  }
+});
+
+function renderInputHistory() {
+  const history = JSON.parse(sessionStorage.getItem('myInputs') || '[]');
+  const card = document.getElementById('successCard');
+  const list = document.getElementById('successList');
+  
+  if (history.length > 0) {
+    card.style.display = 'block';
+    list.innerHTML = history.map(h => `
+      <div class="history-item">
+        <div class="h-field"><b>单位名称：</b>${h.name}</div>
+        <div class="h-field"><b>单位类型：</b>${h.type}</div>
+        <div class="h-field"><b>所属行业：</b>${(h.industry||[]).join('、')}</div>
+        <div class="h-field"><b>联系人：</b>${h.contact}</div>
+        <div class="h-field"><b>联系电话：</b>${h.phone}</div>
+        <div class="h-field"><b>合作方向：</b>${(h.coop||[]).join('、')}</div>
+        <div class="h-field"><b>合作方式：</b>${(h.mode||[]).join('、')}</div>
+        <div class="h-field"><b>单位简介：</b>${h.intro || '-'}</div>
+        <div class="h-field"><b>资质认证：</b>${h.qualification || '-'}</div>
+        <div class="h-field"><b>科研方向：</b>${h.research || '-'}</div>
+        <div class="h-field"><b>资源能力：</b>${h.resources || '-'}</div>
+        <div class="h-field"><b>合作案例：</b>${h.cases || '-'}</div>
+        <div class="h-field"><b>对接部门：</b>${h.dept || '-'}</div>
+        <div class="h-field"><b>中心联系人：</b>${h.center || '-'}</div>
+        <div class="h-field"><b>备注：</b>${h.remark || '-'}</div>
+        <div class="h-field"><b>登记日期：</b>${h.date || '-'}</div>
+      </div>
+    `).join('');
+  } else {
+    card.style.display = 'none';
+  }
+}
 
 /* ================= 搜索与导出 ================= */
 function bindSearch() {
