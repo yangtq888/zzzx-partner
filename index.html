@@ -9,7 +9,6 @@
   html, body { height:100%; }
   body { font-family:-apple-system, "Microsoft YaHei", sans-serif; color:#1f2d3d; overflow:hidden; background:#f4f6f9; }
 
-  /* ============ 登录页 ============ */
   #platformLogin {
     position:fixed; inset:0; background:#f4f6f9;
     display:flex; align-items:center; justify-content:center; z-index:9999;
@@ -18,9 +17,7 @@
     background:#fff; width:100%; max-width:400px; padding:40px 32px;
     border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.1); text-align:center;
   }
-  .login-card h1 {
-    font-size:20px; color:#1f2d3d; margin-bottom:24px; font-weight:600; line-height:1.6;
-  }
+  .login-card h1 { font-size:20px; color:#1f2d3d; margin-bottom:24px; font-weight:600; line-height:1.6; }
   .login-card input {
     width:100%; padding:12px 16px; margin-bottom:16px;
     border:1px solid #d6dce5; border-radius:8px; font-size:15px;
@@ -36,7 +33,6 @@
   .login-card button:disabled { background:#9bb0e6; cursor:not-allowed; }
   .login-error { color:#ef4444; font-size:13px; margin-top:12px; display:none; }
 
-  /* ============ 主界面 ============ */
   #app { height:100%; display:none; flex-direction:column; background:#f4f6f9; }
   #app.show { display:flex; }
 
@@ -62,8 +58,8 @@
   .nav-tab:hover { background:rgba(255,255,255,.2); color:#fff; border-color:rgba(255,255,255,.4); }
   .nav-tab.active { background:#fff; color:#1e5eff; border-color:#fff; box-shadow:0 3px 10px rgba(0,0,0,.16); }
   .nav-tab .ico { font-size:16px; }
+  .nav-tab.hidden { display:none !important; }
 
-  /* 右侧：中文名 + 按钮，不显示英文 admin */
   .topbar .right-area { display:flex; gap:10px; align-items:center; font-size:13.5px; white-space:nowrap; flex-shrink:0; }
   .top-btn {
     padding:7px 15px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3);
@@ -74,7 +70,6 @@
   .top-btn.admin-only { display:none; }
   .top-btn.admin-only.show { display:flex; }
 
-  /* 中文名（位于用户管理左侧） */
   .u-chinesename {
     font-size:14px; font-weight:600; color:#fff;
     padding:4px 10px; border-radius:6px; background:rgba(255,255,255,.14);
@@ -82,7 +77,6 @@
   }
   .u-chinesename.hidden { display:none; }
 
-  /* iframe */
   .body-wrap { flex:1; overflow:hidden; position:relative; }
   .module-frame { border:none; width:100%; height:100%; background:#f4f6f9; display:block; }
   .frame-loading {
@@ -121,15 +115,14 @@
     </div>
 
     <div class="top-nav" id="platformNav">
-      <div class="nav-tab active" data-module="project" data-src="项目管理办法.html">
+      <div class="nav-tab" data-module="project" data-src="项目管理办法.html" id="tabProject">
         <span class="ico">📋</span><span>项目管理流程</span>
       </div>
-      <div class="nav-tab" data-module="partner" data-src="合作伙伴系统.html">
+      <div class="nav-tab" data-module="partner" data-src="合作伙伴系统.html" id="tabPartner">
         <span class="ico">🤝</span><span>合作伙伴管理</span>
       </div>
     </div>
 
-    <!-- 右侧：中文名放在用户管理左侧，不显示 admin -->
     <div class="right-area">
       <span class="u-chinesename hidden" id="currentChineseName">-</span>
       <button class="top-btn admin-only" id="btnUserManage">👥 用户管理</button>
@@ -169,6 +162,21 @@ async function requestDB(path, options = {}) {
   return text ? JSON.parse(text) : {};
 }
 
+function applyRoleVisibility(role) {
+  const tabProject = document.getElementById('tabProject');
+  const tabPartner = document.getElementById('tabPartner');
+  if (role === 'input') {
+    // 录入员不显示「项目管理流程」按钮
+    tabProject.classList.add('hidden');
+    tabPartner.classList.remove('hidden');
+  } else {
+    tabProject.classList.remove('hidden');
+    tabPartner.classList.remove('hidden');
+  }
+  const isAdmin = role === 'admin';
+  document.querySelectorAll('.admin-only').forEach(btn => btn.classList.toggle('show', isAdmin));
+}
+
 function setLoggedIn(user, role, chineseName) {
   sessionStorage.setItem('currentUser', user);
   sessionStorage.setItem('currentUserRole', role || 'user');
@@ -177,7 +185,6 @@ function setLoggedIn(user, role, chineseName) {
   document.getElementById('platformLogin').style.display = 'none';
   document.getElementById('app').classList.add('show');
 
-  // 显示中文名，不显示英文 admin
   const cnEl = document.getElementById('currentChineseName');
   if (chineseName && chineseName.trim()) {
     cnEl.textContent = chineseName.trim();
@@ -186,11 +193,13 @@ function setLoggedIn(user, role, chineseName) {
     cnEl.classList.add('hidden');
   }
 
-  const isAdmin = role === 'admin';
-  document.querySelectorAll('.admin-only').forEach(btn => btn.classList.toggle('show', isAdmin));
+  applyRoleVisibility(role || 'user');
 
-  const firstTab = document.querySelector('.nav-tab');
-  loadModule(firstTab.dataset.src);
+  // 录入员默认进入「合作伙伴管理」；其他角色默认进入「项目管理流程」
+  const firstTab = (role === 'input')
+    ? document.getElementById('tabPartner')
+    : document.getElementById('tabProject');
+  switchModule(firstTab);
 }
 
 function setLoggedOut() {
@@ -242,7 +251,7 @@ document.getElementById('btnLogout').addEventListener('click', () => {
 });
 
 document.getElementById('btnChangePwd').addEventListener('click', () => {
-  const partnerTab = document.querySelector('.nav-tab[data-module="partner"]');
+  const partnerTab = document.getElementById('tabPartner');
   if (partnerTab && !partnerTab.classList.contains('active')) {
     switchModule(partnerTab);
     setTimeout(() => { try { frame.contentWindow.postMessage({ type:'OPEN_CHANGE_PWD' }, '*'); } catch(e) {} }, 700);
@@ -252,7 +261,7 @@ document.getElementById('btnChangePwd').addEventListener('click', () => {
 });
 
 document.getElementById('btnUserManage').addEventListener('click', () => {
-  const partnerTab = document.querySelector('.nav-tab[data-module="partner"]');
+  const partnerTab = document.getElementById('tabPartner');
   if (partnerTab && !partnerTab.classList.contains('active')) {
     switchModule(partnerTab);
     setTimeout(() => { try { frame.contentWindow.postMessage({ type:'OPEN_USER_MANAGE' }, '*'); } catch(e) {} }, 700);
