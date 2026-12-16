@@ -8,7 +8,6 @@
 		*{margin:0;padding:0;box-sizing:border-box}
 		body{background:#f4f6f9;color:#1f2d3d;font-family:-apple-system,"Microsoft YaHei",sans-serif;height:100vh;display:flex;overflow:hidden}
 
-		/* 左侧菜单：默认折叠 */
 		.sidebar{width:230px;background:#fff;border-right:1px solid #e6ebf2;padding:16px 10px;display:flex;flex-direction:column;gap:5px;flex-shrink:0;overflow-y:auto;height:100vh;z-index:10;box-shadow:1px 0 3px rgba(0,0,0,.03)}
 		.sidebar::-webkit-scrollbar {width:6px}
 		.sidebar::-webkit-scrollbar-thumb {background:#d6dce5;border-radius:3px}
@@ -25,7 +24,6 @@
 		.third-menu-item{background:#fbfcfe;border:1px solid #eef1f6;color:#7a8699;font-size:13px;padding:8px 12px}
 		.third-menu-item:hover,.third-menu-item.active{background:#eef4ff;color:#1e5eff;border-color:#c9d9ff}
 
-		/* 右侧主内容区：垂直居中，避免下方大片留白 */
 		.flow-main{
 			flex:1; padding:20px 32px; overflow:auto; background:#f4f6f9;
 			height:100vh; position:relative; z-index:1;
@@ -47,7 +45,6 @@
 		.download-btn.show{opacity:1;visibility:visible;pointer-events:auto!important}
 		.download-btn:hover,.download-btn:focus{background:#059669;transform:translateY(-2px);box-shadow:0 4px 12px rgba(16,185,129,.4);outline:none}
 
-		/* 流程节点（统一适中大小，保证一屏展示且不显小） */
 		.flow-nodes{display:flex;flex-direction:column;align-items:center;gap:0;width:100%}
 		.flow-node{
 			width:min(640px,92%); min-height:68px; background:#fff; border:2.5px solid #1e5eff;
@@ -59,9 +56,14 @@
 		.flow-connector{position:relative;width:3px;height:34px;background:#1e5eff}
 		.flow-connector::after{content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top-color:#1e5eff}
 
-		/* 验收流程 */
-		.acceptance-flow-wrap{width:100%;display:flex;flex-direction:column;align-items:center;position:relative;padding:6px 0}
-		.accept-node{background:#fff;border:2.5px solid #1e5eff;border-radius:12px;padding:12px 24px;font-size:18px;line-height:1.55;text-align:center;margin:0;z-index:2;color:#1f2d3d;box-shadow:0 3px 10px rgba(30,94,255,.08);max-width:92%}
+		/* 验收流程（已去掉右侧折线，简洁居中） */
+		.acceptance-flow-wrap{width:100%;display:flex;flex-direction:column;align-items:center;padding:6px 0}
+		.accept-row{display:flex;justify-content:center;width:100%}
+		.accept-node{
+			background:#fff; border:2.5px solid #1e5eff; border-radius:12px;
+			padding:12px 24px; font-size:18px; line-height:1.55; text-align:center;
+			color:#1f2d3d; box-shadow:0 3px 10px rgba(30,94,255,.08);
+		}
 		.accept-node.large-top{width:600px}
 		.accept-node.mid-block{width:520px}
 		.accept-node.mid-line{width:540px}
@@ -73,15 +75,49 @@
 		.accept-node.horizontal-top{width:640px}
 		.accept-node.horizontal-mid{width:620px}
 		.accept-node.horizontal-bottom{width:460px}
-		.accept-connector{position:relative;width:3px;height:34px;background:#1e5eff;z-index:10;margin-top:-2px}
+
+		.accept-connector{position:relative;width:3px;height:34px;background:#1e5eff;z-index:10}
 		.accept-connector::after{content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top-color:#1e5eff}
 
-		.branch-line-h1{position:absolute;top:52px;left:calc(50% + 300px);width:260px;height:3px;background:#1e5eff;z-index:10}
-		.branch-line-v1{position:absolute;top:52px;left:calc(50% + 560px);width:3px;height:400px;background:#1e5eff;z-index:10}
-		.branch-line-h2{position:absolute;top:452px;left:calc(50% + 210px);width:350px;height:3px;background:#1e5eff;z-index:10}
-		.branch-line-h2::after{content:'';position:absolute;left:-12px;top:-8px;border:8px solid transparent;border-right-color:#1e5eff}
-		.branch-label{position:absolute;top:160px;right:-170px;font-size:18px;color:#1f2d3d;z-index:10;writing-mode:vertical-rl;letter-spacing:4px}
-		.flow-bottom-note{margin-top:16px;font-size:14px;color:#ef4444;text-align:center;line-height:1.6;width:100%;padding:10px 20px;border:1.5px solid #fecaca;border-radius:10px;background:#fff5f5}
+		.flow-bottom-note{
+			margin-top:18px; font-size:14px; color:#ef4444; text-align:center;
+			line-height:1.6; width:100%; padding:10px 20px;
+			border:1.5px solid #fecaca; border-radius:10px; background:#fff5f5;
+		}
+
+		/* 立项与合同流程（按参考图） */
+		.contract-flow-wrap{width:100%;display:flex;flex-direction:column;align-items:center;padding:6px 0}
+		.contract-row{display:flex;align-items:center;justify-content:center;width:100%;position:relative}
+		.contract-node{
+			width:560px; min-height:62px; background:#fff; border:2.5px solid #1e5eff;
+			border-radius:14px; display:flex; align-items:center; justify-content:center;
+			font-size:18px; font-weight:500; line-height:1.5;
+			box-shadow:0 3px 10px rgba(30,94,255,.1);
+			padding:11px 18px; text-align:center; color:#1f2d3d;
+			position:relative; z-index:2;
+		}
+		.contract-side{
+			position:absolute; left: calc(50% + 280px);
+			display:flex; align-items:center; z-index:2;
+		}
+		.contract-side .h-line{width:46px;height:3px;background:#1e5eff;flex-shrink:0}
+		.contract-side .side-cap{
+			background:#fff; border:2.5px solid #1e5eff; border-radius:14px;
+			padding:9px 18px; font-size:16px; font-weight:500; color:#1f2d3d;
+			box-shadow:0 3px 10px rgba(30,94,255,.08); white-space:nowrap;
+		}
+		.contract-side .side-bubble{
+			background:#fff; border:2.5px solid #1e5eff;
+			border-radius:26px; padding:12px 18px;
+			font-size:15px; font-weight:500; color:#1f2d3d; line-height:1.55;
+			box-shadow:0 3px 10px rgba(30,94,255,.08);
+			width:220px; text-align:left;
+		}
+		.contract-connector{position:relative;width:3px;height:36px;background:#1e5eff}
+		.contract-connector::after{
+			content:''; position:absolute; bottom:-8px; left:50%; transform:translateX(-50%);
+			border:8px solid transparent; border-top-color:#1e5eff;
+		}
 
 		/* 外协分支 */
 		.branch-wrap{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;padding:0 0 6px 0}
@@ -111,7 +147,6 @@
 <body>
     <div class="sidebar">
         <div class="sidebar-title">自然资源部国土整治中心<br>项目管理</div>
-        <!-- 默认折叠 -->
         <div class="menu-group">
             <div class="menu-item" id="menuProject" onclick="toggleSub(this)">
                 <span>项目管理</span><span class="arrow">▶</span>
@@ -202,10 +237,10 @@
         const flowConfig = [
             {title:"部门预算项目申报流程",dlText:"附件1下载",dlFile:"附件1.docx",nodes:["相关部门编写<br>项目申报文本","科技管理部门<br>组织项目论证<br>(附件1)","财务管理部门<br>组织申报","党委会审定"]},
             {title:"科研项目申报流程",dlText:"附件2下载",dlFile:"附件2.docx",nodes:["项目负责人<br>填写申报表<br>(附件2)","所在部门同意","科技管理部门会签","分管领导同意","中心主任<br>审定同意","编制申报材料"]},
-            {title:"横向项目申报流程",dlText:"附件3下载",dlFile:"附件3.docx",nodes:["项目负责人<br>填写申报表<br>(附件2)","所在部门同意","科技管理部门会签","分管领导同意","中心主任<br>审定同意","编制申报材料"]},
-            {title:"部门预算项目立项与合同流程",dlText:"立项附件下载",dlFile:"立项附件.docx",nodes:["签订任务书/合同","项目入库","一上细化","二上细化","预算批复"]},
-            {title:"科研项目立项与合同流程",dlText:"附件3下载",dlFile:"附件3.docx",nodes:["签订任务书/合同","立项批复","科技财务部门会签","分管领导同意","中心主任签订","1个月内完成备案"]},
-            {title:"横向项目立项与合同流程",dlText:"附件3下载",dlFile:"附件3.docx",nodes:["签订任务书/合同","立项批复","科技财务部门会签","分管领导同意","中心主任签订","1个月内完成备案"]},
+            {title:"横向项目申报流程",dlText:"附件2下载",dlFile:"附件2.docx",nodes:["项目负责人<br>填写申报表<br>(附件2)","所在部门同意","科技管理部门会签","分管领导同意","中心主任<br>审定同意","编制申报材料"]},
+            {title:"部门预算项目立项与合同流程",dlText:"",dlFile:"",noDownload:true,nodes:["签订任务书/合同","项目入库","一上细化","二上细化","预算批复"]},
+            {title:"科研项目立项与合同流程",dlText:"附件3下载",dlFile:"附件3.docx",type:"contract",nodes:["签订任务书/合同","立项批复","科技管理部门和财务管理部门会签","分管领导同意","中心主任（授权中心班子其他成员）签订","1个月内完成备案"]},
+            {title:"横向项目立项与合同流程",dlText:"附件3下载",dlFile:"附件3.docx",type:"contract",nodes:["签订任务书/合同","立项批复","科技管理部门和财务管理部门会签","分管领导同意","中心主任（授权中心班子其他成员）签订","1个月内完成备案"]},
             {title:"年度计划任务管理流程",dlText:"附件4下载",dlFile:"附件4.docx",nodes:["编制年度计划任务表","科技管理部门汇总","内网公示5工作日","主任办公会审定","下达任务清单"]},
             {title:"经费执行与监督",dlText:"财务制度下载",dlFile:"财务制度.docx",nodes:["按照中心财务制度执行","横向项目资金统筹规则","结余资金统筹规则"]},
             {title:"项目任务（合同）变更流程",dlText:"附件5下载",dlFile:"附件5.docx",nodes:["提交变更申请表","科技管理部门会签","分管领导同意","主任办公会审议通过"]},
@@ -243,6 +278,39 @@
             setTimeout(()=>{ document.querySelector('.flow-container').classList.add('show'); }, 100);
         }
 
+        function renderContractFlow(nodes) {
+            const html = [];
+            html.push('<div class="contract-flow-wrap">');
+            nodes.forEach((node, idx) => {
+                const isCallSign = (idx === 2);
+                const isArchive = (idx === 5);
+                html.push('<div class="contract-row">');
+                html.push(`<div class="contract-node">${node}</div>`);
+                if (isCallSign) {
+                    html.push(`
+                        <div class="contract-side">
+                            <div class="h-line"></div>
+                            <div class="side-cap">必要时法审</div>
+                        </div>
+                    `);
+                }
+                if (isArchive) {
+                    html.push(`
+                        <div class="contract-side">
+                            <div class="h-line"></div>
+                            <div class="side-bubble">可研/实施方案/任务书/<br>协议/合同<br>+立项备案表<br>（附件3）</div>
+                        </div>
+                    `);
+                }
+                html.push('</div>');
+                if (idx < nodes.length - 1) {
+                    html.push('<div class="contract-connector"></div>');
+                }
+            });
+            html.push('</div>');
+            return html.join('');
+        }
+
         function switchFlow(idx) {
             setActiveMenuItem(window.event && window.event.target ? window.event.target : null);
             document.querySelector('.flow-container').classList.remove('show');
@@ -250,19 +318,31 @@
             if(idx >= flowConfig.length) return;
             const cfg = flowConfig[idx];
             document.getElementById('flowTitle').innerText = cfg.title;
-            document.getElementById('dlText').innerText = cfg.dlText || '下载';
-            document.getElementById('dlBtn').href = cfg.dlFile || '#';
-            document.getElementById('dlBtn').download = cfg.dlFile || '';
-            let html = '<div class="compact-flow">';
-            cfg.nodes.forEach((node, i) => {
-                html += `<div class="flow-node">${node}</div>`;
-                if(i < cfg.nodes.length -1) html += `<div class="flow-connector"></div>`;
-            });
-            html += '</div>';
+
+            if (cfg.noDownload) {
+                document.getElementById('dlBtn').classList.remove('show');
+            } else {
+                document.getElementById('dlText').innerText = cfg.dlText || '下载';
+                document.getElementById('dlBtn').href = cfg.dlFile || '#';
+                document.getElementById('dlBtn').download = cfg.dlFile || '';
+            }
+
+            let html = '';
+            if (cfg.type === 'contract') {
+                html = renderContractFlow(cfg.nodes);
+            } else {
+                html = '<div class="compact-flow">';
+                cfg.nodes.forEach((node, i) => {
+                    html += `<div class="flow-node">${node}</div>`;
+                    if(i < cfg.nodes.length -1) html += `<div class="flow-connector"></div>`;
+                });
+                html += '</div>';
+            }
             document.getElementById('flowContent').innerHTML = html;
+
             setTimeout(()=>{
                 document.querySelector('.flow-container').classList.add('show');
-                document.querySelector('#dlBtn').classList.add('show');
+                if (!cfg.noDownload) document.querySelector('#dlBtn').classList.add('show');
             }, 100);
         }
 
@@ -276,19 +356,15 @@
             document.getElementById('dlBtn').download = "验收附件包.zip";
             document.getElementById('flowContent').innerHTML = `
                 <div class="acceptance-flow-wrap">
-                    <div class="branch-line-h1"></div>
-                    <div class="branch-line-v1"></div>
-                    <div class="branch-line-h2"></div>
-                    <div class="branch-label">按时验收</div>
-                    <div class="accept-node large-top">3个月内完成总结报告（附件6）</div>
+                    <div class="accept-row"><div class="accept-node large-top">3个月内完成总结报告（附件6）</div></div>
                     <div class="accept-connector"></div>
-                    <div class="accept-node mid-block">需要延期的，到期前1个月向科技管理部门提出书面延期申请，说明延期验收理由（原则上不超过6个月）</div>
+                    <div class="accept-row"><div class="accept-node mid-block">需要延期的，到期前1个月向科技管理部门提出书面延期申请，说明延期验收理由（原则上不超过6个月）</div></div>
                     <div class="accept-connector"></div>
-                    <div class="accept-node mid-line">部门分管领导审批同意</div>
+                    <div class="accept-row"><div class="accept-node mid-line">部门分管领导审批同意</div></div>
                     <div class="accept-connector"></div>
-                    <div class="accept-node small">提出验收申请</div>
+                    <div class="accept-row"><div class="accept-node small">提出验收申请</div></div>
                     <div class="accept-connector"></div>
-                    <div class="accept-node large-bottom">科技管理部门组织验收（附件7）</div>
+                    <div class="accept-row"><div class="accept-node large-bottom">科技管理部门组织验收（附件7）</div></div>
                     <div class="flow-bottom-note">无正当理由不办理结题验收手续的，6个月后项目经费由中心统筹使用</div>
                 </div>
             `;
@@ -297,6 +373,7 @@
                 document.querySelector('#dlBtn').classList.add('show');
             }, 100);
         }
+
         function showResearchAcceptanceFlow() {
             setActiveMenuItem(window.event && window.event.target ? window.event.target : null);
             document.querySelector('.flow-container').classList.remove('show');
@@ -307,11 +384,11 @@
             document.getElementById('dlBtn').download = "附件8.zip";
             document.getElementById('flowContent').innerHTML = `
                 <div class="acceptance-flow-wrap">
-                    <div class="accept-node research-top">项目验收前，项目承担部门/项目负责人商科技管理部门组织内部评审论证或经中心分管领导审阅</div>
+                    <div class="accept-row"><div class="accept-node research-top">项目验收前，项目承担部门/项目负责人商科技管理部门组织内部评审论证或经中心分管领导审阅</div></div>
                     <div class="accept-connector"></div>
-                    <div class="accept-node research-mid">项目承担部门和项目负责人应在验收时提供项目任务书、项目总结报告、项目成果及重要的原始资料等（附件8）</div>
+                    <div class="accept-row"><div class="accept-node research-mid">项目承担部门和项目负责人应在验收时提供项目任务书、项目总结报告、项目成果及重要的原始资料等（附件8）</div></div>
                     <div class="accept-connector"></div>
-                    <div class="accept-node research-bottom">项目验收后2个月内完成归档、备案</div>
+                    <div class="accept-row"><div class="accept-node research-bottom">项目验收后2个月内完成归档、备案</div></div>
                     <div class="flow-bottom-note">无正当理由不办理结题验收手续的，6个月后项目经费由中心统筹使用</div>
                 </div>
             `;
@@ -320,6 +397,7 @@
                 document.querySelector('#dlBtn').classList.add('show');
             }, 100);
         }
+
         function showHorizontalAcceptanceFlow() {
             setActiveMenuItem(window.event && window.event.target ? window.event.target : null);
             document.querySelector('.flow-container').classList.remove('show');
@@ -330,11 +408,11 @@
             document.getElementById('dlBtn').download = "横向验收附件.zip";
             document.getElementById('flowContent').innerHTML = `
                 <div class="acceptance-flow-wrap">
-                    <div class="accept-node horizontal-top">项目验收前，项目承担部门/项目负责人商委托方完成验收材料准备，经中心科技管理部门审核确认</div>
+                    <div class="accept-row"><div class="accept-node horizontal-top">项目验收前，项目承担部门/项目负责人商委托方完成验收材料准备，经中心科技管理部门审核确认</div></div>
                     <div class="accept-connector"></div>
-                    <div class="accept-node horizontal-mid">项目承担部门和项目负责人应在验收时提供项目合同、项目执行报告、项目成果及相关佐证材料</div>
+                    <div class="accept-row"><div class="accept-node horizontal-mid">项目承担部门和项目负责人应在验收时提供项目合同、项目执行报告、项目成果及相关佐证材料</div></div>
                     <div class="accept-connector"></div>
-                    <div class="accept-node horizontal-bottom">取得委托方验收意见后1个月内完成归档、备案</div>
+                    <div class="accept-row"><div class="accept-node horizontal-bottom">取得委托方验收意见后1个月内完成归档、备案</div></div>
                     <div class="flow-bottom-note">无正当理由不办理结题验收手续的，6个月后项目经费由中心统筹使用</div>
                 </div>
             `;
@@ -565,7 +643,6 @@
             document.querySelector('.flow-container').classList.add('show');
         }
 
-        /* 默认进入：左侧菜单折叠，右侧直接显示「部门预算项目申报流程」 */
         function initDefaultFlow() {
             const cfg0 = flowConfig[0];
             document.getElementById('flowTitle').innerText = cfg0.title;
@@ -587,7 +664,6 @@
             initDefaultFlow();
         };
 
-        /* 平台通信 */
         window.addEventListener('message', (e) => {
             const msg = e.data || {};
             if (msg.type === 'INIT_USER') {
