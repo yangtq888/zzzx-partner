@@ -6,125 +6,124 @@
     <title>自然资源部国土整治中心项目流程面板</title>
     <style>
 		*{margin:0;padding:0;box-sizing:border-box}
-		body{background:#121826;color:#e5e7eb;font-family:"Microsoft Yahei",sans-serif;height:100vh;display:flex;overflow:hidden}
-		.sidebar{width:260px;background:#1a2233;border-right:1px solid #2d3748;padding:25px 12px;display:flex;flex-direction:column;gap:6px;flex-shrink:0;overflow-y:auto;height:100vh;z-index:10}
+		body{background:#f4f6f9;color:#1f2d3d;font-family:-apple-system,"Microsoft YaHei",sans-serif;height:100vh;display:flex;overflow:hidden}
+
+		/* 左侧菜单：默认折叠 */
+		.sidebar{width:230px;background:#fff;border-right:1px solid #e6ebf2;padding:16px 10px;display:flex;flex-direction:column;gap:5px;flex-shrink:0;overflow-y:auto;height:100vh;z-index:10;box-shadow:1px 0 3px rgba(0,0,0,.03)}
 		.sidebar::-webkit-scrollbar {width:6px}
-		.sidebar::-webkit-scrollbar-thumb {background:#2d3748;border-radius:3px}
-		.sidebar::-webkit-scrollbar-track {background:#1a2233}
-		.sidebar-title{font-size:16px;font-weight:600;margin-bottom:18px;color:#60a5fa;text-align:center;line-height:1.6;padding:0 8px}
-		.menu-item,.sub-menu-item,.third-menu-item{width:100%;border-radius:8px;cursor:pointer;transition:all .3s ease}
-		.menu-item{background:#1e293b;border:1px solid #334155;color:#e5e7eb;font-size:15px;padding:12px 16px;text-align:left;display:flex;justify-content:space-between;align-items:center}
-		.menu-item:hover,.menu-item.active{background:#2563eb;border-color:#2563eb;color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.3)}
-		.sub-menu{max-height:0;overflow:hidden;transition:max-height .3s ease;display:flex;flex-direction:column;gap:3px;padding-left:10px;margin:0;}
+		.sidebar::-webkit-scrollbar-thumb {background:#d6dce5;border-radius:3px}
+		.sidebar-title{font-size:14.5px;font-weight:600;margin-bottom:12px;color:#1e5eff;text-align:center;line-height:1.5;padding:0 6px}
+		.menu-item,.sub-menu-item,.third-menu-item{width:100%;border-radius:8px;cursor:pointer;transition:all .25s ease}
+		.menu-item{background:#f4f6f9;border:1px solid #e6ebf2;color:#1f2d3d;font-size:14px;padding:10px 14px;text-align:left;display:flex;justify-content:space-between;align-items:center}
+		.menu-item:hover,.menu-item.active{background:#1e5eff;border-color:#1e5eff;color:#fff;box-shadow:0 2px 8px rgba(30,94,255,.3)}
+		.sub-menu{max-height:0;overflow:hidden;transition:max-height .3s ease;display:flex;flex-direction:column;gap:3px;padding-left:8px;margin:0;}
 		.sub-menu.show{max-height:1200px}
-		.sub-menu-item{background:#0f172a;border:1px solid #1e293b;color:#cbd5e1;font-size:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
-		.sub-menu-item:hover,.sub-menu-item.active{background:#1d4ed8;color:#fff;box-shadow:0 2px 8px rgba(29,78,216,.3)}
-		.third-menu{max-height:0;overflow:hidden;transition:max-height .3s ease;display:flex;flex-direction:column;gap:3px;padding-left:10px;margin:2px 0 2px 0;}
+		.sub-menu-item{background:#fff;border:1px solid #eef1f6;color:#5a6b85;font-size:13.5px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center}
+		.sub-menu-item:hover,.sub-menu-item.active{background:#eef4ff;color:#1e5eff;border-color:#c9d9ff}
+		.third-menu{max-height:0;overflow:hidden;transition:max-height .3s ease;display:flex;flex-direction:column;gap:3px;padding-left:8px;margin:2px 0;}
 		.third-menu.show{max-height:600px}
-		.third-menu-item{background:#0b1220;border:1px solid #1e293b;color:#94a3b8;font-size:13px;padding:9px 14px}
-		.third-menu-item:hover,.third-menu-item.active{background:#1e40af;color:#fff;box-shadow:0 2px 8px rgba(30,64,175,.3)}
-		.flow-main{flex:1;padding:40px;overflow:auto;background:#0f172a;background-image:linear-gradient(rgba(59,130,246,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.05) 1px,transparent 1px);background-size:40px 40px;height:100vh;position:relative;z-index:1}
+		.third-menu-item{background:#fbfcfe;border:1px solid #eef1f6;color:#7a8699;font-size:13px;padding:8px 12px}
+		.third-menu-item:hover,.third-menu-item.active{background:#eef4ff;color:#1e5eff;border-color:#c9d9ff}
+
+		/* 右侧主内容区：垂直居中，避免下方大片留白 */
+		.flow-main{
+			flex:1; padding:20px 32px; overflow:auto; background:#f4f6f9;
+			height:100vh; position:relative; z-index:1;
+			display:flex; align-items:center; justify-content:center;
+		}
 		.flow-main::-webkit-scrollbar {width:6px}
-		.flow-main::-webkit-scrollbar-thumb {background:#2d3748;border-radius:3px}
-		.flow-main::-webkit-scrollbar-track {background:#0f172a}
-		.flow-container{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;align-items:center;opacity:0;visibility:hidden;transition:all .4s ease;transform:translateY(20px);z-index:5}
-		.flow-container.show{opacity:1;visibility:visible;transform:translateY(0)}
-		.flow-title{font-size:28px;font-weight:600;color:#93c5fd;margin-bottom:50px;text-align:center}
-		.download-btn{position:absolute;top:40px;right:40px;height:40px;padding:0 24px;background:#10b981;border:none;border-radius:8px;color:#fff;font-size:15px;font-weight:500;cursor:pointer!important;transition:all .4s ease;display:flex;align-items:center;gap:8px;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(-10px);z-index:9999;pointer-events:auto!important}
+		.flow-main::-webkit-scrollbar-thumb {background:#d6dce5;border-radius:3px}
+		.flow-main::-webkit-scrollbar-track {background:#f4f6f9}
+
+		.flow-container{
+			max-width:1080px; width:100%; margin:auto;
+			display:flex; flex-direction:column; align-items:center;
+			opacity:0; visibility:hidden; transition:all .35s ease; transform:translateY(10px);
+		}
+		.flow-container.show{opacity:1; visibility:visible; transform:translateY(0)}
+		.flow-title{font-size:22px;font-weight:600;color:#1e5eff;margin-bottom:18px;text-align:center}
+
+		.download-btn{position:absolute;top:18px;right:26px;height:34px;padding:0 18px;background:#10b981;border:none;border-radius:7px;color:#fff;font-size:13.5px;font-weight:500;cursor:pointer!important;transition:all .35s ease;display:flex;align-items:center;gap:6px;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(-8px);z-index:9999;pointer-events:auto!important;box-shadow:0 2px 8px rgba(16,185,129,.25)}
 		.download-btn.show{opacity:1;visibility:visible;pointer-events:auto!important}
 		.download-btn:hover,.download-btn:focus{background:#059669;transform:translateY(-2px);box-shadow:0 4px 12px rgba(16,185,129,.4);outline:none}
-		.flow-nodes{display:flex;flex-direction:column;align-items:center;gap:0}
-		.flow-node{width:720px;min-height:140px;background:#1e293b;border:3px solid #3b82f6;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:28px;font-weight:500;line-height:1.7;box-shadow:0 2px 12px rgba(59,130,246,.15);padding:20px 30px;text-align:center}
-		.flow-connector{position:relative;width:4px;height:70px;background:#3b82f6}
-		.flow-connector::after{content:'';position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);border:12px solid transparent;border-top-color:#3b82f6}
 
-		.acceptance-flow-wrap{width:100%;display:flex;flex-direction:column;align-items:center;position:relative;padding:30px 0}
-		.accept-node{background:#1e2946;border:3px solid #3b82f6;border-radius:16px;padding:20px 40px;font-size:28px;line-height:1.6;text-align:center;margin:0;z-index:2}
-		.accept-node.large-top{width:650px}
-		.accept-node.mid-block{width:550px;margin-top:0}
-		.accept-node.mid-line{width:580px}
-		.accept-node.small{width:450px}
-		.accept-node.large-bottom{width:700px}
-        .accept-node.research-top{width:750px}
-        .accept-node.research-mid{width:720px}
-        .accept-node.research-bottom{width:520px}
-        .accept-node.horizontal-top{width:700px}
-        .accept-node.horizontal-mid{width:680px}
-        .accept-node.horizontal-bottom{width:500px}
+		/* 流程节点（统一适中大小，保证一屏展示且不显小） */
+		.flow-nodes{display:flex;flex-direction:column;align-items:center;gap:0;width:100%}
+		.flow-node{
+			width:min(640px,92%); min-height:68px; background:#fff; border:2.5px solid #1e5eff;
+			border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+			font-size:19px; font-weight:500; line-height:1.55; box-shadow:0 3px 10px rgba(30,94,255,.1);
+			padding:12px 20px; text-align:center; color:#1f2d3d;
+		}
+		.flow-node .sub{font-size:13px;font-weight:400;color:#7a8699;margin-top:2px}
+		.flow-connector{position:relative;width:3px;height:34px;background:#1e5eff}
+		.flow-connector::after{content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top-color:#1e5eff}
 
-		.accept-connector{position:relative;width:4px;height:70px;background:#3b82f6;z-index:10;margin-top:-3px}
-		.accept-connector::after{content:'';position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);border:12px solid transparent;border-top-color:#3b82f6}
+		/* 验收流程 */
+		.acceptance-flow-wrap{width:100%;display:flex;flex-direction:column;align-items:center;position:relative;padding:6px 0}
+		.accept-node{background:#fff;border:2.5px solid #1e5eff;border-radius:12px;padding:12px 24px;font-size:18px;line-height:1.55;text-align:center;margin:0;z-index:2;color:#1f2d3d;box-shadow:0 3px 10px rgba(30,94,255,.08);max-width:92%}
+		.accept-node.large-top{width:600px}
+		.accept-node.mid-block{width:520px}
+		.accept-node.mid-line{width:540px}
+		.accept-node.small{width:420px}
+		.accept-node.large-bottom{width:640px}
+		.accept-node.research-top{width:680px}
+		.accept-node.research-mid{width:660px}
+		.accept-node.research-bottom{width:480px}
+		.accept-node.horizontal-top{width:640px}
+		.accept-node.horizontal-mid{width:620px}
+		.accept-node.horizontal-bottom{width:460px}
+		.accept-connector{position:relative;width:3px;height:34px;background:#1e5eff;z-index:10;margin-top:-2px}
+		.accept-connector::after{content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top-color:#1e5eff}
 
-		.branch-line-h1{position:absolute;top:97px;left:calc(50% + 325px);width:280px;height:4px;background:#3b82f6;z-index:10}
-		.branch-line-v1{position:absolute;top:97px;left:calc(50% + 605px);width:4px;height:540px;background:#3b82f6;z-index:10}
-		.branch-line-h2{position:absolute;top:633px;left:calc(50% + 228px);width:378px;height:4px;background:#3b82f6;z-index:10}
-        .branch-line-h2::after{content:'';position:absolute;left:-16px;top:-12px;border:12px solid transparent;border-right-color:#3b82f6}
-        .branch-label{position:absolute;top:240px;right:-200px;font-size:26px;color:#e5e7eb;z-index:10;writing-mode:vertical-rl;letter-spacing:6px}
-        .flow-bottom-note{margin-top:50px;font-size:26px;color:#f87171;text-align:center;line-height:1.8;width:100%}
+		.branch-line-h1{position:absolute;top:52px;left:calc(50% + 300px);width:260px;height:3px;background:#1e5eff;z-index:10}
+		.branch-line-v1{position:absolute;top:52px;left:calc(50% + 560px);width:3px;height:400px;background:#1e5eff;z-index:10}
+		.branch-line-h2{position:absolute;top:452px;left:calc(50% + 210px);width:350px;height:3px;background:#1e5eff;z-index:10}
+		.branch-line-h2::after{content:'';position:absolute;left:-12px;top:-8px;border:8px solid transparent;border-right-color:#1e5eff}
+		.branch-label{position:absolute;top:160px;right:-170px;font-size:18px;color:#1f2d3d;z-index:10;writing-mode:vertical-rl;letter-spacing:4px}
+		.flow-bottom-note{margin-top:16px;font-size:14px;color:#ef4444;text-align:center;line-height:1.6;width:100%;padding:10px 20px;border:1.5px solid #fecaca;border-radius:10px;background:#fff5f5}
 
-        .branch-wrap{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;padding:0 0 10px 0}
-        .branch-row{display:flex;justify-content:center;align-items:flex-start;gap:0;width:100%;position:relative}
-        .branch-col{display:flex;flex-direction:column;align-items:center;flex:1}
-        .branch-connector-v{position:relative;width:4px;height:60px;background:#3b82f6}
-        .branch-connector-v::after{content:'';position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);border:12px solid transparent;border-top-color:#3b82f6}
-        .branch-node{width:360px;min-height:100px;background:#1e293b;border:3px solid #3b82f6;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;font-weight:500;line-height:1.6;box-shadow:0 2px 12px rgba(59,130,246,.15);padding:16px 24px;text-align:center}
-        .branch-node .sub{font-size:17px;font-weight:400;color:#94a3b8;margin-top:4px}
-        .section-title{font-size:20px;color:#60a5fa;font-weight:600;margin:20px 0 20px 0;letter-spacing:4px;border-bottom:2px solid #3b82f6;padding-bottom:8px;width:100%;text-align:center}
-        .flow-node .sub{font-size:18px;font-weight:400;color:#94a3b8;margin-top:4px}
-        .note-highlight{color:#fbbf24}
-        .flow-node-sm{width:620px;min-height:100px;background:#1e293b;border:3px solid #3b82f6;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;font-weight:500;line-height:1.6;box-shadow:0 2px 12px rgba(59,130,246,.15);padding:18px 30px;text-align:center}
+		/* 外协分支 */
+		.branch-wrap{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;padding:0 0 6px 0}
+		.branch-row{display:flex;justify-content:center;align-items:flex-start;gap:0;width:100%;position:relative}
+		.branch-col{display:flex;flex-direction:column;align-items:center;flex:1}
+		.branch-connector-v{position:relative;width:3px;height:28px;background:#1e5eff}
+		.branch-connector-v::after{content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top-color:#1e5eff}
+		.branch-node{width:min(330px,96%);min-height:56px;background:#fff;border:2.5px solid #1e5eff;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;font-weight:500;line-height:1.5;box-shadow:0 3px 10px rgba(30,94,255,.08);padding:10px 16px;text-align:center;color:#1f2d3d}
+		.branch-node .sub{font-size:13px;font-weight:400;color:#7a8699;margin-top:2px}
+		.section-title{font-size:16px;color:#1e5eff;font-weight:600;margin:12px 0;letter-spacing:3px;border-bottom:2px solid #1e5eff;padding-bottom:6px;width:100%;text-align:center}
+		.note-highlight{color:#d97706;font-weight:600}
 
-        .unit-node{width:720px;min-height:80px;background:#1e293b;border:3px solid #3b82f6;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;font-weight:500;line-height:1.6;box-shadow:0 2px 12px rgba(59,130,246,.15);padding:16px 30px;text-align:center}
-        .unit-node .sub{font-size:18px;font-weight:400;color:#94a3b8;margin-top:2px}
-        .unit-connector{position:relative;width:4px;height:50px;background:#3b82f6}
-        .unit-connector::after{content:'';position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);border:12px solid transparent;border-top-color:#3b82f6}
-        .unit-branch-wrap{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;padding:0 0 10px 0}
-        .unit-branch-row{display:flex;justify-content:center;align-items:flex-start;gap:0;width:100%;position:relative}
-        .unit-branch-col{display:flex;flex-direction:column;align-items:center;flex:1}
-        .unit-branch-connector-v{position:relative;width:4px;height:50px;background:#3b82f6}
-        .unit-branch-connector-v::after{content:'';position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);border:12px solid transparent;border-top-color:#3b82f6}
-        .unit-branch-node{width:340px;min-height:80px;background:#1e293b;border:3px solid #3b82f6;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;font-weight:500;line-height:1.5;box-shadow:0 2px 12px rgba(59,130,246,.15);padding:14px 20px;text-align:center}
-        .unit-branch-node .sub{font-size:16px;font-weight:400;color:#94a3b8}
-        .unit-branch-node.small{width:280px;font-size:20px}
-        .unit-branch-node.small .sub{font-size:15px}
-        .unit-branch-node.green{border-color:#10b981}
-        .unit-branch-node.orange{border-color:#f59e0b}
-        .unit-branch-node.purple{border-color:#a78bfa}
+		/* 表格 */
+		.unit-table{width:min(780px,94%);border-collapse:collapse;border:2px solid #1e5eff;border-radius:10px;overflow:hidden;font-size:16px;margin:6px 0;background:#fff}
+		.unit-table td{border:1.5px solid #1e5eff;padding:12px 16px;text-align:center;background:#fff;color:#1f2d3d;font-weight:500;vertical-align:middle}
+		.unit-table .label-cell{width:180px;background:#eef4ff;color:#1e5eff;font-weight:600}
+		.unit-table .content-cell{background:#fff}
+		.unit-table .highlight{color:#d97706}
+		.unit-note{margin-top:14px;font-size:15px;color:#ef4444;text-align:center;padding:10px 20px;border:1.5px solid #fecaca;border-radius:10px;background:#fff5f5;width:min(780px,94%)}
+		.unit-note .highlight{color:#d97706;font-weight:600}
 
-        .unit-table{width:820px;border-collapse:collapse;border:2px solid #3b82f6;border-radius:12px;overflow:hidden;font-size:20px;margin:10px 0}
-        .unit-table td{border:2px solid #3b82f6;padding:16px 24px;text-align:center;background:#1e293b;color:#e5e7eb;font-weight:500;vertical-align:middle}
-        .unit-table .label-cell{width:200px;background:#1a2233;color:#93c5fd;font-weight:600}
-        .unit-table .content-cell{background:#1e293b}
-        .unit-table .highlight{color:#fbbf24}
-        .unit-table .sub-text{font-size:16px;font-weight:400;color:#94a3b8;display:block;margin-top:4px}
-        .unit-note{margin-top:30px;font-size:22px;color:#f87171;text-align:center;padding:16px 30px;border:2px solid #f87171;border-radius:12px;background:#1e293b;width:820px}
-        .unit-note .highlight{color:#fbbf24}
-        .platform-account-bar{display:none;align-items:center;gap:8px;padding:10px 14px;background:#0f172a;border:1px solid #1e293b;border-radius:8px;margin-bottom:10px;font-size:12px;color:#94a3b8;justify-content:space-between;}
-        .platform-account-bar .acc-name{color:#e5e7eb;font-weight:600;}
-        .platform-account-bar .acc-role{font-size:11px;padding:1px 7px;border-radius:20px;background:#2563eb33;color:#93c5fd;border:1px solid #2563eb55;margin-left:4px;}
-        .platform-account-bar button{background:#1e293b;border:1px solid #334155;color:#e5e7eb;border-radius:5px;padding:3px 10px;font-size:11.5px;cursor:pointer;transition:.2s;}
-        .platform-account-bar button:hover{background:#2563eb;border-color:#2563eb;}
+		.compact-flow{width:100%;display:flex;flex-direction:column;align-items:center;padding:4px 0}
+		.compact-flow .flow-node{width:min(620px,90%);min-height:60px;font-size:18px;padding:11px 18px}
+		.compact-flow .flow-connector{height:30px}
     </style>
 </head>
 <body>
     <div class="sidebar">
         <div class="sidebar-title">自然资源部国土整治中心<br>项目管理</div>
-        <div class="platform-account-bar" id="platformAccountBar">
-            <div><span class="acc-name" id="accName"></span><span class="acc-role" id="accRole"></span></div>
-            <button id="accLogout" type="button">退出</button>
-        </div>
+        <!-- 默认折叠 -->
         <div class="menu-group">
-            <div class="menu-item" onclick="toggleSub(this)">
+            <div class="menu-item" id="menuProject" onclick="toggleSub(this)">
                 <span>项目管理</span><span class="arrow">▶</span>
             </div>
             <div class="sub-menu">
-                <div class="sub-menu-item" onclick="toggleThird(this)">
+                <div class="sub-menu-item" id="subDeclare" onclick="toggleThird(this)">
                     <span>项目申报</span><span class="arrow">▶</span>
                 </div>
                 <div class="third-menu">
-                    <div class="third-menu-item" onclick="switchFlow(0)">部门预算项目</div>
-                    <div class="third-menu-item" onclick="switchFlow(1)">科研项目</div>
-                    <div class="third-menu-item" onclick="switchFlow(2)">横向项目</div>
+                    <div class="third-menu-item" data-flow="0" onclick="switchFlow(0)">部门预算项目</div>
+                    <div class="third-menu-item" data-flow="1" onclick="switchFlow(1)">科研项目</div>
+                    <div class="third-menu-item" data-flow="2" onclick="switchFlow(2)">横向项目</div>
                 </div>
                 <div class="sub-menu-item" onclick="toggleThird(this)">
                     <span>立项与合同</span><span class="arrow">▶</span>
@@ -188,15 +187,17 @@
         <div class="menu-item" onclick="expandStaticMenu(this)">论文发表和成果对外提交</div>
         <div class="menu-item" onclick="expandStaticMenu(this)">科技成果转化</div>
     </div>
+
     <div class="flow-main">
         <a class="download-btn" id="dlBtn" href="" download="" target="_blank">
             <span>📥</span><span id="dlText">下载按钮</span>
         </a>
         <div class="flow-container">
-            <h2 class="flow-title" id="flowTitle">项目申报审批全流程</h2>
+            <h2 class="flow-title" id="flowTitle">部门预算项目申报流程</h2>
             <div class="flow-nodes" id="flowContent"></div>
         </div>
     </div>
+
     <script>
         const flowConfig = [
             {title:"部门预算项目申报流程",dlText:"附件1下载",dlFile:"附件1.docx",nodes:["相关部门编写<br>项目申报文本","科技管理部门<br>组织项目论证<br>(附件1)","财务管理部门<br>组织申报","党委会审定"]},
@@ -227,22 +228,23 @@
             arrow.textContent = e.classList.contains('active') ? '▼' : '▶';
             e.nextElementSibling.classList.toggle('show');
         }
+        function setActiveMenuItem(el) {
+            document.querySelectorAll('.third-menu-item').forEach(i=>i.classList.remove('active'));
+            if (el) el.classList.add('active');
+        }
+
         function expandStaticMenu(e) {
             document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));
             e.classList.add('active');
             document.querySelector('.flow-container').classList.remove('show');
             document.querySelector('#dlBtn').classList.remove('show');
             document.getElementById('flowTitle').innerText = e.textContent + " 流程说明";
-            document.getElementById('flowContent').innerHTML = `<div style="padding:40px;text-align:center;font-size:18px;color:#94a3b8">该模块流程正在更新中，敬请期待</div>`;
-            setTimeout(()=>{
-                document.querySelector('.flow-container').classList.add('show');
-            }, 100)
+            document.getElementById('flowContent').innerHTML = `<div style="padding:30px;text-align:center;font-size:16px;color:#7a8699">该模块流程正在更新中，敬请期待</div>`;
+            setTimeout(()=>{ document.querySelector('.flow-container').classList.add('show'); }, 100);
         }
+
         function switchFlow(idx) {
-            document.querySelectorAll('.third-menu-item').forEach(i=>i.classList.remove('active'));
-            if (window.event && window.event.target) {
-                window.event.target.classList.add('active');
-            }
+            setActiveMenuItem(window.event && window.event.target ? window.event.target : null);
             document.querySelector('.flow-container').classList.remove('show');
             document.querySelector('#dlBtn').classList.remove('show');
             if(idx >= flowConfig.length) return;
@@ -251,22 +253,21 @@
             document.getElementById('dlText').innerText = cfg.dlText || '下载';
             document.getElementById('dlBtn').href = cfg.dlFile || '#';
             document.getElementById('dlBtn').download = cfg.dlFile || '';
-            let html = '';
+            let html = '<div class="compact-flow">';
             cfg.nodes.forEach((node, i) => {
                 html += `<div class="flow-node">${node}</div>`;
-                if(i < cfg.nodes.length -1) html += `<div class="flow-connector"></div>`
-            })
+                if(i < cfg.nodes.length -1) html += `<div class="flow-connector"></div>`;
+            });
+            html += '</div>';
             document.getElementById('flowContent').innerHTML = html;
             setTimeout(()=>{
                 document.querySelector('.flow-container').classList.add('show');
                 document.querySelector('#dlBtn').classList.add('show');
-            }, 100)
+            }, 100);
         }
+
         function showBudgetAcceptanceFlow() {
-            document.querySelectorAll('.third-menu-item').forEach(i=>i.classList.remove('active'));
-            if (window.event && window.event.target) {
-                window.event.target.classList.add('active');
-            }
+            setActiveMenuItem(window.event && window.event.target ? window.event.target : null);
             document.querySelector('.flow-container').classList.remove('show');
             document.querySelector('#dlBtn').classList.remove('show');
             document.getElementById('flowTitle').innerText = "部门预算项目验收归档流程";
@@ -294,13 +295,10 @@
             setTimeout(()=>{
                 document.querySelector('.flow-container').classList.add('show');
                 document.querySelector('#dlBtn').classList.add('show');
-            }, 100)
+            }, 100);
         }
         function showResearchAcceptanceFlow() {
-            document.querySelectorAll('.third-menu-item').forEach(i=>i.classList.remove('active'));
-            if (window.event && window.event.target) {
-                window.event.target.classList.add('active');
-            }
+            setActiveMenuItem(window.event && window.event.target ? window.event.target : null);
             document.querySelector('.flow-container').classList.remove('show');
             document.querySelector('#dlBtn').classList.remove('show');
             document.getElementById('flowTitle').innerText = "科研项目验收归档流程";
@@ -314,19 +312,16 @@
                     <div class="accept-node research-mid">项目承担部门和项目负责人应在验收时提供项目任务书、项目总结报告、项目成果及重要的原始资料等（附件8）</div>
                     <div class="accept-connector"></div>
                     <div class="accept-node research-bottom">项目验收后2个月内完成归档、备案</div>
-                    <div class="flow-bottom-note">无正当理由不办理结题验收手续的，6个月后经费由中心统筹使用</div>
+                    <div class="flow-bottom-note">无正当理由不办理结题验收手续的，6个月后项目经费由中心统筹使用</div>
                 </div>
             `;
             setTimeout(()=>{
                 document.querySelector('.flow-container').classList.add('show');
                 document.querySelector('#dlBtn').classList.add('show');
-            }, 100)
+            }, 100);
         }
         function showHorizontalAcceptanceFlow() {
-            document.querySelectorAll('.third-menu-item').forEach(i=>i.classList.remove('active'));
-            if (window.event && window.event.target) {
-                window.event.target.classList.add('active');
-            }
+            setActiveMenuItem(window.event && window.event.target ? window.event.target : null);
             document.querySelector('.flow-container').classList.remove('show');
             document.querySelector('#dlBtn').classList.remove('show');
             document.getElementById('flowTitle').innerText = "横向项目验收归档流程";
@@ -340,13 +335,13 @@
                     <div class="accept-node horizontal-mid">项目承担部门和项目负责人应在验收时提供项目合同、项目执行报告、项目成果及相关佐证材料</div>
                     <div class="accept-connector"></div>
                     <div class="accept-node horizontal-bottom">取得委托方验收意见后1个月内完成归档、备案</div>
-                    <div class="flow-bottom-note">无正当理由不办理结题验收手续的，6个月后经费由中心统筹使用</div>
+                    <div class="flow-bottom-note">无正当理由不办理结题验收手续的，6个月后项目经费由中心统筹使用</div>
                 </div>
             `;
             setTimeout(()=>{
                 document.querySelector('.flow-container').classList.add('show');
                 document.querySelector('#dlBtn').classList.add('show');
-            }, 100)
+            }, 100);
         }
 
         function renderBudgetFlow() {
@@ -354,75 +349,54 @@
             container.innerHTML = `
                 <div style="width:100%;display:flex;flex-direction:column;align-items:center;">
                     <div class="section-title">入库阶段</div>
-                    <div class="flow-node">项目承担部门提出设立建议</div>
+                    <div class="flow-node" style="width:min(600px,90%)">项目承担部门提出设立建议</div>
                     <div class="flow-connector"></div>
-                    <div class="flow-node">分管领导同意</div>
+                    <div class="flow-node" style="width:min(600px,90%)">分管领导同意</div>
                     <div class="flow-connector"></div>
-                    <div class="flow-node">
-                        外协项目
-                        <span class="sub">填写《外协项目设立建议表》（附件1）</span>
-                    </div>
+                    <div class="flow-node" style="width:min(600px,90%)">外协项目<span class="sub">填写《外协项目设立建议表》（附件1）</span></div>
                     <div class="flow-connector"></div>
                     <div class="branch-wrap" style="width:100%;">
                         <div class="branch-row" style="position:relative;">
-                            <div class="branch-col" style="padding-right:10px;">
-                                <div class="branch-node" style="border-color:#f59e0b;width:360px;">
-                                    预算经费
-                                    <span class="sub">在50万元（含）以上的</span>
-                                </div>
+                            <div class="branch-col" style="padding-right:8px;">
+                                <div class="branch-node" style="border-color:#f59e0b;width:min(330px,96%)">预算经费<span class="sub">在50万元（含）以上的</span></div>
                                 <div class="branch-connector-v"></div>
-                                <div class="branch-node" style="border-color:#f59e0b;width:360px;font-size:20px;">
-                                    提交科技管理部门审核、论证形成总体情况建议
-                                </div>
+                                <div class="branch-node" style="border-color:#f59e0b;width:min(330px,96%);font-size:15px">提交科技管理部门审核、论证形成总体情况建议</div>
                                 <div class="branch-connector-v"></div>
-                                <div class="branch-node" style="border-color:#f59e0b;width:360px;font-size:20px;">
-                                    报相关业务主管司局审核同意
-                                </div>
+                                <div class="branch-node" style="border-color:#f59e0b;width:min(330px,96%);font-size:15px">报相关业务主管司局审核同意</div>
                                 <div class="branch-connector-v"></div>
-                                <div class="branch-node" style="border-color:#f59e0b;width:360px;font-size:20px;">
-                                    中心党委会审议通过
+                                <div class="branch-node" style="border-color:#f59e0b;width:min(330px,96%);font-size:15px">中心党委会审议通过</div>
+                            </div>
+                            <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:8px;position:relative;min-height:360px;">
+                                <div style="width:3px;height:100%;background:#1e5eff;position:relative;">
+                                    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#f4f6f9;padding:0 8px;color:#1f2d3d;font-size:15px;font-weight:500;white-space:nowrap;border-radius:6px;border:1px solid #1e5eff;">或</div>
                                 </div>
                             </div>
-                            <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10px;position:relative;min-height:500px;">
-                                <div style="width:4px;height:100%;background:#3b82f6;position:relative;">
-                                    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#0f172a;padding:0 10px;color:#e5e7eb;font-size:20px;font-weight:500;white-space:nowrap;border-radius:6px;border:1px solid #3b82f6;">或</div>
-                                </div>
-                            </div>
-                            <div class="branch-col" style="padding-left:10px;">
-                                <div class="branch-node" style="border-color:#10b981;width:360px;">
-                                    预算经费
-                                    <span class="sub">在50万元以下的</span>
-                                </div>
+                            <div class="branch-col" style="padding-left:8px;">
+                                <div class="branch-node" style="border-color:#10b981;width:min(330px,96%)">预算经费<span class="sub">在50万元以下的</span></div>
                                 <div class="branch-connector-v"></div>
-                                <div class="branch-node" style="border-color:#10b981;width:360px;font-size:20px;">
-                                    提交科技管理部门审核、论证形成总体情况建议
-                                </div>
+                                <div class="branch-node" style="border-color:#10b981;width:min(330px,96%);font-size:15px">提交科技管理部门审核、论证形成总体情况建议</div>
                                 <div class="branch-connector-v"></div>
-                                <div class="branch-node" style="border-color:#10b981;width:360px;font-size:20px;">
-                                    中心党委会审议通过
-                                </div>
+                                <div class="branch-node" style="border-color:#10b981;width:min(330px,96%);font-size:15px">中心党委会审议通过</div>
                             </div>
                         </div>
-                        <div style="width:4px;height:50px;background:#3b82f6;position:relative;margin:0 auto;">
-                            <div style="position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);border:12px solid transparent;border-top-color:#3b82f6;"></div>
+                        <div style="width:3px;height:30px;background:#1e5eff;position:relative;margin:0 auto;">
+                            <div style="position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top-color:#1e5eff;"></div>
                         </div>
                     </div>
-                    <div class="flow-node">内部公示3个工作日</div>
+                    <div class="flow-node" style="width:min(600px,90%)">内部公示3个工作日</div>
                     <div class="flow-connector"></div>
-                    <div class="flow-node">报部外协项目公示</div>
+                    <div class="flow-node" style="width:min(600px,90%)">报部外协项目公示</div>
                     <div class="flow-connector"></div>
                     <div class="section-title">"一上"阶段</div>
-                    <div class="flow-node">按审定意见修改完善</div>
+                    <div class="flow-node" style="width:min(600px,90%)">按审定意见修改完善</div>
                     <div class="flow-connector"></div>
                     <div class="section-title">"二上"阶段</div>
-                    <div class="flow-node">填写《外协项目设立备案表》（附件2）</div>
+                    <div class="flow-node" style="width:min(600px,90%)">填写《外协项目设立备案表》（附件2）</div>
                     <div class="flow-connector"></div>
-                    <div class="flow-node">科技管理部门汇总</div>
+                    <div class="flow-node" style="width:min(600px,90%)">科技管理部门汇总</div>
                     <div class="flow-connector"></div>
-                    <div class="flow-node">中心党委会审议通过</div>
-                    <div class="flow-bottom-note">
-                        <span class="note-highlight">注：</span> 无正当理由不办理结题验收手续的，6个月后项目经费由中心统筹使用
-                    </div>
+                    <div class="flow-node" style="width:min(600px,90%)">中心党委会审议通过</div>
+                    <div class="flow-bottom-note">无正当理由不办理结题验收手续的，6个月后项目经费由中心统筹使用</div>
                 </div>
             `;
             document.getElementById('flowTitle').innerText = '部门预算外协项目立项流程';
@@ -432,25 +406,22 @@
             document.getElementById('dlBtn').classList.add('show');
         }
         function showBudgetFlow() {
+            setActiveMenuItem(null);
             renderBudgetFlow();
-            document.querySelectorAll('.third-menu-item').forEach(i=>i.classList.remove('active'));
-            if (window.event && window.event.target) {
-                window.event.target.classList.add('active');
-            }
             document.querySelector('.flow-container').classList.add('show');
         }
 
         function renderResearchHorizontalFlow() {
             const container = document.getElementById('flowContent');
             container.innerHTML = `
-                <div style="width:100%;display:flex;flex-direction:column;align-items:center;padding:20px 0;">
-                    <div class="flow-node" style="width:700px;font-size:26px;">项目负责人提出设立建议</div>
+                <div class="compact-flow" style="padding:10px 0;">
+                    <div class="flow-node">项目负责人提出设立建议</div>
                     <div class="flow-connector"></div>
-                    <div class="flow-node" style="width:700px;font-size:26px;">填写《外协项目设立备案表》（附件2）</div>
+                    <div class="flow-node">填写《外协项目设立备案表》（附件2）</div>
                     <div class="flow-connector"></div>
-                    <div class="flow-node" style="width:700px;font-size:26px;">科技管理部门和财务管理部门会签</div>
+                    <div class="flow-node">科技管理部门和财务管理部门会签</div>
                     <div class="flow-connector"></div>
-                    <div class="flow-node" style="width:700px;font-size:26px;">分管领导和分管科技的领导同意后立项</div>
+                    <div class="flow-node">分管领导和分管科技的领导同意后立项</div>
                 </div>
             `;
             document.getElementById('flowTitle').innerText = '科研与横向项目的外协项目立项流程';
@@ -460,11 +431,8 @@
             document.getElementById('dlBtn').classList.add('show');
         }
         function showResearchHorizontalFlow() {
+            setActiveMenuItem(window.event && window.event.target ? window.event.target : null);
             renderResearchHorizontalFlow();
-            document.querySelectorAll('.third-menu-item').forEach(i=>i.classList.remove('active'));
-            if (window.event && window.event.target) {
-                window.event.target.classList.add('active');
-            }
             document.querySelector('.flow-container').classList.add('show');
         }
 
@@ -476,51 +444,51 @@
             if (type === 0) {
                 title = '外协单位确定流程（预算金额 < 100万元）';
                 html = `
-                    <div style="width:100%;max-width:1100px;display:flex;flex-direction:column;align-items:center;padding:20px 0;gap:20px;">
-                        <div style="font-size:24px;color:#e5e7eb;font-weight:600;letter-spacing:2px;width:100%;text-align:center;background:#1a2233;padding:10px 0;border-radius:8px;">阶段二：单位确定</div>
-                        <div style="width:100%;border:2px solid #3b82f6;border-radius:12px;overflow:hidden;background:#1e293b;">
-                            <div style="display:flex;border-bottom:2px solid #3b82f6;">
-                                <div style="width:200px;flex-shrink:0;border-right:2px solid #3b82f6;padding:20px 10px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;color:#e5e7eb;background:#1a2233;">
+                    <div style="width:100%;max-width:1000px;display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:12px;">
+                        <div style="font-size:17px;color:#1e5eff;font-weight:600;letter-spacing:2px;width:100%;text-align:center;background:#eef4ff;padding:8px 0;border-radius:8px;">阶段二：单位确定</div>
+                        <div style="width:100%;border:2px solid #1e5eff;border-radius:10px;overflow:hidden;background:#fff;">
+                            <div style="display:flex;border-bottom:2px solid #1e5eff;">
+                                <div style="width:180px;flex-shrink:0;border-right:2px solid #1e5eff;padding:12px 8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:#1e5eff;background:#eef4ff;">
                                     预算金额 < 100万元
                                 </div>
-                                <div style="flex:1;padding:20px 15px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:20px;color:#e5e7eb;line-height:1.6;background:#1e293b;">
+                                <div style="flex:1;padding:12px 12px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:15.5px;color:#1f2d3d;line-height:1.55;background:#fff;">
                                     原则上遴选：由科技管理部门牵头组织，<br>按照遴选实施细则(附件3)确定
                                 </div>
                             </div>
-                            <div style="display:flex;border-bottom:2px solid #3b82f6;">
-                                <div style="width:200px;flex-shrink:0;border-right:2px solid #3b82f6;padding:20px 10px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#94a3b8;background:#1a2233;line-height:1.5;text-align:center;">
+                            <div style="display:flex;border-bottom:2px solid #1e5eff;">
+                                <div style="width:180px;flex-shrink:0;border-right:2px solid #1e5eff;padding:12px 8px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#5a6b85;background:#eef4ff;line-height:1.5;text-align:center;">
                                     < 100万元，且外协单位<br>为竞争性方式确定
                                 </div>
-                                <div style="flex:1;padding:25px 15px;display:flex;align-items:center;justify-content:space-around;gap:5px;background:#1e293b;flex-wrap:wrap;">
-                                    <div style="display:flex;align-items:center;gap:10px;">
-                                        <div style="background:#0f172a;border:2px solid #60a5fa;border-radius:10px;padding:14px 18px;text-align:center;min-width:100px;font-size:20px;color:#e5e7eb;line-height:1.4;">评价<br>报告</div>
-                                        <div style="color:#3b82f6;font-size:28px;font-weight:bold;">➜</div>
-                                        <div style="background:#0f172a;border:2px solid #60a5fa;border-radius:10px;padding:14px 18px;text-align:center;min-width:110px;font-size:20px;color:#e5e7eb;line-height:1.4;">科技<br>管理<br>部门<br>会签</div>
-                                        <div style="color:#3b82f6;font-size:28px;font-weight:bold;">➜</div>
-                                        <div style="background:#0f172a;border:2px solid #60a5fa;border-radius:10px;padding:14px 18px;text-align:center;min-width:120px;font-size:18px;color:#e5e7eb;line-height:1.4;">中心党<br>委会审<br>议通过<br><span style="font-size:14px;color:#94a3b8;">后续用</span></div>
-                                        <div style="color:#3b82f6;font-size:28px;font-weight:bold;">➜</div>
-                                        <div style="background:#0f172a;border:2px solid #fbbf24;border-radius:10px;padding:14px 18px;text-align:center;min-width:100px;font-size:18px;color:#fbbf24;line-height:1.4;">延续<br>不得<br>超过<br>3年</div>
+                                <div style="flex:1;padding:14px 10px;display:flex;align-items:center;justify-content:space-around;gap:4px;background:#fff;flex-wrap:wrap;">
+                                    <div style="display:flex;align-items:center;gap:6px;">
+                                        <div style="background:#f8fafc;border:1.5px solid #60a5fa;border-radius:8px;padding:9px 12px;text-align:center;min-width:82px;font-size:14px;color:#1f2d3d;line-height:1.35;">评价<br>报告</div>
+                                        <div style="color:#1e5eff;font-size:20px;font-weight:bold;">➜</div>
+                                        <div style="background:#f8fafc;border:1.5px solid #60a5fa;border-radius:8px;padding:9px 12px;text-align:center;min-width:86px;font-size:14px;color:#1f2d3d;line-height:1.35;">科技<br>管理<br>部门<br>会签</div>
+                                        <div style="color:#1e5eff;font-size:20px;font-weight:bold;">➜</div>
+                                        <div style="background:#f8fafc;border:1.5px solid #60a5fa;border-radius:8px;padding:9px 12px;text-align:center;min-width:96px;font-size:13.5px;color:#1f2d3d;line-height:1.35;">中心党<br>委会审<br>议通过<br><span style="font-size:11px;color:#7a8699;">后续用</span></div>
+                                        <div style="color:#1e5eff;font-size:20px;font-weight:bold;">➜</div>
+                                        <div style="background:#f8fafc;border:1.5px solid #f59e0b;border-radius:8px;padding:9px 12px;text-align:center;min-width:82px;font-size:13.5px;color:#d97706;line-height:1.35;font-weight:600;">延续<br>不得<br>超过<br>3年</div>
                                     </div>
                                 </div>
                             </div>
-                            <div style="display:flex;border-bottom:2px solid #3b82f6;">
-                                <div style="width:200px;flex-shrink:0;border-right:2px solid #3b82f6;padding:20px 10px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#f87171;background:#1a2233;line-height:1.5;text-align:center;">
+                            <div style="display:flex;">
+                                <div style="width:180px;flex-shrink:0;border-right:2px solid #1e5eff;padding:12px 8px;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:#ef4444;background:#eef4ff;line-height:1.45;text-align:center;">
                                     时间要求特别紧急、<br>项目内容特殊、只有特定<br>单位才能完成的特殊<br>情况，或遴选不成功
                                 </div>
-                                <div style="flex:1;padding:25px 15px;display:flex;align-items:center;justify-content:space-around;gap:5px;background:#1e293b;flex-wrap:wrap;">
-                                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;">
-                                        <div style="background:#0f172a;border:2px solid #a78bfa;border-radius:10px;padding:14px 18px;text-align:center;min-width:100px;font-size:18px;color:#e5e7eb;line-height:1.4;">提出不<br>公开竞<br>争选择<br>理由</div>
-                                        <div style="color:#3b82f6;font-size:28px;font-weight:bold;">➜</div>
-                                        <div style="background:#0f172a;border:2px solid #a78bfa;border-radius:10px;padding:14px 18px;text-align:center;min-width:100px;font-size:18px;color:#e5e7eb;line-height:1.4;">充分<br>论证<br>比较</div>
-                                        <div style="color:#3b82f6;font-size:28px;font-weight:bold;">➜</div>
-                                        <div style="background:#0f172a;border:2px solid #a78bfa;border-radius:10px;padding:14px 18px;text-align:center;min-width:100px;font-size:18px;color:#e5e7eb;line-height:1.4;">科技管理<br>部门和<br>财务管<br>理部门<br>会签</div>
-                                        <div style="color:#3b82f6;font-size:28px;font-weight:bold;">➜</div>
-                                        <div style="background:#0f172a;border:2px solid #fbbf24;border-radius:10px;padding:14px 18px;text-align:center;min-width:110px;font-size:18px;color:#fbbf24;line-height:1.4;">中心党<br>委会审<br>议通过</div>
+                                <div style="flex:1;padding:14px 10px;display:flex;align-items:center;justify-content:space-around;gap:4px;background:#fff;flex-wrap:wrap;">
+                                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;">
+                                        <div style="background:#f8fafc;border:1.5px solid #a78bfa;border-radius:8px;padding:9px 12px;text-align:center;min-width:82px;font-size:13.5px;color:#1f2d3d;line-height:1.35;">提出不<br>公开竞<br>争选择<br>理由</div>
+                                        <div style="color:#1e5eff;font-size:20px;font-weight:bold;">➜</div>
+                                        <div style="background:#f8fafc;border:1.5px solid #a78bfa;border-radius:8px;padding:9px 12px;text-align:center;min-width:82px;font-size:13.5px;color:#1f2d3d;line-height:1.35;">充分<br>论证<br>比较</div>
+                                        <div style="color:#1e5eff;font-size:20px;font-weight:bold;">➜</div>
+                                        <div style="background:#f8fafc;border:1.5px solid #a78bfa;border-radius:8px;padding:9px 12px;text-align:center;min-width:84px;font-size:13.5px;color:#1f2d3d;line-height:1.35;">科技管理<br>部门和<br>财务管<br>理部门<br>会签</div>
+                                        <div style="color:#1e5eff;font-size:20px;font-weight:bold;">➜</div>
+                                        <div style="background:#f8fafc;border:1.5px solid #f59e0b;border-radius:8px;padding:9px 12px;text-align:center;min-width:90px;font-size:13.5px;color:#d97706;line-height:1.35;font-weight:600;">中心党<br>委会审<br>议通过</div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div style="width:100%;padding:16px 20px;background:#1a2233;border:2px solid #f87171;border-radius:12px;text-align:center;font-size:20px;color:#f87171;line-height:1.6;">
+                        <div style="width:100%;padding:10px 16px;background:#fff5f5;border:1.5px solid #fecaca;border-radius:10px;text-align:center;font-size:14.5px;color:#ef4444;line-height:1.5;">
                             外协单位确定后，在中心内网公示，接受监督
                         </div>
                     </div>
@@ -528,73 +496,57 @@
             } else if (type === 1) {
                 title = '外协单位确定流程（预算金额 100(含)-200万元）';
                 html = `
-                    <div style="width:100%;display:flex;flex-direction:column;align-items:center;padding:20px 0;">
-                        <div style="font-size:24px;color:#60a5fa;font-weight:600;margin-bottom:20px;letter-spacing:4px;border-bottom:2px solid #3b82f6;padding-bottom:8px;width:100%;text-align:center;">阶段二：单位确定</div>
+                    <div style="width:100%;display:flex;flex-direction:column;align-items:center;padding:6px 0;">
+                        <div style="font-size:17px;color:#1e5eff;font-weight:600;margin-bottom:12px;letter-spacing:3px;border-bottom:2px solid #1e5eff;padding-bottom:6px;width:100%;text-align:center;">阶段二：单位确定</div>
                         <table class="unit-table">
                             <tr>
-                                <td class="label-cell" style="width:200px;">预算金额</td>
-                                <td class="content-cell" style="font-size:22px;font-weight:600;color:#f59e0b;">100（含）-200万元</td>
+                                <td class="label-cell">预算金额</td>
+                                <td class="content-cell" style="font-size:17px;font-weight:600;color:#d97706;">100（含）-200万元</td>
+                            </tr>
+                            <tr><td class="label-cell"></td><td class="content-cell">执行政府采购程序</td></tr>
+                            <tr>
+                                <td class="label-cell" style="font-size:14.5px;color:#ef4444;">特殊情况</td>
+                                <td class="content-cell" style="font-size:14.5px;color:#7a8699;">时间要求特别紧急、项目内容特殊、只有特定单位才能完成的特殊情况，或遴选不成功</td>
                             </tr>
                             <tr>
-                                <td class="label-cell"></td>
-                                <td class="content-cell">执行政府采购程序</td>
+                                <td class="label-cell" style="font-size:14px;color:#d97706;">不公开竞争</td>
+                                <td class="content-cell" style="display:flex;flex-direction:column;gap:6px;padding:10px 18px;">
+                                    <div style="font-size:15.5px;font-weight:500;">提出不公开竞争选择理由</div>
+                                    <div style="font-size:15.5px;font-weight:500;">充分论证比较</div>
+                                    <div style="font-size:15.5px;font-weight:500;">科技管理部门和财务管理部门会签</div>
+                                </td>
                             </tr>
-                            <tr>
-                                <td class="label-cell" style="font-size:18px;color:#f87171;">特殊情况</td>
-                                <td class="content-cell" style="font-size:18px;color:#94a3b8;">时间要求特别紧急、项目内容特殊、只有特定单位才能完成的特殊情况，或遴选不成功</td>
-                            </tr>
-                            <tr>
-                                <td class="label-cell" style="font-size:16px;color:#fbbf24;">不公开竞争</td>
-                                <td class="content-cell" style="display:flex;flex-direction:column;gap:8px;padding:12px 24px;">
-                                    <div style="font-size:20px;font-weight:500;">提出不公开竞争选择理由</div>
-                                    <div style="font-size:20px;font-weight:500;">充分论证比较</div>
-                                    <div style="font-size:20px;font-weight:500;">科技管理部门和财务管理部门会签</div>
-                                </div>
-                            </tr>
-                            <tr>
-                                <td class="label-cell"></td>
-                                <td class="content-cell" style="font-size:22px;font-weight:600;color:#fbbf24;">中心党委会审议通过</td>
-                            </tr>
+                            <tr><td class="label-cell"></td><td class="content-cell" style="font-size:17px;font-weight:600;color:#d97706;">中心党委会审议通过</td></tr>
                         </table>
-                        <div class="unit-note">
-                            <span class="highlight">注：</span> 外协单位确定后，在中心内网公示，接受监督
-                        </div>
+                        <div class="unit-note"><span class="highlight">注：</span> 外协单位确定后，在中心内网公示，接受监督</div>
                     </div>
                 `;
             } else {
                 title = '外协单位确定流程（预算金额 ≥ 200万元）';
                 html = `
-                    <div style="width:100%;display:flex;flex-direction:column;align-items:center;padding:20px 0;">
-                        <div style="font-size:24px;color:#60a5fa;font-weight:600;margin-bottom:20px;letter-spacing:4px;border-bottom:2px solid #3b82f6;padding-bottom:8px;width:100%;text-align:center;">阶段二：单位确定</div>
+                    <div style="width:100%;display:flex;flex-direction:column;align-items:center;padding:6px 0;">
+                        <div style="font-size:17px;color:#1e5eff;font-weight:600;margin-bottom:12px;letter-spacing:3px;border-bottom:2px solid #1e5eff;padding-bottom:6px;width:100%;text-align:center;">阶段二：单位确定</div>
                         <table class="unit-table">
                             <tr>
-                                <td class="label-cell" style="width:200px;">预算金额</td>
-                                <td class="content-cell" style="font-size:22px;font-weight:600;color:#a78bfa;">≥ 200万元</td>
+                                <td class="label-cell">预算金额</td>
+                                <td class="content-cell" style="font-size:17px;font-weight:600;color:#7c3aed;">≥ 200万元</td>
+                            </tr>
+                            <tr><td class="label-cell"></td><td class="content-cell">公开招标</td></tr>
+                            <tr>
+                                <td class="label-cell" style="font-size:14.5px;color:#ef4444;">特殊情况</td>
+                                <td class="content-cell" style="font-size:14.5px;color:#7a8699;">时间要求特别紧急、项目内容特殊、只有特定单位才能完成的特殊情况，或遴选不成功</td>
                             </tr>
                             <tr>
-                                <td class="label-cell"></td>
-                                <td class="content-cell">公开招标</td>
+                                <td class="label-cell" style="font-size:14px;color:#d97706;">不公开竞争</td>
+                                <td class="content-cell" style="display:flex;flex-direction:column;gap:6px;padding:10px 18px;">
+                                    <div style="font-size:15.5px;font-weight:500;">提出不公开竞争选择理由</div>
+                                    <div style="font-size:15.5px;font-weight:500;">充分论证比较</div>
+                                    <div style="font-size:15.5px;font-weight:500;">科技管理部门和财务管理部门会签</div>
+                                </td>
                             </tr>
-                            <tr>
-                                <td class="label-cell" style="font-size:18px;color:#f87171;">特殊情况</td>
-                                <td class="content-cell" style="font-size:18px;color:#94a3b8;">时间要求特别紧急、项目内容特殊、只有特定单位才能完成的特殊情况，或遴选不成功</td>
-                            </tr>
-                            <tr>
-                                <td class="label-cell" style="font-size:16px;color:#fbbf24;">不公开竞争</td>
-                                <td class="content-cell" style="display:flex;flex-direction:column;gap:8px;padding:12px 24px;">
-                                    <div style="font-size:20px;font-weight:500;">提出不公开竞争选择理由</div>
-                                    <div style="font-size:20px;font-weight:500;">充分论证比较</div>
-                                    <div style="font-size:20px;font-weight:500;">科技管理部门和财务管理部门会签</div>
-                                </div>
-                            </tr>
-                            <tr>
-                                <td class="label-cell"></td>
-                                <td class="content-cell" style="font-size:22px;font-weight:600;color:#fbbf24;">中心党委会议通过</td>
-                            </tr>
+                            <tr><td class="label-cell"></td><td class="content-cell" style="font-size:17px;font-weight:600;color:#d97706;">中心党委会议通过</td></tr>
                         </table>
-                        <div class="unit-note">
-                            <span class="highlight">注：</span> 外协单位确定后，在中心内网公示，接受监督
-                        </div>
+                        <div class="unit-note"><span class="highlight">注：</span> 外协单位确定后，在中心内网公示，接受监督</div>
                     </div>
                 `;
             }
@@ -608,82 +560,45 @@
         }
 
         function showUnitFlow(type) {
+            setActiveMenuItem(window.event && window.event.target ? window.event.target : null);
             renderUnitFlow(type);
-            document.querySelectorAll('.third-menu-item').forEach(i=>i.classList.remove('active'));
-            if (window.event && window.event.target) {
-                window.event.target.classList.add('active');
-            }
             document.querySelector('.flow-container').classList.add('show');
+        }
+
+        /* 默认进入：左侧菜单折叠，右侧直接显示「部门预算项目申报流程」 */
+        function initDefaultFlow() {
+            const cfg0 = flowConfig[0];
+            document.getElementById('flowTitle').innerText = cfg0.title;
+            document.getElementById('dlText').innerText = cfg0.dlText || '下载';
+            document.getElementById('dlBtn').href = cfg0.dlFile || '#';
+            document.getElementById('dlBtn').download = cfg0.dlFile || '';
+            let html = '<div class="compact-flow">';
+            cfg0.nodes.forEach((node, i) => {
+                html += `<div class="flow-node">${node}</div>`;
+                if(i < cfg0.nodes.length - 1) html += `<div class="flow-connector"></div>`;
+            });
+            html += '</div>';
+            document.getElementById('flowContent').innerHTML = html;
+            document.querySelector('.flow-container').classList.add('show');
+            document.getElementById('dlBtn').classList.add('show');
         }
 
         window.onload = function() {
-            document.querySelector('.flow-container').classList.add('show');
-            showBudgetFlow();
+            initDefaultFlow();
         };
 
-        /* ===== 融合平台：从 localStorage 读取登录态 ===== */
-        const PLATFORM_LS_KEY = 'platformAuth';
-        const PLATFORM_ROLE_LABEL = { admin:'管理员', user:'查看员', input:'录入员' };
-
-        function getPlatformAuth() {
-            try {
-                const raw = localStorage.getItem(PLATFORM_LS_KEY);
-                if (!raw) return null;
-                return JSON.parse(raw);
-            } catch(e) { return null; }
-        }
-
-        function applyPlatformAuth() {
-            const auth = getPlatformAuth();
-
-            if (!auth || !auth.username) {
-                // 未登录：提示从平台进入
-                const titleEl = document.querySelector('.sidebar-title');
-                if (titleEl && !titleEl.dataset.warned) {
-                    titleEl.dataset.warned = '1';
-                    titleEl.insertAdjacentHTML('beforeend',
-                        '<div style="font-size:11px;color:#f87171;margin-top:6px;font-weight:400;">未登录 · 请从平台进入</div>');
-                }
-                return;
-            }
-
-            // 显示账号信息
-            const bar = document.getElementById('platformAccountBar');
-            if (bar) {
-                bar.style.display = 'flex';
-                document.getElementById('accName').textContent = auth.username;
-                document.getElementById('accRole').textContent = PLATFORM_ROLE_LABEL[auth.role] || '';
-            }
-
-            // 录入员无权限查看项目管理
-            if (auth.role === 'input') {
-                document.querySelector('.sidebar').style.display = 'none';
-                const main = document.querySelector('.flow-main');
-                if (main) {
-                    main.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#94a3b8;font-size:16px;">当前账号无权限查看项目管理模块</div>';
-                }
-            }
-        }
-
-        applyPlatformAuth();
-
-        // 退出按钮
-        const accLogoutBtn = document.getElementById('accLogout');
-        if (accLogoutBtn) {
-            accLogoutBtn.addEventListener('click', () => {
-                localStorage.removeItem(PLATFORM_LS_KEY);
-                if (window.opener && !window.opener.closed) {
-                    setTimeout(() => window.close(), 200);
+        /* 平台通信 */
+        window.addEventListener('message', (e) => {
+            const msg = e.data || {};
+            if (msg.type === 'INIT_USER') {
+                if (msg.role === 'input') {
+                    document.querySelector('.sidebar').style.display = 'none';
                 } else {
-                    location.reload();
+                    document.querySelector('.sidebar').style.display = 'flex';
                 }
-            });
-        }
-
-        // 其他标签页退出登录时本页同步
-        window.addEventListener('storage', (e) => {
-            if (e.key === PLATFORM_LS_KEY) location.reload();
+            }
         });
+        window.parent.postMessage({ type: 'REQUEST_USER' }, '*');
     </script>
 </body>
 </html>
