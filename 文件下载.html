@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文件下载</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Microsoft YaHei", sans-serif; background: #f4f6f9; color: #1f2d3d; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+  .page-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px; background: #fff; border-bottom: 1px solid #e6ebf2;
+    flex-shrink: 0;
+  }
+  .page-title { font-size: 18px; font-weight: 600; color: #1f2d3d; display: flex; align-items: center; gap: 8px; }
+  .page-title .dot { width: 5px; height: 18px; background: #1e5eff; border-radius: 3px; }
+
+  .main-wrap { flex: 1; display: flex; overflow: hidden; }
+
+  /* 左侧文件列表 */
+  .file-list-panel {
+    width: 380px; background: #fff; border-right: 1px solid #e6ebf2;
+    display: flex; flex-direction: column; flex-shrink: 0;
+  }
+  .file-list-search { padding: 12px; border-bottom: 1px solid #eef1f6; }
+  .file-list-search input {
+    width: 100%; padding: 9px 12px; border: 1px solid #d6dce5; border-radius: 8px;
+    font-size: 13.5px; outline: none; background: #fbfcfe;
+  }
+  .file-list-search input:focus { border-color: #1e5eff; background: #fff; }
+
+  .file-list { flex: 1; overflow-y: auto; padding: 8px; }
+  .file-item {
+    padding: 10px 12px; border-radius: 8px; cursor: pointer;
+    font-size: 13px; line-height: 1.55; color: #374151;
+    display: flex; align-items: flex-start; gap: 8px;
+    transition: .15s; margin-bottom: 3px; word-break: break-all;
+  }
+  .file-item:hover { background: #f0f5ff; color: #1e5eff; }
+  .file-item.active { background: #eef4ff; color: #1e5eff; font-weight: 600; }
+  .file-item .icon { flex-shrink: 0; font-size: 15px; line-height: 1.3; }
+
+  /* 右侧预览区 */
+  .preview-panel { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: #f4f6f9; }
+  .preview-toolbar {
+    padding: 10px 18px; background: #fff; border-bottom: 1px solid #e6ebf2;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0; min-height: 52px;
+  }
+  .preview-filename {
+    font-size: 14px; font-weight: 600; color: #1f2d3d;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60%;
+  }
+  .download-btn {
+    padding: 7px 16px; background: #10b981; color: #fff; border: none; border-radius: 7px;
+    font-size: 13.5px; font-weight: 500; cursor: pointer; text-decoration: none;
+    display: none; align-items: center; gap: 6px; transition: .2s;
+    box-shadow: 0 2px 8px rgba(16,185,129,.25);
+  }
+  .download-btn:hover { background: #059669; transform: translateY(-1px); }
+  .download-btn.show { display: inline-flex; }
+
+  .preview-body { flex: 1; position: relative; overflow: hidden; }
+  .preview-empty {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; color: #94a3b8; gap: 10px;
+    font-size: 14px;
+  }
+  .preview-empty .big-ico { font-size: 46px; opacity: .5; }
+  .preview-frame {
+    width: 100%; height: 100%; border: none; display: none; background: #fff;
+  }
+  .preview-frame.show { display: block; }
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <div class="page-title"><span class="dot"></span>项目管理办法文件下载</div>
+</div>
+
+<div class="main-wrap">
+  <!-- 左：文件列表 -->
+  <div class="file-list-panel">
+    <div class="file-list-search">
+      <input type="text" id="searchInput" placeholder="🔍 搜索文件名…">
+    </div>
+    <div class="file-list" id="fileList"></div>
+  </div>
+
+  <!-- 右：预览与下载 -->
+  <div class="preview-panel">
+    <div class="preview-toolbar">
+      <div class="preview-filename" id="previewFileName">请选择左侧文件进行预览</div>
+      <a class="download-btn" id="downloadBtn" download>
+        <span>📥</span><span>下载文件</span>
+      </a>
+    </div>
+    <div class="preview-body">
+      <div class="preview-empty" id="previewEmpty">
+        <div class="big-ico">📄</div>
+        <div>点击左侧文件名即可在线预览 PDF</div>
+      </div>
+      <iframe class="preview-frame" id="previewFrame"></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 文件清单（与 GitHub 同级目录 项目管理办法/ 下） ================= */
+const BASE_DIR = '项目管理办法/';
+
+const PDF_FILES = [
+  '中心关于加快推进科技创新及人才工作的实施办法的通知（自然整治发〔2019〕30号）.pdf',
+  '中心关于规范对外战略合作协议管理的通知.pdf',
+  '中心合同管理办法（自然整治发〔2025〕2号）.pdf',
+  '中心外协项目管理办法（自然整治发〔2026〕23号）(1).pdf',
+  '中心外协项目遴选专家库管理办法（自然整治发〔2022〕9号）.pdf',
+  '中心奖励办法（自然整治发〔2026〕24号）.pdf',
+  '中心科技成果转化中心运行管理办法（自然整治发〔2025〕15号）.pdf',
+  '中心科技成果转化办法（自然整治发〔2025〕36号）.pdf',
+  '中心项目管理办法（自然整治发〔2025〕37号）(1).pdf',
+  '关于印发《自然资源部国土整治中心（自然资源部土地科技创新中心）科研工作站管理办法的通知（自然整治发….pdf',
+  '关于规范中心出版物及无形资产管理的通知.pdf',
+  '关于进一步规范中心干部职工论文发表和对外提供提交工作成果资料事项的通知（2023年4月27日）.pdf'
+];
+
+let currentSelected = null;
+
+const fileListEl = document.getElementById('fileList');
+const searchInput = document.getElementById('searchInput');
+const previewFrame = document.getElementById('previewFrame');
+const previewEmpty = document.getElementById('previewEmpty');
+const previewFileName = document.getElementById('previewFileName');
+const downloadBtn = document.getElementById('downloadBtn');
+
+function renderFileList(keyword = '') {
+  const kw = keyword.trim().toLowerCase();
+  const filtered = PDF_FILES.filter(f => !kw || f.toLowerCase().includes(kw));
+
+  if (!filtered.length) {
+    fileListEl.innerHTML = `<div style="text-align:center;padding:30px;color:#94a3b8;font-size:13px;">没有匹配的文件</div>`;
+    return;
+  }
+
+  fileListEl.innerHTML = filtered.map(f => {
+    const active = f === currentSelected ? 'active' : '';
+    return `<div class="file-item ${active}" data-file="${encodeURIComponent(f)}">
+      <span class="icon">📄</span>
+      <span>${f}</span>
+    </div>`;
+  }).join('');
+
+  fileListEl.querySelectorAll('.file-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const file = decodeURIComponent(item.dataset.file);
+      selectFile(file);
+    });
+  });
+}
+
+function selectFile(fileName) {
+  currentSelected = fileName;
+  const fileUrl = BASE_DIR + encodeURIComponent(fileName);
+
+  // 更新列表高亮
+  fileListEl.querySelectorAll('.file-item').forEach(i => {
+    i.classList.toggle('active', decodeURIComponent(i.dataset.file) === fileName);
+  });
+
+  // 右侧工具栏
+  previewFileName.textContent = fileName;
+  previewFileName.title = fileName;
+
+  // 显示下载按钮
+  downloadBtn.href = fileUrl;
+  downloadBtn.download = fileName;
+  downloadBtn.classList.add('show');
+
+  // 显示 PDF 预览
+  previewEmpty.style.display = 'none';
+  previewFrame.classList.add('show');
+  previewFrame.src = fileUrl;
+}
+
+searchInput.addEventListener('input', () => renderFileList(searchInput.value));
+
+/* 初始化 */
+renderFileList();
+
+/* 平台消息兼容（可选） */
+window.addEventListener('message', (e) => {
+  const msg = e.data || {};
+  if (msg.type === 'INIT_USER') {
+    // 本模块对查看/管理员开放；如需限制 input 角色可在此处理
+  }
+});
+window.parent.postMessage({ type: 'REQUEST_USER' }, '*');
+</script>
+</body>
+</html>
