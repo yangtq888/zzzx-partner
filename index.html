@@ -49,7 +49,7 @@
 
   .top-nav { display:flex; gap:10px; align-items:center; margin-left:40px; flex:1; }
   .nav-tab {
-    padding:9px 20px; border-radius:9px; cursor:pointer;
+    padding:9px 18px; border-radius:9px; cursor:pointer;
     font-size:15px; font-weight:600; color:rgba(255,255,255,.85);
     background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15);
     transition:.2s; display:flex; align-items:center; gap:7px;
@@ -86,12 +86,12 @@
   }
   .frame-loading.show { display:flex; }
 
-  @media (max-width:900px) {
+  @media (max-width:1050px) {
     .brand .b-line1 { font-size:14px; }
     .brand .b-line2 { font-size:12px; }
-    .top-nav { margin-left:16px; }
-    .nav-tab { padding:7px 12px; font-size:13px; }
-    .top-btn { padding:6px 10px; font-size:12px; }
+    .top-nav { margin-left:16px; gap:6px; }
+    .nav-tab { padding:7px 10px; font-size:13px; }
+    .top-btn { padding:6px 9px; font-size:12px; }
   }
 </style>
 </head>
@@ -120,6 +120,12 @@
       </div>
       <div class="nav-tab" data-module="partner" data-src="合作伙伴系统.html" id="tabPartner">
         <span class="ico">🤝</span><span>合作伙伴管理</span>
+      </div>
+      <div class="nav-tab" data-module="ledger" data-src="横向项目台账.html" id="tabLedger">
+        <span class="ico">📊</span><span>横向项目台账</span>
+      </div>
+      <div class="nav-tab" data-module="files" data-src="文件下载.html" id="tabFiles">
+        <span class="ico">📁</span><span>文件下载</span>
       </div>
     </div>
 
@@ -165,14 +171,23 @@ async function requestDB(path, options = {}) {
 function applyRoleVisibility(role) {
   const tabProject = document.getElementById('tabProject');
   const tabPartner = document.getElementById('tabPartner');
+  const tabLedger = document.getElementById('tabLedger');
+  const tabFiles = document.getElementById('tabFiles');
+
   if (role === 'input') {
-    // 录入员不显示「项目管理流程」按钮
+    // 录入员：仅展示合作伙伴管理
     tabProject.classList.add('hidden');
+    tabLedger.classList.add('hidden');
+    tabFiles.classList.add('hidden');
     tabPartner.classList.remove('hidden');
   } else {
+    // admin / user：全部显示
     tabProject.classList.remove('hidden');
     tabPartner.classList.remove('hidden');
+    tabLedger.classList.remove('hidden');
+    tabFiles.classList.remove('hidden');
   }
+
   const isAdmin = role === 'admin';
   document.querySelectorAll('.admin-only').forEach(btn => btn.classList.toggle('show', isAdmin));
 }
@@ -195,7 +210,6 @@ function setLoggedIn(user, role, chineseName) {
 
   applyRoleVisibility(role || 'user');
 
-  // 录入员默认进入「合作伙伴管理」；其他角色默认进入「项目管理流程」
   const firstTab = (role === 'input')
     ? document.getElementById('tabPartner')
     : document.getElementById('tabProject');
