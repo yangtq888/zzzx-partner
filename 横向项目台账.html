@@ -16,7 +16,6 @@
   .page-title { font-size: 18px; font-weight: 600; color: #1f2d3d; display: flex; align-items: center; gap: 8px; }
   .page-title .dot { width: 5px; height: 18px; background: #1e5eff; border-radius: 3px; }
 
-  /* 管理员按钮（预留，后续启用增删改时默认显示） */
   .head-add-btn {
     padding: 8px 18px; background: #1e5eff; color: #fff; border: none; border-radius: 8px;
     font-size: 14px; font-weight: 600; cursor: pointer; transition: .2s;
@@ -44,18 +43,36 @@
   .btn-primary:hover { background: #1648c8; }
   .result-info { font-size: 13px; color: #7a8699; margin: 4px 0 12px; }
 
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; }
-  .card { background: #fff; border-radius: 12px; padding: 16px; cursor: pointer; transition: .15s; border-left: 4px solid #1e5eff; position: relative; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 14px; }
+  .card { background: #fff; border-radius: 12px; padding: 16px; cursor: pointer; transition: .15s; border-left: 4px solid #1e5eff; position: relative; display: flex; flex-direction: column; }
   .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(30,94,255,.15); }
-  .card .name { font-size: 15px; font-weight: 600; margin-bottom: 6px; padding-right: 110px; }
+  .card .name { font-size: 15px; font-weight: 600; margin-bottom: 6px; padding-right: 110px; line-height: 1.45; }
   .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
   .tag { font-size: 12px; padding: 2px 8px; border-radius: 20px; background: #eef4ff; color: #1e5eff; }
   .tag.gray { background: #f1f3f7; color: #5a6b85; }
   .tag.warn { background: #fff4e6; color: #d97706; }
   .tag.green { background: #e8f8f1; color: #059669; }
+  .tag.status { background: #e8f8f1; color: #059669; }
   .meta { font-size: 12.5px; color: #5a6b85; line-height: 1.7; }
-  .amount-line { margin-top: 8px; font-size: 13.5px; color: #0a7a4b; background: #f0fbf5; padding: 6px 10px; border-radius: 6px; font-weight: 600; }
   mark { background: #fff3a3; padding: 0 2px; border-radius: 3px; }
+
+  /* 卡片底部金额三栏：合同金额 / 到账金额 / 未到账金额 */
+  .amount-row {
+    display: flex; gap: 8px; margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .amount-item {
+    flex: 1; min-width: 100px;
+    padding: 6px 10px; border-radius: 7px;
+    font-size: 12.5px; line-height: 1.4;
+  }
+  .amount-item .a-lbl { font-size: 11px; opacity: .85; margin-bottom: 2px; display: block; }
+  .amount-item .a-val { font-size: 13.5px; font-weight: 700; }
+
+  .amount-contract { background: #eef4ff; color: #1e5eff; }
+  .amount-received { background: #f0fbf5; color: #0a7a4b; }
+  .amount-unreceived { background: #fff1f1; color: #ef4444; }
+
   .card-actions { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; }
   .card-actions button { border: none; border-radius: 6px; padding: 4px 8px; font-size: 12px; cursor: pointer; transition: .2s; }
   .card-actions .edit-btn { background: #eef4ff; color: #1e5eff; }
@@ -71,6 +88,8 @@
   .field { margin-bottom: 14px; }
   .field .k { font-size: 12px; color: #7a8699; margin-bottom: 3px; }
   .field .v { font-size: 13.5px; line-height: 1.75; white-space: pre-wrap; color: #374151; }
+  .field .v.red { color: #ef4444; font-weight: 600; }
+  .field .v.green { color: #0a7a4b; font-weight: 600; }
 
   .form-group { margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px; }
   .form-group label { font-size: 13.5px; font-weight: 600; color: #374151; }
@@ -102,11 +121,12 @@
   <div class="wrap">
     <div class="stats" id="stats"></div>
     <div class="filters">
-      <div class="row"><input class="search-main" id="kw" placeholder="🔍 搜索项目名称 / 委托方 / 项目负责人 / 合同类型…"></div>
+      <div class="row"><input class="search-main" id="kw" placeholder="🔍 搜索项目名称 / 委托方 / 项目负责人 / 项目组成员 / 合同类型 / 状态…"></div>
       <div class="select-row">
         <select id="fYear"><option value="">全部立项年度</option></select>
         <select id="fType"><option value="">全部合同类型</option></select>
         <select id="fLeader"><option value="">全部项目负责人</option></select>
+        <select id="fStatus"><option value="">全部项目状态</option></select>
       </div>
       <div class="row"><button class="btn" id="reset">重置</button><button class="btn btn-primary" id="export">导出筛选结果</button></div>
     </div>
@@ -122,7 +142,7 @@
     </div>
   </div>
 
-  <!-- 表单弹窗（预留增删改） -->
+  <!-- 表单弹窗（预留增删改，同时补齐了新字段） -->
   <div class="modal-bg" id="formModalBg">
     <div class="modal">
       <div class="modal-head"><h2 id="formTitle">添加项目</h2><button class="close" id="formClose">×</button></div>
@@ -131,7 +151,7 @@
         <div class="form-group"><label>项目名称 <span class="req">*</span></label><input type="text" id="fProjectName"></div>
         <div class="form-row-2">
           <div class="form-group"><label>立项年度 <span class="req">*</span></label><input type="text" id="fYearInput" placeholder="如 2025"></div>
-          <div class="form-group"><label>项目周期 <span class="req">*</span></label><input type="text" id="fCycle" placeholder="如 2025.01-2025.12"></div>
+          <div class="form-group"><label>项目周期 <span class="req">*</span></label><input type="text" id="fCycle" placeholder="如 2025/3/1-2025/8/1"></div>
         </div>
         <div class="form-group"><label>委托方名称 <span class="req">*</span></label><input type="text" id="fClient"></div>
         <div class="form-row-2">
@@ -139,6 +159,7 @@
           <div class="form-group"><label>合同类型 <span class="req">*</span></label>
             <select id="fContractType">
               <option value="">请选择</option>
+              <option value="横向项目">横向项目</option>
               <option value="技术开发">技术开发</option>
               <option value="技术服务">技术服务</option>
               <option value="技术咨询">技术咨询</option>
@@ -147,9 +168,25 @@
             </select>
           </div>
         </div>
+        <div class="form-group"><label>项目组成员</label><textarea id="fMembers" style="min-height:70px;" placeholder="多人用顿号分隔，如：张三、李四、王五"></textarea></div>
+        <div class="form-row-2">
+          <div class="form-group"><label>项目状态</label>
+            <select id="fStatusInput">
+              <option value="">请选择</option>
+              <option value="进行中">进行中</option>
+              <option value="已完成">已完成</option>
+              <option value="已结题">已结题</option>
+              <option value="已终止">已终止</option>
+            </select>
+          </div>
+          <div class="form-group"><label>序号</label><input type="number" id="fSeqNo" placeholder="可选，自动排序"></div>
+        </div>
         <div class="form-row-2">
           <div class="form-group"><label>合同金额（万元） <span class="req">*</span></label><input type="number" step="0.01" id="fAmount" placeholder="如 120.5"></div>
-          <div class="form-group"><label>序号</label><input type="number" id="fSeqNo" placeholder="可选，自动排序"></div>
+          <div class="form-group"><label>到账金额（万元）</label><input type="number" step="0.01" id="fReceived" placeholder="如 60"></div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group"><label>未到账金额（万元）</label><input type="number" step="0.01" id="fUnreceived" placeholder="留空可自动计算"></div>
         </div>
         <div class="form-group"><label>备注</label><textarea id="fRemark" style="min-height:70px;"></textarea></div>
         <button class="login-btn" id="saveFormBtn" style="margin-top: 10px;">保存项目</button>
@@ -201,18 +238,15 @@ let editingId = null;
 let deletingId = null;
 const $ = s => document.querySelector(s);
 
-/* 初始化 */
 (function init() {
   const auth = readPlatformAuth();
   if (auth) {
     currentUser = auth.username;
     currentUserRole = auth.role || 'user';
-    enterMain();
   } else {
-    // 未登录时也展示（允许直接打开测试），但隐藏写操作
     currentUserRole = 'user';
-    enterMain();
   }
+  enterMain();
 })();
 
 function readPlatformAuth() {
@@ -229,7 +263,6 @@ function readPlatformAuth() {
 
 function enterMain() {
   document.getElementById('mainPage').style.display = 'block';
-  // 管理员才显示添加按钮（预留增删改接口，本次不强制启用；如需启用把默认 show 打开）
   const addBtn = document.getElementById('addBtn');
   if (currentUserRole === 'admin') addBtn.classList.add('show');
   initData();
@@ -248,10 +281,9 @@ window.addEventListener('message', (e) => {
 });
 window.parent.postMessage({ type: 'REQUEST_USER' }, '*');
 
-/* 数据加载 */
 async function initData() {
   try {
-    const res = await requestDB('hxxmtz?select=*&order=id.asc');
+    const res = await requestDB('hxxmtz?select=*&order=seq_no.asc.nullslast,id.asc');
     DATA = res || [];
     buildFilterOptions();
     renderStats();
@@ -266,10 +298,12 @@ function buildFilterOptions() {
   const years = [...new Set(DATA.map(d => d.approval_year).filter(Boolean))].sort((a,b)=>b.localeCompare(a,'zh'));
   const types = [...new Set(DATA.map(d => d.contract_type).filter(Boolean))];
   const leaders = [...new Set(DATA.map(d => d.leader).filter(Boolean))];
+  const statuses = [...new Set(DATA.map(d => d.project_status).filter(Boolean))];
 
   fillSelect('#fYear', years, '全部立项年度');
   fillSelect('#fType', types, '全部合同类型');
   fillSelect('#fLeader', leaders, '全部项目负责人');
+  fillSelect('#fStatus', statuses, '全部项目状态');
 }
 function fillSelect(sel, arr, defaultText) {
   const el = $(sel);
@@ -279,17 +313,23 @@ function fillSelect(sel, arr, defaultText) {
 function renderStats() {
   const total = DATA.length;
   const totalAmount = DATA.reduce((s, d) => s + (Number(d.contract_amount) || 0), 0);
-  const years = new Set(DATA.map(d => d.approval_year).filter(Boolean)).size;
-  const leaders = new Set(DATA.map(d => d.leader).filter(Boolean)).size;
+  const totalReceived = DATA.reduce((s, d) => s + (Number(d.received_amount) || 0), 0);
+  const totalUnreceived = DATA.reduce((s, d) => {
+    if (d.unreceived_amount != null && d.unreceived_amount !== '') return s + Number(d.unreceived_amount);
+    const c = Number(d.contract_amount) || 0;
+    const r = Number(d.received_amount) || 0;
+    return s + Math.max(0, c - r);
+  }, 0);
+
   $('#stats').innerHTML = `
     <div class="stat"><div class="num">${total}</div><div class="lbl">项目总数</div></div>
     <div class="stat"><div class="num">${totalAmount.toFixed(2)}</div><div class="lbl">合同总金额（万元）</div></div>
-    <div class="stat"><div class="num">${years}</div><div class="lbl">覆盖立项年度</div></div>
-    <div class="stat"><div class="num">${leaders}</div><div class="lbl">项目负责人数</div></div>
+    <div class="stat"><div class="num" style="color:#0a7a4b;">${totalReceived.toFixed(2)}</div><div class="lbl">到账总金额（万元）</div></div>
+    <div class="stat"><div class="num" style="color:#ef4444;">${totalUnreceived.toFixed(2)}</div><div class="lbl">未到账总金额（万元）</div></div>
   `;
 }
 
-const state = { kw:"", year:"", type:"", leader:"" };
+const state = { kw:"", year:"", type:"", leader:"", status:"" };
 
 function filterData() {
   const kw = state.kw.trim().toLowerCase();
@@ -297,9 +337,11 @@ function filterData() {
     if (state.year && String(d.approval_year || '') !== state.year) return false;
     if (state.type && (d.contract_type || '') !== state.type) return false;
     if (state.leader && (d.leader || '') !== state.leader) return false;
+    if (state.status && (d.project_status || '') !== state.status) return false;
     const allText = [
       d.seq_no, d.project_name, d.approval_year, d.project_cycle,
-      d.client_name, d.leader, d.contract_type, d.contract_amount, d.remark
+      d.client_name, d.leader, d.project_members, d.contract_type,
+      d.project_status, d.contract_amount, d.received_amount, d.unreceived_amount, d.remark
     ].join(' ').toLowerCase();
     if (kw && !allText.includes(kw)) return false;
     return true;
@@ -312,6 +354,15 @@ function hl(text, kw) {
   return String(text).replace(new RegExp(safe, "gi"), m => `<mark>${m}</mark>`);
 }
 
+/* 计算未到账金额（如果字段为空，则按 合同金额 - 到账金额 兜底） */
+function getUnreceived(d) {
+  if (d.unreceived_amount != null && d.unreceived_amount !== '') return Number(d.unreceived_amount);
+  if (d.received_amount != null && d.received_amount !== '' && d.contract_amount != null && d.contract_amount !== '') {
+    return Math.max(0, Number(d.contract_amount) - Number(d.received_amount));
+  }
+  return null;
+}
+
 function renderCards(list) {
   $('#info').textContent = `共找到 ${list.length} 条项目记录`;
   if (!list.length) {
@@ -321,17 +372,24 @@ function renderCards(list) {
   const isAdmin = currentUserRole === 'admin';
 
   $('#cards').innerHTML = list.map(d => {
+    const statusTag = d.project_status
+      ? `<span class="tag status">${d.project_status}</span>`
+      : '';
     const tags = [
       `<span class="tag">${d.contract_type || '未分类'}</span>`,
       d.approval_year ? `<span class="tag gray">${d.approval_year}年</span>` : '',
-      d.project_cycle ? `<span class="tag gray">${d.project_cycle}</span>` : ''
+      d.project_cycle ? `<span class="tag gray">${d.project_cycle}</span>` : '',
+      statusTag
     ].join('');
 
     const actions = isAdmin
       ? `<div class="card-actions"><button class="edit-btn" data-id="${d.id}">编辑</button><button class="del-btn" data-id="${d.id}">删除</button></div>`
       : '';
 
-    const amount = d.contract_amount != null ? Number(d.contract_amount).toFixed(2) : '-';
+    const contractVal = d.contract_amount != null && d.contract_amount !== '' ? Number(d.contract_amount).toFixed(2) : '-';
+    const receivedVal = d.received_amount != null && d.received_amount !== '' ? Number(d.received_amount).toFixed(2) : '-';
+    const unrecRaw = getUnreceived(d);
+    const unrecVal = unrecRaw != null ? unrecRaw.toFixed(2) : '-';
 
     return `<div class="card" data-id="${d.id}">
       ${actions}
@@ -339,7 +397,20 @@ function renderCards(list) {
       <div class="tags">${tags}</div>
       <div class="meta"><b>委托方：</b>${hl(d.client_name || '-', state.kw)}</div>
       <div class="meta"><b>负责人：</b>${hl(d.leader || '-', state.kw)}</div>
-      <div class="amount-line">💰 合同金额：${amount} 万元</div>
+      <div class="amount-row">
+        <div class="amount-item amount-contract">
+          <span class="a-lbl">合同金额（万元）</span>
+          <span class="a-val">${contractVal}</span>
+        </div>
+        <div class="amount-item amount-received">
+          <span class="a-lbl">到账金额（万元）</span>
+          <span class="a-val">${receivedVal}</span>
+        </div>
+        <div class="amount-item amount-unreceived">
+          <span class="a-lbl">未到账金额（万元）</span>
+          <span class="a-val">${unrecVal}</span>
+        </div>
+      </div>
     </div>`;
   }).join('');
 
@@ -356,11 +427,18 @@ function renderCards(list) {
   });
 }
 
-/* 详情弹窗 */
+/* 详情弹窗：展示包括新加 4 字段在内的全部信息 */
 function openModal(id) {
   const d = DATA.find(x => x.id === id); if (!d) return;
   $('#mTitle').textContent = d.project_name || '项目详情';
-  const F = (k, v) => v ? `<div class="field"><div class="k">${k}</div><div class="v">${v}</div></div>` : '';
+  const F = (k, v) => (v !== null && v !== undefined && v !== '') ? `<div class="field"><div class="k">${k}</div><div class="v">${v}</div></div>` : '';
+
+  const contractVal = d.contract_amount != null && d.contract_amount !== '' ? Number(d.contract_amount).toFixed(2) + ' 万元' : '';
+  const receivedVal = d.received_amount != null && d.received_amount !== '' ? Number(d.received_amount).toFixed(2) + ' 万元' : '';
+  const unrecRaw = getUnreceived(d);
+  const unrecVal = unrecRaw != null ? `<span style="color:#ef4444;font-weight:700;">${unrecRaw.toFixed(2)} 万元</span>` : '';
+  const receivedValHtml = receivedVal ? `<span style="color:#0a7a4b;font-weight:600;">${receivedVal}</span>` : '';
+
   $('#mBody').innerHTML = `
     ${F('序号', d.seq_no)}
     ${F('项目名称', d.project_name)}
@@ -368,8 +446,12 @@ function openModal(id) {
     ${F('项目周期', d.project_cycle)}
     ${F('委托方名称', d.client_name)}
     ${F('项目负责人', d.leader)}
+    ${F('项目组成员', d.project_members)}
     ${F('合同类型', d.contract_type)}
-    ${F('合同金额（万元）', d.contract_amount != null ? Number(d.contract_amount).toFixed(2) : '')}
+    ${F('项目状态', d.project_status)}
+    ${F('合同金额（万元）', contractVal)}
+    ${receivedValHtml ? `<div class="field"><div class="k">到账金额（万元）</div><div class="v">${receivedValHtml}</div></div>` : ''}
+    ${unrecVal ? `<div class="field"><div class="k">未到账金额（万元）</div><div class="v">${unrecVal}</div></div>` : ''}
     ${F('备注', d.remark)}
   `;
   $('#modalBg').classList.add('show');
@@ -377,7 +459,7 @@ function openModal(id) {
 $('#mClose').onclick = () => $('#modalBg').classList.remove('show');
 $('#modalBg').onclick = e => { if (e.target.id === 'modalBg') $('#modalBg').classList.remove('show'); };
 
-/* 添加/编辑（预留接口，逻辑与合作伙伴系统一致） */
+/* 添加/编辑（预留） */
 $('#addBtn').addEventListener('click', () => {
   editingId = null;
   $('#formTitle').textContent = '添加项目';
@@ -397,7 +479,11 @@ function openEditForm(id) {
   $('#fClient').value = d.client_name || '';
   $('#fLeaderInput').value = d.leader || '';
   $('#fContractType').value = d.contract_type || '';
+  $('#fMembers').value = d.project_members || '';
+  $('#fStatusInput').value = d.project_status || '';
   $('#fAmount').value = d.contract_amount != null ? d.contract_amount : '';
+  $('#fReceived').value = d.received_amount != null ? d.received_amount : '';
+  $('#fUnreceived').value = d.unreceived_amount != null ? d.unreceived_amount : '';
   $('#fSeqNo').value = d.seq_no || '';
   $('#fRemark').value = d.remark || '';
   $('#formError').style.display = 'none';
@@ -412,6 +498,10 @@ $('#saveFormBtn').addEventListener('click', async () => {
   const leader = $('#fLeaderInput').value.trim();
   const ctype = $('#fContractType').value;
   const amount = $('#fAmount').value;
+  const members = $('#fMembers').value.trim();
+  const statusVal = $('#fStatusInput').value;
+  const received = $('#fReceived').value;
+  const unreceived = $('#fUnreceived').value;
   const seqNo = $('#fSeqNo').value;
   const remark = $('#fRemark').value.trim();
 
@@ -426,8 +516,12 @@ $('#saveFormBtn').addEventListener('click', async () => {
     project_cycle: cycle,
     client_name: client,
     leader: leader,
+    project_members: members || null,
     contract_type: ctype,
+    project_status: statusVal || null,
     contract_amount: Number(amount),
+    received_amount: received !== '' ? Number(received) : null,
+    unreceived_amount: unreceived !== '' ? Number(unreceived) : null,
     seq_no: seqNo ? Number(seqNo) : null,
     remark: remark
   };
@@ -476,28 +570,43 @@ $('#confirmOk').addEventListener('click', async () => {
   }
 });
 
-/* 搜索与导出 */
+/* 搜索、筛选与导出 */
 const sync = () => {
   state.kw = $('#kw').value;
   state.year = $('#fYear').value;
   state.type = $('#fType').value;
   state.leader = $('#fLeader').value;
+  state.status = $('#fStatus').value;
   renderCards(filterData());
 };
 $('#kw').addEventListener('input', sync);
-['#fYear','#fType','#fLeader'].forEach(s => $(s).addEventListener('change', sync));
+['#fYear','#fType','#fLeader','#fStatus'].forEach(s => $(s).addEventListener('change', sync));
 $('#reset').onclick = () => {
   $('#kw').value = '';
-  ['#fYear','#fType','#fLeader'].forEach(s => $(s).value = '');
+  ['#fYear','#fType','#fLeader','#fStatus'].forEach(s => $(s).value = '');
   sync();
 };
 $('#export').onclick = () => {
   const list = filterData();
-  const header = ['序号','项目名称','立项年度','项目周期','委托方名称','项目负责人','合同类型','合同金额（万元）','备注'];
-  const rows = list.map((d, i) => [
-    d.seq_no || (i + 1), d.project_name, d.approval_year, d.project_cycle,
-    d.client_name, d.leader, d.contract_type, d.contract_amount, d.remark
-  ]);
+  const header = ['序号','项目名称','立项年度','项目周期','委托方名称','项目负责人','项目组成员','合同类型','项目状态','合同金额（万元）','到账金额（万元）','未到账金额（万元）','备注'];
+  const rows = list.map((d, i) => {
+    const unrec = getUnreceived(d);
+    return [
+      d.seq_no || (i + 1),
+      d.project_name,
+      d.approval_year,
+      d.project_cycle,
+      d.client_name,
+      d.leader,
+      d.project_members,
+      d.contract_type,
+      d.project_status,
+      d.contract_amount,
+      d.received_amount,
+      unrec != null ? unrec.toFixed(2) : '',
+      d.remark
+    ];
+  });
   const csv = [header, ...rows].map(r => r.map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(',')).join('\n');
   const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
