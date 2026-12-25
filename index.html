@@ -9,30 +9,18 @@
   html, body { height:100%; }
   body { font-family:-apple-system, "Microsoft YaHei", sans-serif; color:#1f2d3d; overflow:hidden; background:#f4f6f9; }
 
-  #platformLogin {
-    position:fixed; inset:0; background:#f4f6f9;
-    display:flex; align-items:center; justify-content:center; z-index:9999;
-  }
-  .login-card {
-    background:#fff; width:100%; max-width:400px; padding:40px 32px;
-    border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.1); text-align:center;
-  }
+  /* 登录页 */
+  #platformLogin { position:fixed; inset:0; background:#f4f6f9; display:flex; align-items:center; justify-content:center; z-index:9999; }
+  .login-card { background:#fff; width:100%; max-width:400px; padding:40px 32px; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.1); text-align:center; }
   .login-card h1 { font-size:20px; color:#1f2d3d; margin-bottom:24px; font-weight:600; line-height:1.6; }
-  .login-card input {
-    width:100%; padding:12px 16px; margin-bottom:16px;
-    border:1px solid #d6dce5; border-radius:8px; font-size:15px;
-    outline:none; transition:.2s; background:#fff; color:#1f2d3d;
-  }
+  .login-card input { width:100%; padding:12px 16px; margin-bottom:16px; border:1px solid #d6dce5; border-radius:8px; font-size:15px; outline:none; transition:.2s; background:#fff; color:#1f2d3d; }
   .login-card input:focus { border-color:#1e5eff; box-shadow:0 0 0 3px rgba(30,94,255,.1); }
-  .login-card button {
-    width:100%; padding:12px; background:#1e5eff; color:#fff;
-    border:none; border-radius:8px; font-size:16px; font-weight:600;
-    cursor:pointer; transition:.2s;
-  }
+  .login-card button { width:100%; padding:12px; background:#1e5eff; color:#fff; border:none; border-radius:8px; font-size:16px; font-weight:600; cursor:pointer; transition:.2s; }
   .login-card button:hover { background:#1648c8; }
   .login-card button:disabled { background:#9bb0e6; cursor:not-allowed; }
   .login-error { color:#ef4444; font-size:13px; margin-top:12px; display:none; }
 
+  /* 主界面 */
   #app { height:100%; display:none; flex-direction:column; background:#f4f6f9; }
   #app.show { display:flex; }
 
@@ -42,7 +30,6 @@
     padding:0 24px; height:68px; flex-shrink:0;
     box-shadow:0 2px 12px rgba(10,47,168,.28); z-index:100;
   }
-
   .brand { display:flex; flex-direction:column; justify-content:center; line-height:1.35; white-space:nowrap; flex-shrink:0; }
   .brand .b-line1 { font-size:16px; font-weight:600; letter-spacing:.5px; }
   .brand .b-line2 { font-size:14px; font-weight:500; opacity:.88; letter-spacing:1px; margin-top:2px; }
@@ -86,6 +73,43 @@
   }
   .frame-loading.show { display:flex; }
 
+  /* ============ 全局用户管理弹窗 ============ */
+  .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,.5); display:none; align-items:center; justify-content:center; padding:20px; z-index:10000; }
+  .modal-bg.show { display:flex; }
+  .modal { background:#fff; border-radius:14px; max-width:640px; width:100%; max-height:88vh; display:flex; flex-direction:column; overflow:hidden; }
+  .modal-head { background:#fff; padding:18px 22px; border-bottom:1px solid #eef1f6; display:flex; justify-content:space-between; align-items:center; }
+  .modal-head h2 { font-size:17px; color:#1f2d3d; }
+  .close { cursor:pointer; font-size:22px; color:#94a3b8; background:none; border:none; }
+  .modal-body { padding:18px 22px 24px; overflow-y:auto; }
+
+  .user-section-title { font-size:14px; font-weight:600; color:#374151; margin:4px 0 10px; display:flex; align-items:center; justify-content:space-between; }
+  .user-list { border:1px solid #eef1f6; border-radius:10px; overflow:hidden; margin-bottom:18px; max-height:280px; overflow-y:auto; }
+  .user-item { display:flex; align-items:center; justify-content:space-between; padding:10px 14px; border-bottom:1px solid #f1f3f7; font-size:13.5px; gap:10px; }
+  .user-item:last-child { border-bottom:none; }
+  .user-item .u-name { display:flex; flex-direction:column; gap:3px; color:#374151; min-width:150px; }
+  .user-item .u-cn { font-weight:600; color:#1f2d3d; }
+  .user-item .u-username { font-size:12px; color:#94a3b8; }
+  .user-item .u-badges { display:flex; gap:5px; flex-wrap:wrap; flex:1; }
+  .u-badge { font-size:11px; padding:2px 8px; border-radius:20px; background:#eef4ff; color:#1e5eff; white-space:nowrap; }
+  .u-badge.admin { background:#e8f8f1; color:#059669; }
+  .u-badge.input { background:#fff7ed; color:#ea580c; }
+  .u-badge.module { background:#f1f3f7; color:#5a6b85; }
+  .user-item .u-del { border:none; background:#fef2f2; color:#ef4444; border-radius:6px; padding:4px 10px; font-size:12px; cursor:pointer; transition:.2s; flex-shrink:0; }
+  .user-item .u-del:hover { background:#ef4444; color:#fff; }
+  .user-item .u-del:disabled { background:#f1f3f7; color:#b0b8c4; cursor:not-allowed; }
+
+  .user-form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+  .user-input { width:100%; padding:10px 12px; border:1px solid #d6dce5; border-radius:8px; font-size:13.5px; outline:none; background:#fbfcfe; }
+  .user-input:focus { border-color:#1e5eff; background:#fff; }
+  .module-check-group { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; padding:10px 12px; background:#f8fafc; border:1px solid #e6ebf2; border-radius:8px; }
+  .module-check-group label { display:flex; align-items:center; gap:5px; font-size:13.5px; color:#374151; cursor:pointer; }
+  .role-select { width:100%; padding:10px 12px; border:1px solid #d6dce5; border-radius:8px; font-size:13.5px; background:#fbfcfe; margin-bottom:14px; }
+  .form-error { color:#ef4444; font-size:13px; margin-bottom:10px; display:none; }
+  .save-btn { width:100%; padding:11px; background:#1e5eff; color:#fff; border:none; border-radius:8px; font-size:15px; font-weight:600; cursor:pointer; transition:.2s; }
+  .save-btn:hover { background:#1648c8; }
+  .save-btn:disabled { background:#9bb0e6; cursor:not-allowed; }
+  .user-hint { font-size:12px; color:#94a3b8; margin-top:8px; }
+
   @media (max-width:1050px) {
     .brand .b-line1 { font-size:14px; }
     .brand .b-line2 { font-size:12px; }
@@ -97,6 +121,7 @@
 </head>
 <body>
 
+<!-- ============ 登录页 ============ -->
 <div id="platformLogin">
   <div class="login-card">
     <h1>自然资源部国土整治中心<br>项目管理平台</h1>
@@ -107,6 +132,7 @@
   </div>
 </div>
 
+<!-- ============ 主界面 ============ -->
 <div id="app">
   <div class="topbar">
     <div class="brand">
@@ -143,12 +169,63 @@
   </div>
 </div>
 
+<!-- ============ 全局用户管理弹窗 ============ -->
+<div class="modal-bg" id="userModalBg">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>用户管理</h2>
+      <button class="close" id="userModalClose">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="user-section-title">
+        <span>已有用户（<span id="userCount">0</span>）</span>
+      </div>
+      <div class="user-list" id="userList"></div>
+
+      <div class="user-section-title"><span>注册新用户</span></div>
+      <div class="form-error" id="userFormError"></div>
+
+      <div class="user-form-row">
+        <input type="text" id="newUsername" class="user-input" placeholder="登录用户名（字母/数字/下划线）">
+        <input type="text" id="newChineseName" class="user-input" placeholder="中文姓名（如：张三）">
+      </div>
+      <div class="user-form-row">
+        <input type="password" id="newUserPwd" class="user-input" placeholder="密码（不少于4位）">
+        <select id="newUserRole" class="user-input">
+          <option value="user">角色：用户（可查看）</option>
+          <option value="input">角色：录入员（仅录入）</option>
+          <option value="admin">角色：管理员</option>
+        </select>
+      </div>
+
+      <div class="user-section-title" style="margin-top:6px;"><span>可见模块（systermallow）</span></div>
+      <div class="module-check-group" id="newUserModules">
+        <label><input type="checkbox" value="项目管理流程"> 项目管理流程</label>
+        <label><input type="checkbox" value="合作伙伴管理"> 合作伙伴管理</label>
+        <label><input type="checkbox" value="横向项目台账"> 横向项目台账</label>
+        <label><input type="checkbox" value="文件下载"> 文件下载</label>
+      </div>
+
+      <button class="save-btn" id="registerUserBtn">注册用户</button>
+      <div class="user-hint">说明：角色控制操作权限（查看/录入/管理），可见模块（systermallow）控制登录后能看到哪些顶部模块。admin 默认可见全部，不可删除。</div>
+    </div>
+  </div>
+</div>
+
 <script>
 const SUPABASE_URL = 'https://iyqjrwhllvccchndwxjf.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5cWpyd2hsbHZjY2NobmR3eGpmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NTQxNTQsImV4cCI6MjExMTIzMDE1NH0.kgEk7uGu3h2Um3GJy7padVfesb1dM5uin-8rdQ1ovKY';
 
 const frame = document.getElementById('moduleFrame');
 const frameLoading = document.getElementById('frameLoading');
+
+/* 模块配置（名称需与 systermallow 中的值保持一致） */
+const MODULE_TABS = {
+  '项目管理流程': document.getElementById('tabProject'),
+  '合作伙伴管理': document.getElementById('tabPartner'),
+  '横向项目台账': document.getElementById('tabLedger'),
+  '文件下载': document.getElementById('tabFiles')
+};
 
 async function requestDB(path, options = {}) {
   const url = `${SUPABASE_URL}/rest/v1/${path}`;
@@ -168,34 +245,35 @@ async function requestDB(path, options = {}) {
   return text ? JSON.parse(text) : {};
 }
 
-function applyRoleVisibility(role) {
-  const tabProject = document.getElementById('tabProject');
-  const tabPartner = document.getElementById('tabPartner');
-  const tabLedger = document.getElementById('tabLedger');
-  const tabFiles = document.getElementById('tabFiles');
+/* 解析 systermallow 字段（逗号分隔） */
+function parseModules(str) {
+  if (!str) return [];
+  return String(str).split(/[,，]/).map(s => s.trim()).filter(Boolean);
+}
 
-  if (role === 'input') {
-    // 录入员：仅展示合作伙伴管理
-    tabProject.classList.add('hidden');
-    tabLedger.classList.add('hidden');
-    tabFiles.classList.add('hidden');
-    tabPartner.classList.remove('hidden');
+/* 根据角色和 systermallow 显示模块 tab */
+function applyRoleVisibility(role, allowModules) {
+  let visibleList = [];
+  if (role === 'admin') {
+    visibleList = Object.keys(MODULE_TABS);
   } else {
-    // admin / user：全部显示
-    tabProject.classList.remove('hidden');
-    tabPartner.classList.remove('hidden');
-    tabLedger.classList.remove('hidden');
-    tabFiles.classList.remove('hidden');
+    visibleList = allowModules && allowModules.length ? allowModules : ['合作伙伴管理'];
   }
+
+  Object.entries(MODULE_TABS).forEach(([name, tab]) => {
+    const show = role === 'admin' || visibleList.includes(name);
+    tab.classList.toggle('hidden', !show);
+  });
 
   const isAdmin = role === 'admin';
   document.querySelectorAll('.admin-only').forEach(btn => btn.classList.toggle('show', isAdmin));
 }
 
-function setLoggedIn(user, role, chineseName) {
+function setLoggedIn(user, role, chineseName, allowModules) {
   sessionStorage.setItem('currentUser', user);
   sessionStorage.setItem('currentUserRole', role || 'user');
   sessionStorage.setItem('currentChineseName', chineseName || '');
+  sessionStorage.setItem('currentAllowModules', JSON.stringify(allowModules || []));
 
   document.getElementById('platformLogin').style.display = 'none';
   document.getElementById('app').classList.add('show');
@@ -208,12 +286,24 @@ function setLoggedIn(user, role, chineseName) {
     cnEl.classList.add('hidden');
   }
 
-  applyRoleVisibility(role || 'user');
+  applyRoleVisibility(role || 'user', allowModules || []);
 
-  const firstTab = (role === 'input')
-    ? document.getElementById('tabPartner')
-    : document.getElementById('tabProject');
-  switchModule(firstTab);
+  // 决定默认进入哪个模块：
+  // 1. 若角色是 input 且 systermallow 包含「横向项目台账」→ 进横向项目台账
+  // 2. 若角色是 input 且 systermallow 包含「合作伙伴管理」→ 进合作伙伴管理
+  // 3. 否则进第一个可见模块（admin 默认项目管理流程）
+  let firstTab = null;
+  if (role === 'input') {
+    if (allowModules.includes('横向项目台账')) {
+      firstTab = MODULE_TABS['横向项目台账'];
+    } else if (allowModules.includes('合作伙伴管理')) {
+      firstTab = MODULE_TABS['合作伙伴管理'];
+    }
+  }
+  if (!firstTab) {
+    firstTab = Array.from(document.querySelectorAll('.nav-tab')).find(t => !t.classList.contains('hidden'));
+  }
+  if (firstTab) switchModule(firstTab);
 }
 
 function setLoggedOut() {
@@ -228,7 +318,9 @@ function setLoggedOut() {
   const u = sessionStorage.getItem('currentUser');
   const r = sessionStorage.getItem('currentUserRole');
   const cn = sessionStorage.getItem('currentChineseName') || '';
-  if (u && r) setLoggedIn(u, r, cn);
+  let mods = [];
+  try { mods = JSON.parse(sessionStorage.getItem('currentAllowModules') || '[]'); } catch(e) {}
+  if (u && r) setLoggedIn(u, r, cn, mods);
 })();
 
 document.getElementById('loginBtn').addEventListener('click', async () => {
@@ -244,7 +336,9 @@ document.getElementById('loginBtn').addEventListener('click', async () => {
     const res = await requestDB(`users?username=eq.${encodeURIComponent(u)}&password=eq.${encodeURIComponent(p)}&select=*`);
     if (res && res.length > 0) {
       const row = res[0];
-      setLoggedIn(row.username || u, row.role || 'user', row.userchinesename || '');
+      const role = row.role || 'user';
+      const allowModules = parseModules(row.systermallow);
+      setLoggedIn(row.username || u, role, row.userchinesename || '', allowModules);
     } else {
       err.textContent = '用户名或密码错误，请重试'; err.style.display = 'block';
     }
@@ -264,6 +358,7 @@ document.getElementById('btnLogout').addEventListener('click', () => {
   setTimeout(() => setLoggedOut(), 100);
 });
 
+/* 修改密码：转交合作伙伴模块弹窗 */
 document.getElementById('btnChangePwd').addEventListener('click', () => {
   const partnerTab = document.getElementById('tabPartner');
   if (partnerTab && !partnerTab.classList.contains('active')) {
@@ -274,16 +369,109 @@ document.getElementById('btnChangePwd').addEventListener('click', () => {
   }
 });
 
+/* ================= 全局用户管理 ================= */
+const userModalBg = document.getElementById('userModalBg');
+
 document.getElementById('btnUserManage').addEventListener('click', () => {
-  const partnerTab = document.getElementById('tabPartner');
-  if (partnerTab && !partnerTab.classList.contains('active')) {
-    switchModule(partnerTab);
-    setTimeout(() => { try { frame.contentWindow.postMessage({ type:'OPEN_USER_MANAGE' }, '*'); } catch(e) {} }, 700);
-  } else {
-    try { frame.contentWindow.postMessage({ type:'OPEN_USER_MANAGE' }, '*'); } catch(e) {}
+  document.getElementById('userFormError').style.display = 'none';
+  document.getElementById('newUsername').value = '';
+  document.getElementById('newChineseName').value = '';
+  document.getElementById('newUserPwd').value = '';
+  document.getElementById('newUserRole').value = 'user';
+  document.querySelectorAll('#newUserModules input[type=checkbox]').forEach(cb => cb.checked = false);
+  renderUserList();
+  userModalBg.classList.add('show');
+});
+document.getElementById('userModalClose').addEventListener('click', () => userModalBg.classList.remove('show'));
+userModalBg.addEventListener('click', e => { if (e.target === userModalBg) userModalBg.classList.remove('show'); });
+
+async function renderUserList() {
+  const listEl = document.getElementById('userList');
+  listEl.innerHTML = '<div style="text-align:center;padding:20px;color:#94a3b8;">加载中...</div>';
+
+  try {
+    const users = await requestDB('users?select=username,role,userchinesename,systermallow&order=username.asc');
+    document.getElementById('userCount').textContent = users.length;
+
+    listEl.innerHTML = users.map(u => {
+      const isAdmin = u.username === 'admin' || u.role === 'admin';
+      const cn = (u.userchinesename || '').trim();
+      const roleText = u.role === 'admin' ? '管理员' : (u.role === 'input' ? '录入员' : '用户');
+      const roleBadgeCls = u.role === 'admin' ? 'admin' : (u.role === 'input' ? 'input' : '');
+      const mods = parseModules(u.systermallow);
+      const moduleBadges = mods.map(m => `<span class="u-badge module">${m}</span>`).join('');
+
+      return `<div class="user-item">
+        <div class="u-name">
+          <span class="u-cn">${cn || u.username}</span>
+          <span class="u-username">${u.username}</span>
+        </div>
+        <div class="u-badges">
+          <span class="u-badge ${roleBadgeCls}">${roleText}</span>
+          ${moduleBadges}
+        </div>
+        <button class="u-del" data-name="${u.username}" ${u.username === 'admin' ? 'disabled title="超级管理员不可删除"' : ''}>删除</button>
+      </div>`;
+    }).join('');
+
+    listEl.querySelectorAll('.u-del').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const name = btn.dataset.name;
+        if (name === 'admin') return;
+        if (!confirm(`确定要删除用户「${name}」吗？`)) return;
+        try {
+          await requestDB(`users?username=eq.${name}`, { method: 'DELETE' });
+          renderUserList();
+        } catch (err) { alert('删除失败：' + err.message); }
+      });
+    });
+  } catch (err) {
+    listEl.innerHTML = `<div style="color:red;text-align:center;">加载失败：${err.message}</div>`;
+  }
+}
+
+document.getElementById('registerUserBtn').addEventListener('click', async () => {
+  const name = document.getElementById('newUsername').value.trim();
+  const cn = document.getElementById('newChineseName').value.trim();
+  const pwd = document.getElementById('newUserPwd').value.trim();
+  const role = document.getElementById('newUserRole').value;
+  const err = document.getElementById('userFormError');
+  err.style.display = 'none';
+
+  const checkedModules = Array.from(document.querySelectorAll('#newUserModules input[type=checkbox]:checked')).map(cb => cb.value);
+
+  if (!name || !pwd) { err.textContent = '请输入用户名和密码'; err.style.display = 'block'; return; }
+  if (pwd.length < 4) { err.textContent = '密码不能少于4位'; err.style.display = 'block'; return; }
+  if (!/^[a-zA-Z0-9_]+$/.test(name)) { err.textContent = '用户名只能包含字母、数字和下划线'; err.style.display = 'block'; return; }
+  if (checkedModules.length === 0) { err.textContent = '请至少选择一个可见模块'; err.style.display = 'block'; return; }
+
+  try {
+    const check = await requestDB(`users?username=eq.${name}&select=username`);
+    if (check.length > 0) { err.textContent = '该用户名已存在'; err.style.display = 'block'; return; }
+
+    await requestDB('users', {
+      method: 'POST',
+      body: JSON.stringify({
+        username: name,
+        password: pwd,
+        role: role,
+        userchinesename: cn,
+        systermallow: checkedModules.join(',')
+      })
+    });
+
+    document.getElementById('newUsername').value = '';
+    document.getElementById('newChineseName').value = '';
+    document.getElementById('newUserPwd').value = '';
+    document.getElementById('newUserRole').value = 'user';
+    document.querySelectorAll('#newUserModules input[type=checkbox]').forEach(cb => cb.checked = false);
+    renderUserList();
+  } catch (error) {
+    err.textContent = '注册失败：' + error.message; err.style.display = 'block';
   }
 });
 
+/* ================= 模块切换 ================= */
 function loadModule(src) {
   frameLoading.classList.add('show');
   frame.src = src;
@@ -296,8 +484,12 @@ function injectUserToFrame() {
   const username = sessionStorage.getItem('currentUser');
   const role = sessionStorage.getItem('currentUserRole');
   const chineseName = sessionStorage.getItem('currentChineseName') || '';
+  let allowModules = [];
+  try { allowModules = JSON.parse(sessionStorage.getItem('currentAllowModules') || '[]'); } catch(e) {}
   if (!username) return;
-  try { frame.contentWindow.postMessage({ type:'INIT_USER', username, role, chineseName }, '*'); } catch(e) {}
+  try {
+    frame.contentWindow.postMessage({ type:'INIT_USER', username, role, chineseName, allowModules }, '*');
+  } catch(e) {}
 }
 function switchModule(tab) {
   document.querySelectorAll('.nav-tab').forEach(i => i.classList.remove('active'));
