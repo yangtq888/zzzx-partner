@@ -56,7 +56,7 @@
 		.flow-connector{position:relative;width:3px;height:34px;background:#1e5eff}
 		.flow-connector::after{content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top-color:#1e5eff}
 
-		/* 验收流程（已去掉右侧折线，简洁居中） */
+		/* 验收流程通用 */
 		.acceptance-flow-wrap{width:100%;display:flex;flex-direction:column;align-items:center;padding:6px 0}
 		.accept-row{display:flex;justify-content:center;width:100%}
 		.accept-node{
@@ -85,7 +85,68 @@
 			border:1.5px solid #fecaca; border-radius:10px; background:#fff5f5;
 		}
 
-		/* 立项与合同流程（按参考图） */
+		/* ============ 部门预算项目验收归档（JS动态SVG精准连线·单箭头紧凑版） ============ */
+		.budget-accept-wrap{
+			width:100%; display:flex; flex-direction:column; align-items:center; padding:4px 0;
+		}
+		.budget-svg-stage{
+			position:relative; width:min(860px, 96%);
+			display:flex; flex-direction:column; align-items:center;
+		}
+		.budget-svg-overlay{
+			position:absolute; inset:0; width:100%; height:100%;
+			pointer-events:none; z-index:1;
+		}
+		.budget-svg-overlay svg{ width:100%; height:100%; display:block; overflow:visible; }
+		.budget-layer{
+			position:relative; z-index:2; width:100%;
+			display:flex; flex-direction:column; align-items:center;
+		}
+		.budget-top-node{
+			width:min(640px, 92%); min-height:60px; background:#fff;
+			border:2.5px solid #1e5eff; border-radius:14px;
+			display:flex; align-items:center; justify-content:center;
+			font-size:19px; font-weight:500; color:#1f2d3d;
+			box-shadow:0 3px 10px rgba(30,94,255,.1); padding:10px 20px;
+		}
+		.budget-branch-row{
+			width:min(780px, 92%);
+			display:flex; justify-content:space-between; align-items:center;
+			margin-top:44px;
+			padding:0 54px;
+		}
+		.budget-tag{
+			font-size:14px; font-weight:600; color:#1e5eff;
+			background:#eef4ff; border:1.5px solid #c9d9ff;
+			border-radius:20px; padding:4px 18px;
+			box-shadow:0 2px 6px rgba(30,94,255,.06);
+			white-space:nowrap;
+			position:relative; z-index:2;
+		}
+		.budget-cols{
+			width:min(780px, 92%);
+			display:flex; justify-content:space-between; align-items:flex-start;
+			margin-top:16px; gap:60px;
+		}
+		.budget-col{
+			display:flex; flex-direction:column; align-items:center;
+			width:min(370px, 46%);
+		}
+		.budget-col .accept-node{
+			width:100%; border:2.5px solid #1e5eff; border-radius:12px;
+			background:#fff; padding:11px 18px; font-size:17px; line-height:1.55;
+			text-align:center; color:#1f2d3d; box-shadow:0 3px 10px rgba(30,94,255,.08);
+			position:relative; z-index:2;
+		}
+		.budget-gap-26{ height:26px; }
+		.budget-col.right{ width:0; margin:0; padding:0; overflow:hidden; }
+
+		.budget-common-area{
+			width:100%; display:flex; flex-direction:column; align-items:center;
+			margin-top:64px;
+		}
+
+		/* 立项与合同流程 */
 		.contract-flow-wrap{width:100%;display:flex;flex-direction:column;align-items:center;padding:6px 0}
 		.contract-row{display:flex;align-items:center;justify-content:center;width:100%;position:relative}
 		.contract-node{
@@ -118,6 +179,77 @@
 			content:''; position:absolute; bottom:-8px; left:50%; transform:translateX(-50%);
 			border:8px solid transparent; border-top-color:#1e5eff;
 		}
+
+		/* 年度计划任务管理流程专用 */
+		.annual-flow-wrap{width:100%;display:flex;flex-direction:column;align-items:center;padding:6px 0}
+		.annual-node{
+			width:min(600px,92%); min-height:64px; background:#fff; border:2.5px solid #1e5eff;
+			border-radius:12px; display:flex; align-items:center; justify-content:center;
+			text-align:center; font-size:19px; font-weight:500; line-height:1.55;
+			color:#1f2d3d; padding:12px 20px; box-shadow:0 3px 10px rgba(30,94,255,.1);
+		}
+		.annual-node.small{width:min(440px,86%)}
+		.annual-node.tall{min-height:78px}
+
+		.annual-mid-wrap{
+			position:relative; width:min(600px,92%);
+			display:flex; align-items:center; justify-content:center;
+			padding:14px 0 6px; min-height:210px;
+		}
+		.annual-mid-line{
+			position:absolute; left:50%; top:0; bottom:0;
+			width:3px; background:#1e5eff; transform:translateX(-50%); z-index:1;
+		}
+		.annual-mid-arrow{
+			position:absolute; left:50%; bottom:2px; transform:translateX(-50%);
+			width:0; height:0;
+			border-left:8px solid transparent; border-right:8px solid transparent;
+			border-top:14px solid #1e5eff; z-index:3;
+		}
+		.annual-mid-cols{
+			width:100%; display:flex; justify-content:space-between;
+			position:relative; z-index:2; padding:0 18px; gap:80px;
+		}
+		.annual-mid-col{flex:1;display:flex;flex-direction:column;gap:16px}
+		.hex-node-outer{
+			position:relative; height:62px; background:#1e5eff;
+			clip-path:polygon(14% 0%, 86% 0%, 100% 50%, 86% 100%, 14% 100%, 0% 50%);
+			display:flex; align-items:center; justify-content:center;
+			padding:2.5px; filter:drop-shadow(0 2px 6px rgba(30,94,255,.08));
+		}
+		.hex-node-inner{
+			width:100%; height:100%; background:#fff;
+			clip-path:polygon(14% 0%, 86% 0%, 100% 50%, 86% 100%, 14% 100%, 0% 50%);
+			display:flex; align-items:center; justify-content:center;
+			font-size:18px; font-weight:500; color:#1f2d3d; letter-spacing:1px;
+		}
+		.annual-connector{position:relative;width:3px;height:30px;background:#1e5eff}
+		.annual-connector::after{
+			content:''; position:absolute; bottom:-8px; left:50%; transform:translateX(-50%);
+			border:8px solid transparent; border-top-color:#1e5eff;
+		}
+
+		/* 经费执行与监督流程专用 */
+		.fund-flow-wrap{width:100%;display:flex;flex-direction:column;align-items:center;padding:8px 0}
+		.fund-node{
+			width:min(580px,92%); background:#fff; border:2.5px solid #1e5eff;
+			border-radius:12px; display:flex; align-items:center; justify-content:center;
+			text-align:left; font-size:17px; font-weight:500; line-height:1.75;
+			color:#1f2d3d; padding:16px 24px; box-shadow:0 3px 10px rgba(30,94,255,.08);
+		}
+		.fund-node.compact{min-height:68px;text-align:center;font-size:18px}
+		.fund-node.large{min-height:230px;padding:20px 26px}
+		.fund-node.xlarge{min-height:150px;padding:20px 26px;text-align:center}
+		.fund-connector{width:3px;height:30px;background:#1e5eff}
+
+		/* 项目负责人变更流程专用 */
+		.leader-change-flow{width:100%;display:flex;flex-direction:column;align-items:center;padding:6px 0}
+		.leader-change-flow .flow-node{width:min(620px,92%);min-height:66px;font-size:18px;line-height:1.6;padding:14px 22px}
+		.leader-change-flow .flow-node:nth-child(1){width:min(640px,94%)}
+		.leader-change-flow .flow-node:nth-child(3){width:min(600px,90%)}
+		.leader-change-flow .flow-node:nth-child(5){width:min(360px,76%);min-height:58px}
+		.leader-change-flow .flow-node:nth-child(7){width:min(480px,84%)}
+		.leader-change-flow .flow-connector{height:30px}
 
 		/* 外协分支 */
 		.branch-wrap{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;padding:0 0 6px 0}
@@ -241,10 +373,10 @@
             {title:"部门预算项目立项与合同流程",dlText:"",dlFile:"",noDownload:true,nodes:["签订任务书/合同","项目入库","一上细化","二上细化","预算批复"]},
             {title:"科研项目立项与合同流程",dlText:"附件3下载",dlFile:"附件3.docx",type:"contract",nodes:["签订任务书/合同","立项批复","科技管理部门和财务管理部门会签","分管领导同意","中心主任（授权中心班子其他成员）签订","1个月内完成备案"]},
             {title:"横向项目立项与合同流程",dlText:"附件3下载",dlFile:"附件3.docx",type:"contract",nodes:["签订任务书/合同","立项批复","科技管理部门和财务管理部门会签","分管领导同意","中心主任（授权中心班子其他成员）签订","1个月内完成备案"]},
-            {title:"年度计划任务管理流程",dlText:"附件4下载",dlFile:"附件4.docx",nodes:["编制年度计划任务表","科技管理部门汇总","内网公示5工作日","主任办公会审定","下达任务清单"]},
-            {title:"经费执行与监督",dlText:"财务制度下载",dlFile:"财务制度.docx",nodes:["按照中心财务制度执行","横向项目资金统筹规则","结余资金统筹规则"]},
-            {title:"项目任务（合同）变更流程",dlText:"附件5下载",dlFile:"附件5.docx",nodes:["提交变更申请表","科技管理部门会签","分管领导同意","主任办公会审议通过"]},
-            {title:"项目负责人变更流程",dlText:"委托申请下载",dlFile:"委托申请.docx",nodes:["提交变更申请","多部门会签","中心领导同意","制作委托书签字执行"]},
+            {title:"年度计划任务管理流程",dlText:"附件4下载",dlFile:"附件4.docx",type:"annual",nodes:[]},
+            {title:"经费执行与监督",dlText:"财务制度下载",dlFile:"财务制度.docx",type:"fund",nodes:[]},
+            {title:"项目任务（合同）变更流程",dlText:"附件5下载",dlFile:"附件5.docx",nodes:["提交项目变更申请表<br>（附件5）","科技管理部门会签","部门分管领导同意","中心主任办公会或<br>党委会审议通过"]},
+            {title:"项目负责人变更流程",dlText:"委托申请下载",dlFile:"委托申请.docx",type:"leaderChange",nodes:["项目负责人变更（如调离、长期出国/病假/事假/离岗/）<br>6个月以上因故不能履职，提交书面委托申请或变更申请","被委托人（中心在职）、科技、财务、人事管理部门会签","中心领导同意","制作委托书，双方签字确认后执行"]},
             {title:"外协合同签订流程",dlText:"外协合同模板",dlFile:"外协合同.docx",nodes:["起草外协合同文本","法务审核","双方协商一致","签署合同并备案"]},
             {title:"外协实施监督流程",dlText:"实施监督规范",dlFile:"实施监督.docx",nodes:["制定实施计划","定期进度报告","质量抽查与评估","问题整改与反馈"]},
             {title:"外协经费管理流程",dlText:"经费管理制度",dlFile:"经费管理.docx",nodes:["编制经费预算","按进度拨付经费","经费使用审计","决算与核销"]},
@@ -287,28 +419,75 @@
                 html.push('<div class="contract-row">');
                 html.push(`<div class="contract-node">${node}</div>`);
                 if (isCallSign) {
-                    html.push(`
-                        <div class="contract-side">
-                            <div class="h-line"></div>
-                            <div class="side-cap">必要时法审</div>
-                        </div>
-                    `);
+                    html.push(`<div class="contract-side"><div class="h-line"></div><div class="side-cap">必要时法审</div></div>`);
                 }
                 if (isArchive) {
-                    html.push(`
-                        <div class="contract-side">
-                            <div class="h-line"></div>
-                            <div class="side-bubble">可研/实施方案/任务书/<br>协议/合同<br>+立项备案表<br>（附件3）</div>
-                        </div>
-                    `);
+                    html.push(`<div class="contract-side"><div class="h-line"></div><div class="side-bubble">可研/实施方案/任务书/<br>协议/合同<br>+立项备案表<br>（附件3）</div></div>`);
                 }
                 html.push('</div>');
-                if (idx < nodes.length - 1) {
-                    html.push('<div class="contract-connector"></div>');
-                }
+                if (idx < nodes.length - 1) html.push('<div class="contract-connector"></div>');
             });
             html.push('</div>');
             return html.join('');
+        }
+
+        function renderAnnualFlow() {
+            return `
+                <div class="annual-flow-wrap">
+                    <div class="annual-node tall">
+                        项目承担部门或项目负责人编<br>制年度计划任务表（附件4）
+                    </div>
+                    <div class="annual-mid-wrap">
+                        <div class="annual-mid-line"></div>
+                        <div class="annual-mid-cols">
+                            <div class="annual-mid-col">
+                                <div class="hex-node-outer"><div class="hex-node-inner">课题/任务</div></div>
+                                <div class="hex-node-outer"><div class="hex-node-inner">完成人</div></div>
+                            </div>
+                            <div class="annual-mid-col">
+                                <div class="hex-node-outer"><div class="hex-node-inner">主持人</div></div>
+                                <div class="hex-node-outer"><div class="hex-node-inner">预算安排</div></div>
+                            </div>
+                        </div>
+                        <div class="annual-mid-arrow"></div>
+                    </div>
+                    <div class="annual-node">科技管理部门汇总</div>
+                    <div class="annual-connector"></div>
+                    <div class="annual-node">中心内网公示5个工作日</div>
+                    <div class="annual-connector"></div>
+                    <div class="annual-node small">主任办公会审定</div>
+                    <div class="annual-connector"></div>
+                    <div class="annual-node tall">
+                        科技管理部门<br>下达任务清单<br>（半年和年终各一次）
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFundFlow() {
+            return `
+                <div class="fund-flow-wrap">
+                    <div class="fund-node compact">按照中心财务管理制度执行</div>
+                    <div class="fund-connector"></div>
+                    <div class="fund-node large">
+                        横向项目：其他横向项目资金（除合同规定资金支出内容）按照留存50%的比例由中心统筹使用，如确需调整，每年4月份和9月份，由科技管理部门商财务部门、项目负责人提出间接成本列支比例，经党委会审议后执行。
+                    </div>
+                    <div class="fund-connector"></div>
+                    <div class="fund-node xlarge">
+                        项目执行期结束6个月后仍有结余的，成果转化项目按中心成果转化办法执行，其他项目结余资金由中心统筹使用。
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderLeaderChangeFlow(nodes) {
+            let html = '<div class="leader-change-flow">';
+            nodes.forEach((node, i) => {
+                html += `<div class="flow-node">${node}</div>`;
+                if (i < nodes.length - 1) html += '<div class="flow-connector"></div>';
+            });
+            html += '</div>';
+            return html;
         }
 
         function switchFlow(idx) {
@@ -330,6 +509,12 @@
             let html = '';
             if (cfg.type === 'contract') {
                 html = renderContractFlow(cfg.nodes);
+            } else if (cfg.type === 'annual') {
+                html = renderAnnualFlow();
+            } else if (cfg.type === 'fund') {
+                html = renderFundFlow();
+            } else if (cfg.type === 'leaderChange') {
+                html = renderLeaderChangeFlow(cfg.nodes);
             } else {
                 html = '<div class="compact-flow">';
                 cfg.nodes.forEach((node, i) => {
@@ -346,6 +531,7 @@
             }, 100);
         }
 
+        /* 部门预算项目验收归档（JS动态SVG精准连线·单箭头版） */
         function showBudgetAcceptanceFlow() {
             setActiveMenuItem(window.event && window.event.target ? window.event.target : null);
             document.querySelector('.flow-container').classList.remove('show');
@@ -354,24 +540,141 @@
             document.getElementById('dlText').innerText = "附件6+附件7下载";
             document.getElementById('dlBtn').href = "验收附件包.zip";
             document.getElementById('dlBtn').download = "验收附件包.zip";
+
             document.getElementById('flowContent').innerHTML = `
-                <div class="acceptance-flow-wrap">
-                    <div class="accept-row"><div class="accept-node large-top">3个月内完成总结报告（附件6）</div></div>
-                    <div class="accept-connector"></div>
-                    <div class="accept-row"><div class="accept-node mid-block">需要延期的，到期前1个月向科技管理部门提出书面延期申请，说明延期验收理由（原则上不超过6个月）</div></div>
-                    <div class="accept-connector"></div>
-                    <div class="accept-row"><div class="accept-node mid-line">部门分管领导审批同意</div></div>
-                    <div class="accept-connector"></div>
-                    <div class="accept-row"><div class="accept-node small">提出验收申请</div></div>
-                    <div class="accept-connector"></div>
-                    <div class="accept-row"><div class="accept-node large-bottom">科技管理部门组织验收（附件7）</div></div>
-                    <div class="flow-bottom-note">无正当理由不办理结题验收手续的，6个月后项目经费由中心统筹使用</div>
+                <div class="budget-accept-wrap">
+                    <div class="budget-svg-stage" id="budgetStage">
+                        <div class="budget-svg-overlay">
+                            <svg id="budgetSvg"></svg>
+                        </div>
+
+                        <div class="budget-layer">
+                            <div class="budget-top-node" id="nodeTop">
+                                3个月内完成总结报告（附件6）
+                            </div>
+
+                            <div class="budget-branch-row">
+                                <div class="budget-tag" id="tagDelay">需要延期的</div>
+                                <div class="budget-tag" id="tagOnTime">按时验收的</div>
+                            </div>
+
+                            <div class="budget-cols">
+                                <div class="budget-col left">
+                                    <div class="budget-gap-26"></div>
+                                    <div class="accept-node" id="nodeDelayDesc">
+                                        到期前1个月向科技管理部门提出书面延期申请，说明延期验收理由（原则上不超过6个月）
+                                    </div>
+                                    <div class="budget-gap-26"></div>
+                                    <div class="accept-node" id="nodeLeaderApprove">
+                                        部门分管领导审批同意
+                                    </div>
+                                </div>
+                                <div class="budget-col right"></div>
+                            </div>
+
+                            <div class="budget-common-area">
+                                <div class="accept-row">
+                                    <div class="accept-node small" id="nodeApply" style="min-height:54px;display:flex;align-items:center;justify-content:center;">
+                                        提出验收申请
+                                    </div>
+                                </div>
+                                <div class="budget-gap-26"></div>
+                                <div class="accept-row">
+                                    <div class="accept-node large-bottom" id="nodeOrganize" style="min-height:60px;display:flex;align-items:center;justify-content:center;">
+                                        科技管理部门组织验收（附件7）
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flow-bottom-note">
+                                无正当理由不办理结题验收手续的，6个月后经费由中心统筹使用
+                            </div>
+                        </div>
+                    </div>
                 </div>
             `;
+
             setTimeout(()=>{
                 document.querySelector('.flow-container').classList.add('show');
                 document.querySelector('#dlBtn').classList.add('show');
-            }, 100);
+                drawBudgetAcceptLines();
+            }, 120);
+
+            window.onresize = function() {
+                if (document.getElementById('budgetStage')) drawBudgetAcceptLines();
+            };
+        }
+
+        function drawBudgetAcceptLines() {
+            const stage = document.getElementById('budgetStage');
+            const svg = document.getElementById('budgetSvg');
+            if (!stage || !svg) return;
+
+            const sr = stage.getBoundingClientRect();
+            const getRect = id => {
+                const el = document.getElementById(id);
+                if (!el) return null;
+                const r = el.getBoundingClientRect();
+                return {
+                    l: r.left - sr.left,
+                    r: r.right - sr.left,
+                    t: r.top - sr.top,
+                    b: r.bottom - sr.top,
+                    cx: (r.left + r.right) / 2 - sr.left,
+                    cy: (r.top + r.bottom) / 2 - sr.top
+                };
+            };
+
+            const top = getRect('nodeTop');
+            const tagDelay = getRect('tagDelay');
+            const tagOnTime = getRect('tagOnTime');
+            const delayDesc = getRect('nodeDelayDesc');
+            const leaderApprove = getRect('nodeLeaderApprove');
+            const apply = getRect('nodeApply');
+            const organize = getRect('nodeOrganize');
+
+            if (!top || !tagDelay || !tagOnTime || !delayDesc || !leaderApprove || !apply || !organize) return;
+
+            const leftAxisX = delayDesc.cx;
+            const tagDelayDiff = leftAxisX - tagDelay.cx;
+            if (Math.abs(tagDelayDiff) > 0.5) {
+                const tagEl = document.getElementById('tagDelay');
+                tagEl.style.transform = `translateX(${tagDelayDiff}px)`;
+                tagDelay.cx = leftAxisX;
+                tagDelay.l += tagDelayDiff;
+                tagDelay.r += tagDelayDiff;
+            }
+
+            const rightAxisX = tagOnTime.cx;
+            const centerAxisX = top.cx;
+
+            svg.setAttribute('viewBox', `0 0 ${sr.width} ${sr.height}`);
+            const splitY = top.b + 16;
+            const gapBelow = organize.t - apply.b;
+            const mergeY = apply.t - gapBelow;   // 与下方连接线等长
+
+            const lines = [];
+            lines.push(`<line x1="${centerAxisX}" y1="${top.b}" x2="${centerAxisX}" y2="${splitY}" stroke="#1e5eff" stroke-width="3"/>`);
+            lines.push(`<line x1="${leftAxisX}" y1="${splitY}" x2="${rightAxisX}" y2="${splitY}" stroke="#1e5eff" stroke-width="3"/>`);
+            lines.push(`<line x1="${leftAxisX}" y1="${splitY}" x2="${leftAxisX}" y2="${tagDelay.t}" stroke="#1e5eff" stroke-width="3"/>`);
+            lines.push(`<line x1="${rightAxisX}" y1="${splitY}" x2="${rightAxisX}" y2="${tagOnTime.t}" stroke="#1e5eff" stroke-width="3"/>`);
+            lines.push(`<line x1="${leftAxisX}" y1="${tagDelay.b}" x2="${leftAxisX}" y2="${delayDesc.t - 2}" stroke="#1e5eff" stroke-width="3" marker-end="url(#arrowBlue)"/>`);
+            lines.push(`<line x1="${leftAxisX}" y1="${delayDesc.b}" x2="${leftAxisX}" y2="${leaderApprove.t - 1}" stroke="#1e5eff" stroke-width="3" marker-end="url(#arrowBlue)"/>`);
+            lines.push(`<line x1="${rightAxisX}" y1="${tagOnTime.b}" x2="${rightAxisX}" y2="${mergeY}" stroke="#1e5eff" stroke-width="3"/>`);
+            lines.push(`<line x1="${leftAxisX}" y1="${leaderApprove.b}" x2="${leftAxisX}" y2="${mergeY}" stroke="#1e5eff" stroke-width="3"/>`);
+            lines.push(`<line x1="${leftAxisX}" y1="${mergeY}" x2="${rightAxisX}" y2="${mergeY}" stroke="#1e5eff" stroke-width="3"/>`);
+            lines.push(`<line x1="${centerAxisX}" y1="${mergeY}" x2="${centerAxisX}" y2="${apply.t - 1}" stroke="#1e5eff" stroke-width="3" marker-end="url(#arrowBlue)"/>`);
+            lines.push(`<line x1="${centerAxisX}" y1="${apply.b}" x2="${centerAxisX}" y2="${organize.t - 1}" stroke="#1e5eff" stroke-width="3" marker-end="url(#arrowBlue)"/>`);
+
+            svg.innerHTML = `
+                <defs>
+                    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5"
+                            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e5eff"/>
+                    </marker>
+                </defs>
+                ${lines.join('')}
+            `;
         }
 
         function showResearchAcceptanceFlow() {
@@ -403,16 +706,16 @@
             document.querySelector('.flow-container').classList.remove('show');
             document.querySelector('#dlBtn').classList.remove('show');
             document.getElementById('flowTitle').innerText = "横向项目验收归档流程";
-            document.getElementById('dlText').innerText = "横向项目验收附件下载";
-            document.getElementById('dlBtn').href = "横向验收附件.zip";
-            document.getElementById('dlBtn').download = "横向验收附件.zip";
+            document.getElementById('dlText').innerText = "附件8下载";
+            document.getElementById('dlBtn').href = "附件8.zip";
+            document.getElementById('dlBtn').download = "附件8.zip";
             document.getElementById('flowContent').innerHTML = `
                 <div class="acceptance-flow-wrap">
-                    <div class="accept-row"><div class="accept-node horizontal-top">项目验收前，项目承担部门/项目负责人商委托方完成验收材料准备，经中心科技管理部门审核确认</div></div>
+                    <div class="accept-row"><div class="accept-node research-top">项目验收前，项目承担部门/项目负责人商科技管理部门组织内部评审论证或经中心分管领导审阅</div></div>
                     <div class="accept-connector"></div>
-                    <div class="accept-row"><div class="accept-node horizontal-mid">项目承担部门和项目负责人应在验收时提供项目合同、项目执行报告、项目成果及相关佐证材料</div></div>
+                    <div class="accept-row"><div class="accept-node research-mid">项目承担部门和项目负责人应在验收时提供项目任务书、项目总结报告、项目成果及重要的原始资料等（附件8）</div></div>
                     <div class="accept-connector"></div>
-                    <div class="accept-row"><div class="accept-node horizontal-bottom">取得委托方验收意见后1个月内完成归档、备案</div></div>
+                    <div class="accept-row"><div class="accept-node research-bottom">项目验收后2个月内完成归档、备案</div></div>
                     <div class="flow-bottom-note">无正当理由不办理结题验收手续的，6个月后项目经费由中心统筹使用</div>
                 </div>
             `;
