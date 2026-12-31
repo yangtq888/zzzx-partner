@@ -366,22 +366,27 @@
     </div>
 
     <script>
+        const PM_ATTACH_BASE = '附件/项目管理办法附件/';
         const flowConfig = [
-            {title:"部门预算项目申报流程",dlText:"附件1下载",dlFile:"附件1.docx",nodes:["相关部门编写<br>项目申报文本","科技管理部门<br>组织项目论证<br>(附件1)","财务管理部门<br>组织申报","党委会审定"]},
-            {title:"科研项目申报流程",dlText:"附件2下载",dlFile:"附件2.docx",nodes:["项目负责人<br>填写申报表<br>(附件2)","所在部门同意","科技管理部门会签","分管领导同意","中心主任<br>审定同意","编制申报材料"]},
-            {title:"横向项目申报流程",dlText:"附件2下载",dlFile:"附件2.docx",nodes:["项目负责人<br>填写申报表<br>(附件2)","所在部门同意","科技管理部门会签","分管领导同意","中心主任<br>审定同意","编制申报材料"]},
+            {title:"部门预算项目申报流程",dlText:"附件1下载",dlFile: PM_ATTACH_BASE + "附件1.docx",nodes:["相关部门编写<br>项目申报文本","科技管理部门<br>组织项目论证<br>(附件1)","财务管理部门<br>组织申报","党委会审定"]},
+            {title:"科研项目申报流程",dlText:"附件2下载",dlFile: PM_ATTACH_BASE + "附件2.docx",nodes:["项目负责人<br>填写申报表<br>(附件2)","所在部门同意","科技管理部门会签","分管领导同意","中心主任<br>审定同意","编制申报材料"]},
+            {title:"横向项目申报流程",dlText:"附件2下载",dlFile: PM_ATTACH_BASE + "附件2.docx",nodes:["项目负责人<br>填写申报表<br>(附件2)","所在部门同意","科技管理部门会签","分管领导同意","中心主任<br>审定同意","编制申报材料"]},
             {title:"部门预算项目立项与合同流程",dlText:"",dlFile:"",noDownload:true,nodes:["签订任务书/合同","项目入库","一上细化","二上细化","预算批复"]},
-            {title:"科研项目立项与合同流程",dlText:"附件3下载",dlFile:"附件3.docx",type:"contract",nodes:["签订任务书/合同","立项批复","科技管理部门和财务管理部门会签","分管领导同意","中心主任（授权中心班子其他成员）签订","1个月内完成备案"]},
-            {title:"横向项目立项与合同流程",dlText:"附件3下载",dlFile:"附件3.docx",type:"contract",nodes:["签订任务书/合同","立项批复","科技管理部门和财务管理部门会签","分管领导同意","中心主任（授权中心班子其他成员）签订","1个月内完成备案"]},
-            {title:"年度计划任务管理流程",dlText:"附件4下载",dlFile:"附件4.docx",type:"annual",nodes:[]},
-            {title:"经费执行与监督",dlText:"财务制度下载",dlFile:"财务制度.docx",type:"fund",nodes:[]},
-            {title:"项目任务（合同）变更流程",dlText:"附件5下载",dlFile:"附件5.docx",nodes:["提交项目变更申请表<br>（附件5）","科技管理部门会签","部门分管领导同意","中心主任办公会或<br>党委会审议通过"]},
-            {title:"项目负责人变更流程",dlText:"委托申请下载",dlFile:"委托申请.docx",type:"leaderChange",nodes:["项目负责人变更（如调离、长期出国/病假/事假/离岗/）<br>6个月以上因故不能履职，提交书面委托申请或变更申请","被委托人（中心在职）、科技、财务、人事管理部门会签","中心领导同意","制作委托书，双方签字确认后执行"]},
+            {title:"科研项目立项与合同流程",dlText:"附件3下载",dlFile: PM_ATTACH_BASE + "附件3.docx",type:"contract",nodes:["签订任务书/合同","立项批复","科技管理部门和财务管理部门会签","分管领导同意","中心主任（授权中心班子其他成员）签订","1个月内完成备案"]},
+            {title:"横向项目立项与合同流程",dlText:"附件3下载",dlFile: PM_ATTACH_BASE + "附件3.docx",type:"contract",nodes:["签订任务书/合同","立项批复","科技管理部门和财务管理部门会签","分管领导同意","中心主任（授权中心班子其他成员）签订","1个月内完成备案"]},
+            {title:"年度计划任务管理流程",dlText:"附件4下载",dlFile: PM_ATTACH_BASE + "附件4.docx",type:"annual",nodes:[]},
+            {title:"经费执行与监督",dlText:"",dlFile:"",noDownload:true,type:"fund",nodes:[]},
+            {title:"项目任务（合同）变更流程",dlText:"附件5下载",dlFile: PM_ATTACH_BASE + "附件5.docx",nodes:["提交项目变更申请表<br>（附件5）","科技管理部门会签","部门分管领导同意","中心主任办公会或<br>党委会审议通过"]},
+            {title:"项目负责人变更流程",dlText:"",dlFile:"",noDownload:true,type:"leaderChange",nodes:["项目负责人变更（如调离、长期出国/病假/事假/离岗/）<br>6个月以上因故不能履职，提交书面委托申请或变更申请","被委托人（中心在职）、科技、财务、人事管理部门会签","中心领导同意","制作委托书，双方签字确认后执行"]},
             {title:"外协合同签订流程",dlText:"外协合同模板",dlFile:"外协合同.docx",nodes:["起草外协合同文本","法务审核","双方协商一致","签署合同并备案"]},
             {title:"外协实施监督流程",dlText:"实施监督规范",dlFile:"实施监督.docx",nodes:["制定实施计划","定期进度报告","质量抽查与评估","问题整改与反馈"]},
             {title:"外协经费管理流程",dlText:"经费管理制度",dlFile:"经费管理.docx",nodes:["编制经费预算","按进度拨付经费","经费使用审计","决算与核销"]},
             {title:"外协验收与成果管理流程",dlText:"外协验收材料",dlFile:"外协验收.zip",nodes:["外协单位提交验收申请","组织验收评审","形成验收意见","成果归档与备案","成果转化应用跟踪"]}
         ];
+
+        function removeAcceptanceExtraButtons() {
+            document.querySelectorAll('.accept-dl-extra').forEach(el => el.remove());
+        }
 
         function toggleSub(e) {
             e.classList.toggle('active');
@@ -401,6 +406,7 @@
         }
 
         function expandStaticMenu(e) {
+            removeAcceptanceExtraButtons();
             document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));
             e.classList.add('active');
             document.querySelector('.flow-container').classList.remove('show');
@@ -491,6 +497,7 @@
         }
 
         function switchFlow(idx) {
+            removeAcceptanceExtraButtons();
             setActiveMenuItem(window.event && window.event.target ? window.event.target : null);
             document.querySelector('.flow-container').classList.remove('show');
             document.querySelector('#dlBtn').classList.remove('show');
@@ -531,15 +538,14 @@
             }, 100);
         }
 
-        /* 部门预算项目验收归档（JS动态SVG精准连线·单箭头版） */
+        /* 部门预算项目验收归档（JS动态SVG精准连线·单箭头版 + 附件6/附件7双下载） */
         function showBudgetAcceptanceFlow() {
+            removeAcceptanceExtraButtons();
             setActiveMenuItem(window.event && window.event.target ? window.event.target : null);
             document.querySelector('.flow-container').classList.remove('show');
             document.querySelector('#dlBtn').classList.remove('show');
+
             document.getElementById('flowTitle').innerText = "部门预算项目验收归档流程";
-            document.getElementById('dlText').innerText = "附件6+附件7下载";
-            document.getElementById('dlBtn').href = "验收附件包.zip";
-            document.getElementById('dlBtn').download = "验收附件包.zip";
 
             document.getElementById('flowContent').innerHTML = `
                 <div class="budget-accept-wrap">
@@ -547,17 +553,14 @@
                         <div class="budget-svg-overlay">
                             <svg id="budgetSvg"></svg>
                         </div>
-
                         <div class="budget-layer">
                             <div class="budget-top-node" id="nodeTop">
                                 3个月内完成总结报告（附件6）
                             </div>
-
                             <div class="budget-branch-row">
                                 <div class="budget-tag" id="tagDelay">需要延期的</div>
                                 <div class="budget-tag" id="tagOnTime">按时验收的</div>
                             </div>
-
                             <div class="budget-cols">
                                 <div class="budget-col left">
                                     <div class="budget-gap-26"></div>
@@ -571,7 +574,6 @@
                                 </div>
                                 <div class="budget-col right"></div>
                             </div>
-
                             <div class="budget-common-area">
                                 <div class="accept-row">
                                     <div class="accept-node small" id="nodeApply" style="min-height:54px;display:flex;align-items:center;justify-content:center;">
@@ -585,7 +587,6 @@
                                     </div>
                                 </div>
                             </div>
-
                             <div class="flow-bottom-note">
                                 无正当理由不办理结题验收手续的，6个月后经费由中心统筹使用
                             </div>
@@ -594,9 +595,25 @@
                 </div>
             `;
 
+            // 附件6、附件7 两个下载按钮放在右上角
+            const flowMain = document.querySelector('.flow-main');
+            const btnWrap = document.createElement('div');
+            btnWrap.className = 'accept-dl-extra';
+            btnWrap.style.cssText = 'position:absolute;top:18px;right:26px;display:flex;gap:10px;z-index:9999;';
+            btnWrap.innerHTML = `
+                <a href="${PM_ATTACH_BASE}附件6.docx" download="附件6.docx"
+                   style="height:34px;padding:0 16px;background:#10b981;border-radius:7px;color:#fff;font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:6px;text-decoration:none;box-shadow:0 2px 8px rgba(16,185,129,.25);">
+                   <span>📥</span><span>附件6下载</span>
+                </a>
+                <a href="${PM_ATTACH_BASE}附件7.docx" download="附件7.docx"
+                   style="height:34px;padding:0 16px;background:#10b981;border-radius:7px;color:#fff;font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:6px;text-decoration:none;box-shadow:0 2px 8px rgba(16,185,129,.25);">
+                   <span>📥</span><span>附件7下载</span>
+                </a>
+            `;
+            flowMain.appendChild(btnWrap);
+
             setTimeout(()=>{
                 document.querySelector('.flow-container').classList.add('show');
-                document.querySelector('#dlBtn').classList.add('show');
                 drawBudgetAcceptLines();
             }, 120);
 
@@ -651,7 +668,7 @@
             svg.setAttribute('viewBox', `0 0 ${sr.width} ${sr.height}`);
             const splitY = top.b + 16;
             const gapBelow = organize.t - apply.b;
-            const mergeY = apply.t - gapBelow;   // 与下方连接线等长
+            const mergeY = apply.t - gapBelow;
 
             const lines = [];
             lines.push(`<line x1="${centerAxisX}" y1="${top.b}" x2="${centerAxisX}" y2="${splitY}" stroke="#1e5eff" stroke-width="3"/>`);
@@ -678,13 +695,14 @@
         }
 
         function showResearchAcceptanceFlow() {
+            removeAcceptanceExtraButtons();
             setActiveMenuItem(window.event && window.event.target ? window.event.target : null);
             document.querySelector('.flow-container').classList.remove('show');
             document.querySelector('#dlBtn').classList.remove('show');
             document.getElementById('flowTitle').innerText = "科研项目验收归档流程";
             document.getElementById('dlText').innerText = "附件8下载";
-            document.getElementById('dlBtn').href = "附件8.zip";
-            document.getElementById('dlBtn').download = "附件8.zip";
+            document.getElementById('dlBtn').href = PM_ATTACH_BASE + "附件8.docx";
+            document.getElementById('dlBtn').download = "附件8.docx";
             document.getElementById('flowContent').innerHTML = `
                 <div class="acceptance-flow-wrap">
                     <div class="accept-row"><div class="accept-node research-top">项目验收前，项目承担部门/项目负责人商科技管理部门组织内部评审论证或经中心分管领导审阅</div></div>
@@ -702,13 +720,14 @@
         }
 
         function showHorizontalAcceptanceFlow() {
+            removeAcceptanceExtraButtons();
             setActiveMenuItem(window.event && window.event.target ? window.event.target : null);
             document.querySelector('.flow-container').classList.remove('show');
             document.querySelector('#dlBtn').classList.remove('show');
             document.getElementById('flowTitle').innerText = "横向项目验收归档流程";
             document.getElementById('dlText').innerText = "附件8下载";
-            document.getElementById('dlBtn').href = "附件8.zip";
-            document.getElementById('dlBtn').download = "附件8.zip";
+            document.getElementById('dlBtn').href = PM_ATTACH_BASE + "附件8.docx";
+            document.getElementById('dlBtn').download = "附件8.docx";
             document.getElementById('flowContent').innerHTML = `
                 <div class="acceptance-flow-wrap">
                     <div class="accept-row"><div class="accept-node research-top">项目验收前，项目承担部门/项目负责人商科技管理部门组织内部评审论证或经中心分管领导审阅</div></div>
@@ -726,6 +745,7 @@
         }
 
         function renderBudgetFlow() {
+            removeAcceptanceExtraButtons();
             const container = document.getElementById('flowContent');
             container.innerHTML = `
                 <div style="width:100%;display:flex;flex-direction:column;align-items:center;">
@@ -787,12 +807,14 @@
             document.getElementById('dlBtn').classList.add('show');
         }
         function showBudgetFlow() {
+            removeAcceptanceExtraButtons();
             setActiveMenuItem(null);
             renderBudgetFlow();
             document.querySelector('.flow-container').classList.add('show');
         }
 
         function renderResearchHorizontalFlow() {
+            removeAcceptanceExtraButtons();
             const container = document.getElementById('flowContent');
             container.innerHTML = `
                 <div class="compact-flow" style="padding:10px 0;">
@@ -812,12 +834,14 @@
             document.getElementById('dlBtn').classList.add('show');
         }
         function showResearchHorizontalFlow() {
+            removeAcceptanceExtraButtons();
             setActiveMenuItem(window.event && window.event.target ? window.event.target : null);
             renderResearchHorizontalFlow();
             document.querySelector('.flow-container').classList.add('show');
         }
 
         function renderUnitFlow(type) {
+            removeAcceptanceExtraButtons();
             const container = document.getElementById('flowContent');
             let title = '';
             let html = '';
@@ -941,6 +965,7 @@
         }
 
         function showUnitFlow(type) {
+            removeAcceptanceExtraButtons();
             setActiveMenuItem(window.event && window.event.target ? window.event.target : null);
             renderUnitFlow(type);
             document.querySelector('.flow-container').classList.add('show');
