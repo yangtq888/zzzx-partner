@@ -274,6 +274,205 @@
 		.compact-flow{width:100%;display:flex;flex-direction:column;align-items:center;padding:4px 0}
 		.compact-flow .flow-node{width:min(620px,90%);min-height:60px;font-size:18px;padding:11px 18px}
 		.compact-flow .flow-connector{height:30px}
+
+		/* ============ 成果登记模块 ============ */
+		.result-register-wrap{
+			width: min(960px, 96%);
+			display:flex; flex-direction:column; align-items:center;
+			gap:18px;
+		}
+		.result-card-row{ width:100%; display:flex; gap:18px; }
+		.result-info-card{
+			flex:1; background:#fff; border:2.5px solid #1e5eff; border-radius:14px;
+			padding:16px 22px; box-shadow:0 3px 10px rgba(30,94,255,.08);
+		}
+		.result-info-card h4{
+			font-size:17px; color:#1e5eff; font-weight:600; text-align:center;
+			margin-bottom:10px; padding-bottom:8px; border-bottom:1.5px dashed #c9d9ff;
+		}
+		.result-info-card p{ font-size:15.5px; color:#1f2d3d; line-height:1.75; }
+		.result-section{
+			width:100%; background:#fff; border:2.5px solid #1e5eff; border-radius:14px;
+			padding:18px 22px; box-shadow:0 3px 10px rgba(30,94,255,.08);
+		}
+		.result-section-title{
+			font-size:17px; color:#1e5eff; font-weight:600; text-align:center;
+			margin-bottom:16px;
+		}
+		.result-horizontal-flow{
+			display:flex; align-items:center; justify-content:center; gap:0; flex-wrap:wrap;
+		}
+		.result-h-node{
+			background:#fff; border:2.5px solid #1e5eff; border-radius:12px;
+			padding:14px 18px; font-size:16px; font-weight:500; color:#1f2d3d;
+			line-height:1.6; text-align:center; min-width:220px; max-width:260px;
+			box-shadow:0 3px 10px rgba(30,94,255,.06);
+		}
+		.result-h-arrow{
+			width:46px; height:3px; background:#1e5eff; position:relative; flex-shrink:0;
+		}
+		.result-h-arrow::after{
+			content:''; position:absolute; right:-2px; top:50%; transform:translateY(-50%);
+			border-top:8px solid transparent; border-bottom:8px solid transparent;
+			border-left:12px solid #1e5eff;
+		}
+		.result-vertical-flow{ display:flex; flex-direction:column; align-items:center; gap:0; }
+		.result-v-node{
+			width:min(460px, 88%); min-height:54px; background:#fff;
+			border:2.5px solid #1e5eff; border-radius:12px;
+			display:flex; align-items:center; justify-content:center;
+			padding:10px 18px; font-size:16.5px; font-weight:500; color:#1f2d3d;
+			text-align:center; line-height:1.5;
+			box-shadow:0 3px 10px rgba(30,94,255,.06);
+		}
+		.result-v-node.wide{ width:min(500px, 92%); }
+		.result-v-connector{ position:relative; width:3px; height:26px; background:#1e5eff; }
+		.result-v-connector::after{
+			content:''; position:absolute; bottom:-8px; left:50%; transform:translateX(-50%);
+			border:8px solid transparent; border-top-color:#1e5eff;
+		}
+
+		/* ============ 论文发表和成果对外提交（修正：标题居中置于对应列正上方） ============ */
+		.paper-submit-wrap{
+			width:min(960px, 96%);
+			display:flex; flex-direction:column; align-items:center;
+			padding:6px 0;
+		}
+		.paper-svg-stage{
+			position:relative; width:100%;
+			display:flex; flex-direction:column; align-items:center;
+		}
+		.paper-svg-overlay{
+			position:absolute; inset:0; width:100%; height:100%;
+			pointer-events:none; z-index:1;
+		}
+		.paper-svg-overlay svg{ width:100%; height:100%; display:block; overflow:visible; }
+		.paper-layer{
+			position:relative; z-index:2; width:100%;
+			display:flex; flex-direction:column; align-items:center;
+		}
+		.paper-cols{
+			width:88%; display:flex; justify-content:space-between; align-items:flex-start;
+			gap:90px; margin-top:8px;
+		}
+		.paper-col{
+			flex:1; display:flex; flex-direction:column; align-items:center;
+			max-width:360px;
+		}
+		.paper-head-title{
+			font-size:16px; font-weight:600; color:#1e5eff;
+			background:#eef4ff; border:1.5px solid #c9d9ff;
+			border-radius:20px; padding:4px 20px; white-space:nowrap;
+			margin-bottom:14px;
+			align-self:center;          /* 标题严格居中于所在列 */
+		}
+		.paper-node{
+			width:100%; min-height:62px; background:#fff; border:2.5px solid #1e5eff;
+			border-radius:12px; display:flex; align-items:center; justify-content:center;
+			padding:12px 16px; font-size:16.5px; font-weight:500; line-height:1.5;
+			text-align:center; color:#1f2d3d; box-shadow:0 3px 10px rgba(30,94,255,.08);
+		}
+		.paper-gap-36{ height:36px; }
+		.paper-final-area{
+			width:100%; display:flex; flex-direction:column; align-items:center;
+			margin-top:52px;
+		}
+		.paper-final-node{
+			width:min(760px, 92%); min-height:56px; background:#fff; border:2.5px solid #1e5eff;
+			border-radius:12px; display:flex; align-items:center; justify-content:center;
+			padding:12px 20px; font-size:17px; font-weight:500; line-height:1.5;
+			text-align:center; color:#1f2d3d; box-shadow:0 3px 10px rgba(30,94,255,.08);
+		}
+
+		/* ============ 科技成果转化专用样式 ============ */
+		.tt-wrap{
+			width:min(1080px, 96%);
+			display:flex; flex-direction:column; align-items:center; gap:14px;
+		}
+		.tt-banner{
+			width:100%; background:#fff; border:2.5px solid #1e5eff; border-radius:12px;
+			padding:12px 20px; font-size:17px; font-weight:600; color:#1e5eff;
+			text-align:center; box-shadow:0 3px 10px rgba(30,94,255,.08);
+		}
+		.tt-row{
+			width:100%; display:flex; align-items:stretch; gap:16px; position:relative;
+		}
+		.tt-step-box{
+			width:min(150px, 18%); flex-shrink:0;
+			background:#fff; border:2.5px solid #1e5eff; border-radius:12px;
+			display:flex; align-items:center; justify-content:center;
+			text-align:center; padding:12px 10px;
+			font-size:16px; font-weight:600; color:#1f2d3d; line-height:1.5;
+			box-shadow:0 3px 10px rgba(30,94,255,.06);
+		}
+		.tt-step-content{
+			flex:1; background:#fff; border:2.5px solid #1e5eff; border-radius:12px;
+			padding:14px 22px; font-size:16px; font-weight:500; color:#1f2d3d;
+			line-height:1.7; display:flex; align-items:center;
+			box-shadow:0 3px 10px rgba(30,94,255,.06);
+		}
+		.tt-down-arrow{
+			width:0; height:0;
+			border-left:8px solid transparent; border-right:8px solid transparent;
+			border-top:12px solid #1e5eff;
+			margin:4px 0;
+		}
+		.tt-formula-wrap{
+			width:100%; display:flex; flex-direction:column; align-items:center; gap:14px;
+		}
+		.tt-formula-node{
+			width:100%; background:#fff; border:2.5px solid #1e5eff; border-radius:12px;
+			padding:14px 24px; font-size:17px; font-weight:500; color:#1f2d3d;
+			line-height:1.7; text-align:center;
+			box-shadow:0 3px 10px rgba(30,94,255,.06);
+		}
+		.tt-formula-node.left-align{ text-align:left; }
+		.tt-formula-node.highlight{
+			font-size:18px; font-weight:600; color:#1e5eff; background:#eef4ff;
+		}
+		/* 收入分配：改为 SVG 动态连线 + 干净 DOM */
+		.tt-income-cols{
+			width:100%; display:flex; justify-content:space-between; align-items:flex-start;
+			gap:50px;
+		}
+		.tt-income-col{
+			display:flex; flex-direction:column; align-items:center;
+		}
+		.tt-income-col.left{ width:56%; }
+		.tt-income-col.right{ width:38%; }
+		.tt-income-top{
+			width:100%; background:#fff; border:2.5px solid #1e5eff; border-radius:12px;
+			padding:12px 18px; font-size:16px; font-weight:600; color:#1f2d3d;
+			text-align:center; line-height:1.55;
+			box-shadow:0 3px 10px rgba(30,94,255,.06);
+		}
+		.tt-income-node{
+			width:100%; background:#fff; border:2.5px solid #1e5eff; border-radius:12px;
+			padding:14px 20px; font-size:15.5px; font-weight:500; color:#1f2d3d;
+			line-height:1.65; text-align:left;
+			box-shadow:0 3px 10px rgba(30,94,255,.06);
+		}
+		.tt-income-node.center{ text-align:center; }
+		.tt-income-node.narrow{ width:65%; }
+		.tt-income-gap-22{ height:22px; }
+		.tt-income-gap-32{ height:32px; }
+		.tt-bottom-warn{
+			width:min(780px, 96%); margin-top:6px;
+			background:#fff5f5; border:1.5px solid #fecaca; border-radius:12px;
+			padding:12px 24px; font-size:15.5px; color:#ef4444; font-weight:500;
+			text-align:center; line-height:1.6;
+		}
+
+		@media (max-width:768px){
+			.result-card-row{ flex-direction:column; }
+			.result-horizontal-flow{ flex-direction:column; }
+			.result-h-arrow{ width:3px; height:26px; }
+			.result-h-arrow::after{
+				right:auto; top:auto; bottom:-8px; left:50%; transform:translateX(-50%);
+				border-left:8px solid transparent; border-right:8px solid transparent;
+				border-top:12px solid #1e5eff; border-bottom:none;
+			}
+		}
     </style>
 </head>
 <body>
@@ -352,7 +551,16 @@
         </div>
         <div class="menu-item" onclick="expandStaticMenu(this)">成果登记</div>
         <div class="menu-item" onclick="expandStaticMenu(this)">论文发表和成果对外提交</div>
-        <div class="menu-item" onclick="expandStaticMenu(this)">科技成果转化</div>
+        <div class="menu-group">
+            <div class="menu-item" onclick="toggleSub(this)">
+                <span>科技成果转化</span><span class="arrow">▶</span>
+            </div>
+            <div class="sub-menu">
+                <div class="sub-menu-item" onclick="showTechTransferProcess()">科技成果转化流程</div>
+                <div class="sub-menu-item" onclick="showTechTransferCost()">成本核算</div>
+                <div class="sub-menu-item" onclick="showTechTransferIncome()">收入分配</div>
+            </div>
+        </div>
     </div>
 
     <div class="flow-main">
@@ -401,8 +609,135 @@
             e.nextElementSibling.classList.toggle('show');
         }
         function setActiveMenuItem(el) {
-            document.querySelectorAll('.third-menu-item').forEach(i=>i.classList.remove('active'));
+            document.querySelectorAll('.third-menu-item,.sub-menu-item').forEach(i=>i.classList.remove('active'));
             if (el) el.classList.add('active');
+        }
+
+        /* ============ 成果登记渲染 ============ */
+        function renderResultRegisterFlow() {
+            return `
+                <div class="result-register-wrap">
+                    <div class="result-card-row">
+                        <div class="result-info-card">
+                            <h4>登记范围</h4>
+                            <p>原则上登记所有；<br>科技成果转化和申报科技奖励的成果必须登记</p>
+                        </div>
+                        <div class="result-info-card">
+                            <h4>登记要求</h4>
+                            <p>验收完成后登记，未登记的科技成果不能进行科技成果转化和申报科技奖励。</p>
+                        </div>
+                    </div>
+                    <div class="result-section">
+                        <div class="result-section-title">登记流程</div>
+                        <div class="result-horizontal-flow">
+                            <div class="result-h-node">由项目承担部门或项目负责人提交自然资源部科技成果登记系统</div>
+                            <div class="result-h-arrow"></div>
+                            <div class="result-h-node">成果登记证明</div>
+                            <div class="result-h-arrow"></div>
+                            <div class="result-h-node">提交科技管理部门备案</div>
+                        </div>
+                    </div>
+                    <div class="result-section">
+                        <div class="result-section-title">成果报奖</div>
+                        <div class="result-vertical-flow">
+                            <div class="result-v-node wide">科技管理部门统一组织</div>
+                            <div class="result-v-connector"></div>
+                            <div class="result-v-node wide">项目负责人组织申报材料</div>
+                            <div class="result-v-connector"></div>
+                            <div class="result-v-node">所在部门汇总提交</div>
+                            <div class="result-v-connector"></div>
+                            <div class="result-v-node">中心主任办公会审议</div>
+                            <div class="result-v-connector"></div>
+                            <div class="result-v-node">中心内部公示5个工作日</div>
+                            <div class="result-v-connector"></div>
+                            <div class="result-v-node wide">科技管理部门统一组织</div>
+                            <div class="result-v-connector"></div>
+                            <div class="result-v-node wide">中心作为牵头单位统一申报</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* 论文发表和成果对外提交模块（标题放进各自列内居中） */
+        function renderPaperSubmitFlow() {
+            return `
+                <div class="paper-submit-wrap">
+                    <div class="paper-svg-stage" id="paperSubmitStage">
+                        <div class="paper-svg-overlay">
+                            <svg id="paperSubmitSvg"></svg>
+                        </div>
+                        <div class="paper-layer">
+                            <div class="paper-cols">
+                                <div class="paper-col">
+                                    <div class="paper-head-title">论文发表</div>
+                                    <div class="paper-node" id="paperL1">以请示件文体现经所在部门审查</div>
+                                    <div class="paper-gap-36"></div>
+                                    <div class="paper-node" id="paperL2">科技发展处(保密办组成部门)审核会签</div>
+                                </div>
+                                <div class="paper-col">
+                                    <div class="paper-head-title">对外提交成果</div>
+                                    <div class="paper-node" id="paperR1">具体经办人提交请示</div>
+                                    <div class="paper-gap-36"></div>
+                                    <div class="paper-node" id="paperR2">所在部门审查</div>
+                                </div>
+                            </div>
+                            <div class="paper-final-area">
+                                <div class="paper-final-node" id="paperFinal">
+                                    分管领导审批同意（涉及重大事项的报经中心主要负责人批准同意）
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function drawPaperSubmitLines() {
+            const stage = document.getElementById('paperSubmitStage');
+            const svg = document.getElementById('paperSubmitSvg');
+            if (!stage || !svg) return;
+
+            const sr = stage.getBoundingClientRect();
+            const getRect = id => {
+                const el = document.getElementById(id);
+                if (!el) return null;
+                const r = el.getBoundingClientRect();
+                return {
+                    l: r.left - sr.left,
+                    r: r.right - sr.left,
+                    t: r.top - sr.top,
+                    b: r.bottom - sr.top,
+                    cx: (r.left + r.right) / 2 - sr.left
+                };
+            };
+
+            const L1 = getRect('paperL1'), L2 = getRect('paperL2');
+            const R1 = getRect('paperR1'), R2 = getRect('paperR2');
+            const finalNode = getRect('paperFinal');
+            if (!L1 || !L2 || !R1 || !R2 || !finalNode) return;
+
+            svg.setAttribute('viewBox', `0 0 ${sr.width} ${sr.height}`);
+            const mergeY = finalNode.t - 28;
+            const centerX = finalNode.cx;
+
+            const lines = [];
+            lines.push(`<line x1="${L1.cx}" y1="${L1.b}" x2="${L2.cx}" y2="${L2.t - 1}" stroke="#1e5eff" stroke-width="3" marker-end="url(#arrowBlue)"/>`);
+            lines.push(`<line x1="${R1.cx}" y1="${R1.b}" x2="${R2.cx}" y2="${R2.t - 1}" stroke="#1e5eff" stroke-width="3" marker-end="url(#arrowBlue)"/>`);
+            lines.push(`<line x1="${L2.cx}" y1="${L2.b}" x2="${L2.cx}" y2="${mergeY}" stroke="#1e5eff" stroke-width="3"/>`);
+            lines.push(`<line x1="${R2.cx}" y1="${R2.b}" x2="${R2.cx}" y2="${mergeY}" stroke="#1e5eff" stroke-width="3"/>`);
+            lines.push(`<line x1="${L2.cx}" y1="${mergeY}" x2="${R2.cx}" y2="${mergeY}" stroke="#1e5eff" stroke-width="3"/>`);
+            lines.push(`<line x1="${centerX}" y1="${mergeY}" x2="${centerX}" y2="${finalNode.t - 1}" stroke="#1e5eff" stroke-width="3" marker-end="url(#arrowBlue)"/>`);
+
+            svg.innerHTML = `
+                <defs>
+                    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5"
+                            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e5eff"/>
+                    </marker>
+                </defs>
+                ${lines.join('')}
+            `;
         }
 
         function expandStaticMenu(e) {
@@ -411,9 +746,206 @@
             e.classList.add('active');
             document.querySelector('.flow-container').classList.remove('show');
             document.querySelector('#dlBtn').classList.remove('show');
-            document.getElementById('flowTitle').innerText = e.textContent + " 流程说明";
+
+            const menuText = (e.textContent || '').trim();
+
+            if (menuText === '成果登记') {
+                document.getElementById('flowTitle').innerText = '成果登记';
+                document.getElementById('flowContent').innerHTML = renderResultRegisterFlow();
+                setTimeout(()=>{ document.querySelector('.flow-container').classList.add('show'); }, 100);
+                return;
+            }
+
+            if (menuText === '论文发表和成果对外提交') {
+                document.getElementById('flowTitle').innerText = '论文发表和成果对外提交';
+                document.getElementById('flowContent').innerHTML = renderPaperSubmitFlow();
+                setTimeout(()=>{
+                    document.querySelector('.flow-container').classList.add('show');
+                    drawPaperSubmitLines();
+                }, 120);
+                window.onresize = function(){
+                    if (document.getElementById('paperSubmitStage')) drawPaperSubmitLines();
+                };
+                return;
+            }
+
+            document.getElementById('flowTitle').innerText = menuText + " 流程说明";
             document.getElementById('flowContent').innerHTML = `<div style="padding:30px;text-align:center;font-size:16px;color:#7a8699">该模块流程正在更新中，敬请期待</div>`;
             setTimeout(()=>{ document.querySelector('.flow-container').classList.add('show'); }, 100);
+        }
+
+        /* ============ 科技成果转化 → 科技成果转化流程 ============ */
+        function showTechTransferProcess() {
+            removeAcceptanceExtraButtons();
+            document.querySelectorAll('.menu-item,.sub-menu-item,.third-menu-item').forEach(i=>i.classList.remove('active'));
+            if (window.event && window.event.target) window.event.target.classList.add('active');
+            document.querySelector('.flow-container').classList.remove('show');
+            document.querySelector('#dlBtn').classList.remove('show');
+
+            document.getElementById('flowTitle').innerText = '科技成果转化流程';
+            document.getElementById('flowContent').innerHTML = `
+                <div class="tt-wrap">
+                    <div class="tt-banner">通过科技成果转让、许可等科技成果转化活动</div>
+
+                    <div class="tt-row">
+                        <div class="tt-step-box">转化<br>申请</div>
+                        <div class="tt-step-content">项目负责人向科技管理部门提交申请表（附件1），科技管理部门会同项目负责人提请中心党委会审定</div>
+                    </div>
+                    <div class="tt-down-arrow" style="align-self:flex-start; margin-left:70px;"></div>
+
+                    <div class="tt-row">
+                        <div class="tt-step-box">成果<br>评估</div>
+                        <div class="tt-step-content">通过协议定价、在技术交易市场挂牌交易、拍卖等方式定价。需进行资产评估的科技成果按照国家国有资产相关办法执行。必要时邀请专家或机构参与论证或出具评估报告。</div>
+                    </div>
+                    <div class="tt-down-arrow" style="align-self:flex-start; margin-left:70px;"></div>
+
+                    <div class="tt-row">
+                        <div class="tt-step-box">成果<br>公示</div>
+                        <div class="tt-step-content">内容包括：科技成果名称、项目组人员、成果登记情况、专利授权情况、成果转化服务对象、成果转化方式、转化定价方式、拟开展的转化工作内容以及预计收入情况等，公示时间不少于15个工作日。</div>
+                    </div>
+
+                    <div class="tt-banner" style="margin-top:10px;">通过技术市场竞争或市场委托开展技术开发、技术咨询、技术服务、技术培训等活动</div>
+
+                    <div class="tt-row">
+                        <div class="tt-step-box">组建<br>团队</div>
+                        <div class="tt-step-content">科技成果转化中心商相关业务部门，提出项目负责人人选建议，报中心领导确认后，组建项目团队</div>
+                    </div>
+                    <div class="tt-down-arrow" style="align-self:flex-start; margin-left:70px;"></div>
+
+                    <div class="tt-row">
+                        <div class="tt-step-box">合同<br>签订</div>
+                        <div class="tt-step-content">通过投标方式取得项目，响应文件需经过科技成果转化中心确认。由项目负责人商科技成果转化中心对合同要件进行审核，合同签订后，向科技管理部门备案。</div>
+                    </div>
+                    <div class="tt-down-arrow" style="align-self:flex-start; margin-left:70px;"></div>
+
+                    <div class="tt-row">
+                        <div class="tt-step-box">合同<br>登记</div>
+                        <div class="tt-step-content">科技管理部门牵头，项目组配合开展技术合同认定登记</div>
+                    </div>
+                </div>
+            `;
+
+            setTimeout(()=>{ document.querySelector('.flow-container').classList.add('show'); }, 100);
+        }
+
+        /* 科技成果转化 → 成本核算（第3行改为居中） */
+        function showTechTransferCost() {
+            removeAcceptanceExtraButtons();
+            document.querySelectorAll('.menu-item,.sub-menu-item,.third-menu-item').forEach(i=>i.classList.remove('active'));
+            if (window.event && window.event.target) window.event.target.classList.add('active');
+            document.querySelector('.flow-container').classList.remove('show');
+            document.querySelector('#dlBtn').classList.remove('show');
+
+            document.getElementById('flowTitle').innerText = '成本核算';
+            document.getElementById('flowContent').innerHTML = `
+                <div class="tt-formula-wrap">
+                    <div class="tt-formula-node highlight">科技成果转化净收入=总收入-直接成本-间接成本-税费</div>
+                    <div class="tt-formula-node">总收入是指成果转化合同金额</div>
+                    <div class="tt-formula-node">直接成本不足成果转化总收入10%的，按照10%列支；实际支出超过10%的，据实列支</div>
+                    <div class="tt-formula-node left-align">间接成本按照项目合同额的50%列支间接成本。根据中心经费保障要求和项目资金到账情况，每年4月份和9月份，由科技部门商财务部门、项目负责人提出项目间接成本列支比例，提请中心党委会集体决策</div>
+                    <div class="tt-formula-node">科技成果转化相关税费，按照国家税法规定据实列支</div>
+                </div>
+            `;
+
+            setTimeout(()=>{ document.querySelector('.flow-container').classList.add('show'); }, 100);
+        }
+
+        /* 科技成果转化 → 收入分配（动态 SVG 画线，无悬空线） */
+        function showTechTransferIncome() {
+            removeAcceptanceExtraButtons();
+            document.querySelectorAll('.menu-item,.sub-menu-item,.third-menu-item').forEach(i=>i.classList.remove('active'));
+            if (window.event && window.event.target) window.event.target.classList.add('active');
+            document.querySelector('.flow-container').classList.remove('show');
+            document.querySelector('#dlBtn').classList.remove('show');
+
+            document.getElementById('flowTitle').innerText = '收入分配';
+            document.getElementById('flowContent').innerHTML = `
+                <div class="tt-wrap">
+                    <div class="paper-svg-stage" id="incomeStage" style="width:100%;">
+                        <div class="paper-svg-overlay">
+                            <svg id="incomeSvg"></svg>
+                        </div>
+                        <div class="paper-layer">
+                            <div class="tt-income-cols">
+                                <div class="tt-income-col left">
+                                    <div class="tt-income-top" id="incL0">科技成果转化净收入95%用于科技成果转化完成人奖励</div>
+                                    <div class="tt-income-gap-32"></div>
+                                    <div class="tt-income-node" id="incL1">在项目完成结题验收且资金全部到账后6个月内，由科技成果转化中心、项目负责人和人事部门共同提出分配方案建议，交科技成果转化中心，会签有关部门</div>
+                                    <div class="tt-income-gap-32"></div>
+                                    <div class="tt-income-node center narrow" id="incL2">中心党委会审议</div>
+                                    <div class="tt-income-gap-32"></div>
+                                    <div class="tt-income-node center" id="incL3">分配方案在中心内网公示15个工作日</div>
+                                    <div class="tt-income-gap-32"></div>
+                                    <div class="tt-income-node" id="incL4">人事部门制作收入分配凭证，经中心领导签字后，送财务部门及时发放</div>
+                                </div>
+                                <div class="tt-income-col right">
+                                    <div class="tt-income-top" id="incR0">5%用于科技成果转化基金</div>
+                                    <div class="tt-income-gap-32"></div>
+                                    <div class="tt-income-node" id="incR1">转化基金用于中心科技研发、知识产权管理、人才培养和团队建设、科技成果转化、中心奖励以及运行与发展保障工作，由科技管理部门组织人事、财务、相关业务部门提出使用方案，经党委会审定后执行</div>
+                                </div>
+                            </div>
+                            <div class="tt-bottom-warn">项目结题验收且经费到账后6个月内未提交分配方案的，净收入由中心统筹使用</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            setTimeout(()=>{
+                document.querySelector('.flow-container').classList.add('show');
+                drawIncomeLines();
+            }, 120);
+            window.onresize = function(){
+                if (document.getElementById('incomeStage')) drawIncomeLines();
+            };
+        }
+
+        function drawIncomeLines() {
+            const stage = document.getElementById('incomeStage');
+            const svg = document.getElementById('incomeSvg');
+            if (!stage || !svg) return;
+
+            const sr = stage.getBoundingClientRect();
+            const getRect = id => {
+                const el = document.getElementById(id);
+                if (!el) return null;
+                const r = el.getBoundingClientRect();
+                return {
+                    l: r.left - sr.left,
+                    r: r.right - sr.left,
+                    t: r.top - sr.top,
+                    b: r.bottom - sr.top,
+                    cx: (r.left + r.right) / 2 - sr.left
+                };
+            };
+
+            const L0 = getRect('incL0'), L1 = getRect('incL1'), L2 = getRect('incL2'), L3 = getRect('incL3'), L4 = getRect('incL4');
+            const R0 = getRect('incR0'), R1 = getRect('incR1');
+            if (!L0 || !L1 || !L2 || !L3 || !L4 || !R0 || !R1) return;
+
+            svg.setAttribute('viewBox', `0 0 ${sr.width} ${sr.height}`);
+            const lines = [];
+
+            // 左列：L0 -> L1 纯竖线
+            lines.push(`<line x1="${L0.cx}" y1="${L0.b}" x2="${L1.cx}" y2="${L1.t}" stroke="#1e5eff" stroke-width="3"/>`);
+            // L1 -> L2 带箭头
+            lines.push(`<line x1="${L1.cx}" y1="${L1.b}" x2="${L2.cx}" y2="${L2.t - 1}" stroke="#1e5eff" stroke-width="3" marker-end="url(#arrowBlue)"/>`);
+            // L2 -> L3 带箭头
+            lines.push(`<line x1="${L2.cx}" y1="${L2.b}" x2="${L3.cx}" y2="${L3.t - 1}" stroke="#1e5eff" stroke-width="3" marker-end="url(#arrowBlue)"/>`);
+            // L3 -> L4 带箭头
+            lines.push(`<line x1="${L3.cx}" y1="${L3.b}" x2="${L4.cx}" y2="${L4.t - 1}" stroke="#1e5eff" stroke-width="3" marker-end="url(#arrowBlue)"/>`);
+
+            // 右列：R0 -> R1 纯竖线
+            lines.push(`<line x1="${R0.cx}" y1="${R0.b}" x2="${R1.cx}" y2="${R1.t}" stroke="#1e5eff" stroke-width="3"/>`);
+
+            svg.innerHTML = `
+                <defs>
+                    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5"
+                            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e5eff"/>
+                    </marker>
+                </defs>
+                ${lines.join('')}
+            `;
         }
 
         function renderContractFlow(nodes) {
@@ -595,7 +1127,6 @@
                 </div>
             `;
 
-            // 附件6、附件7 两个下载按钮放在右上角
             const flowMain = document.querySelector('.flow-main');
             const btnWrap = document.createElement('div');
             btnWrap.className = 'accept-dl-extra';
